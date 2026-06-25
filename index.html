@@ -1,179 +1,368 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Romanche & Oisans — Août 1944</title>
-    <meta name="description" content="Carte interactive historique de la Romanche et l'Oisans en août 1944 (Isère)">
-    
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8" />
+<title>Romanche &amp; Oisans — Août 1944</title>
+<meta name="description" content="Carte interactive historique de la Romanche et l'Oisans en août 1944 (Isère) — mémoire des victimes de la répression nazie." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:," />
+<style>
+  :root{
+    --exec:#9e2a23; --civ:#8a6d3b; --comb:#2c4a7c;
+    --ink:#2b2622; --muted:#6f6760; --paper:#f4f1ec; --line:#e2dcd2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:"Source Sans 3",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+  #app{display:flex;height:100vh;width:100%}
+  #sidebar{width:360px;min-width:300px;display:flex;flex-direction:column;background:var(--paper);border-right:1px solid var(--line)}
+  .side-head{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+  h1{font-family:"Crimson Pro",Georgia,serif;font-weight:700;font-size:20px;line-height:1.15;margin:0 0 3px}
+  .sub{font-size:12.5px;color:var(--muted);margin:0;font-style:italic}
+  .side-scroll{overflow-y:auto;padding:14px 18px 8px;flex:1}
+  .legend{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+  .lg{display:flex;align-items:center;gap:9px;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;user-select:none;transition:.15s}
+  .lg:hover{border-color:#c9c0b2}
+  .lg.off{opacity:.4}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  .lg .nm{flex:1}
+  .lg .ct{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+  .tools{display:flex;gap:8px;margin-bottom:14px}
+  .tools select{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+  .btn-all{border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 12px;cursor:pointer;font:inherit;font-size:13px;color:var(--ink)}
+  .btn-all:hover{background:#faf8f4}
+  .commune-group{margin-bottom:12px}
+  .commune-title{font-family:"Crimson Pro",serif;font-weight:600;font-size:14px;margin:0 0 6px;color:#473f38;display:flex;align-items:center;gap:7px}
+  .commune-title .gc{font-size:11px;color:var(--muted);font-family:"Source Sans 3",sans-serif}
+  .ev{display:flex;gap:9px;background:#fff;border:1px solid #ece6db;border-radius:8px;padding:8px 10px;margin-bottom:6px;cursor:pointer;transition:.15s}
+  .ev:hover{border-color:#c9c0b2;box-shadow:0 1px 4px rgba(60,40,20,.07)}
+  .ev .bar{width:4px;border-radius:3px;flex:none}
+  .ev .lieu{font-size:13px;font-weight:600;line-height:1.25}
+  .ev .meta{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .side-foot{font-size:11px;color:var(--muted);line-height:1.5;padding:10px 18px 14px;border-top:1px solid var(--line)}
+  #map{flex:1;background:#e9e6e0}
+  .leaflet-div-icon{background:transparent;border:none}
+  .pin{position:relative;width:32px;height:40px}
+  .pin .body{position:absolute;top:0;left:1px;width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+  .pin .body svg{display:block}
+  .pin .tip{position:absolute;top:25px;left:11px;width:10px;height:10px;background:var(--c);transform:rotate(45deg);box-shadow:2px 2px 4px rgba(0,0,0,.18)}
+  .leaflet-popup-content{margin:12px 14px;font-family:"Source Sans 3",sans-serif}
+  .pp-c{font-family:"Crimson Pro",serif;font-weight:700;font-size:15px;margin-bottom:1px}
+  .pp-l{font-size:13px;font-style:italic;color:#5a514a;margin-bottom:7px}
+  .pp-badge{display:inline-block;font-size:11px;color:#fff;padding:2px 8px;border-radius:20px;margin-bottom:7px}
+  .pp-row{font-size:12.5px;color:#403a34;margin:2px 0}
+  .pp-victims{margin-top:6px;font-size:12.5px;color:#403a34;max-height:200px;overflow:auto}
+  .pp-victims ul{margin:3px 0 0;padding-left:16px}
+  .pp-victims li{margin:1px 0}
+  .pp-src{font-size:11px;color:var(--muted);margin-top:6px}
+  .pp-gm{display:inline-block;margin-top:9px;font-size:12px;background:#3a3531;color:#fff;text-decoration:none;padding:5px 11px;border-radius:6px}
+  .pp-gm:hover{background:#2b2622}
+  .toggle{display:none;position:absolute;z-index:1000;top:12px;left:12px;background:#fff;border:1px solid var(--line);border-radius:8px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  @media(max-width:760px){
+    #sidebar{position:absolute;z-index:1001;height:100%;transform:translateX(-100%);transition:transform .25s;box-shadow:4px 0 18px rgba(0,0,0,.18)}
+    #sidebar.open{transform:none}
+    .toggle{display:flex}
+    #map{width:100%}
+  }
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-content">
-            <div class="header-left">
-                <h1 class="header-title">Romanche & Oisans — Août 1944</h1>
-                <p class="header-subtitle">Mémoire des victimes de la répression nazie</p>
-            </div>
-            <div class="header-right">
-                <button class="btn btn-help" id="helpBtn" aria-label="Aide">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-                        <circle cx="12" cy="17" r="0.5" fill="currentColor"/>
-                    </svg>
-                </button>
-                <button class="btn btn-stats" id="statsBtn" aria-label="Statistiques">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="18" y1="20" x2="18" y2="10"/>
-                        <line x1="12" y1="20" x2="12" y2="4"/>
-                        <line x1="6" y1="20" x2="6" y2="14"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <h2 class="sidebar-title">Filtres</h2>
-            <button class="btn-close" id="closeSidebar" aria-label="Fermer">×</button>
-        </div>
-        
-        <div class="sidebar-content">
-            <!-- Filtres par catégorie -->
-            <div class="filter-group">
-                <h3 class="filter-title">Type d'événement</h3>
-                <div class="filter-options">
-                    <label class="checkbox-label">
-                        <input type="checkbox" class="filter-checkbox" data-filter="category" value="executions" checked>
-                        <span class="checkbox-custom"></span>
-                        <span class="checkbox-text">Exécutions <span class="count" id="count-executions">0</span></span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" class="filter-checkbox" data-filter="category" value="combats" checked>
-                        <span class="checkbox-custom"></span>
-                        <span class="checkbox-text">Combats <span class="count" id="count-combats">0</span></span>
-                    </label>
-                    <label class="checkbox-label">
-                        <input type="checkbox" class="filter-checkbox" data-filter="category" value="civils" checked>
-                        <span class="checkbox-custom"></span>
-                        <span class="checkbox-text">Victimes civiles <span class="count" id="count-civils">0</span></span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Période -->
-            <div class="filter-group">
-                <h3 class="filter-title">Période</h3>
-                <div class="date-range">
-                    <input type="date" id="dateStart" class="date-input" value="1944-08-01">
-                    <span class="date-separator">→</span>
-                    <input type="date" id="dateEnd" class="date-input" value="1944-08-31">
-                </div>
-            </div>
-
-            <!-- Communes -->
-            <div class="filter-group">
-                <h3 class="filter-title">Communes</h3>
-                <div class="filter-options" id="communeFilters">
-                    <!-- Généré dynamiquement -->
-                </div>
-            </div>
-
-            <button class="btn btn-primary btn-full" id="applyFilters">Appliquer les filtres</button>
-            <button class="btn btn-secondary btn-full" id="resetFilters">Réinitialiser</button>
-        </div>
-    </aside>
-
-    <!-- Panneau d'aide -->
-    <div class="modal" id="helpModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Guide d'utilisation</h2>
-                <button class="btn-close" id="closeHelp">×</button>
-            </div>
-            <div class="modal-body">
-                <div class="help-section">
-                    <h3>🗺️ Navigation</h3>
-                    <ul>
-                        <li>Cliquez sur les marqueurs pour voir les détails des événements</li>
-                        <li>Utilisez la molette ou les boutons +/- pour zoomer</li>
-                        <li>Maintenez et glissez pour déplacer la carte</li>
-                        <li>Utilisez les vues prédéfinies pour un cadrage rapide</li>
-                    </ul>
-                </div>
-                <div class="help-section">
-                    <h3>🔍 Filtres</h3>
-                    <ul>
-                        <li>Filtrez par type d'événement (exécutions, combats, civils)</li>
-                        <li>Sélectionnez une période précise</li>
-                        <li>Choisissez des communes spécifiques</li>
-                    </ul>
-                </div>
-                <div class="help-section">
-                    <h3>📊 Statistiques</h3>
-                    <ul>
-                        <li>Consultez le nombre total de victimes</li>
-                        <li>Visualisez la répartition par commune</li>
-                        <li>Analysez la chronologie des événements</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+<div id="app">
+  <button class="toggle" id="toggle" aria-label="Filtres">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b2622" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <aside id="sidebar">
+    <div class="side-head">
+      <h1>Romanche &amp; Oisans — Août 1944</h1>
+      <p class="sub">Mémoire des victimes de la répression nazie</p>
     </div>
-
-    <!-- Panneau statistiques -->
-    <div class="modal" id="statsModal">
-        <div class="modal-content modal-large">
-            <div class="modal-header">
-                <h2>Statistiques</h2>
-                <button class="btn-close" id="closeStats">×</button>
-            </div>
-            <div class="modal-body" id="statsContent">
-                <!-- Généré dynamiquement -->
-            </div>
-        </div>
+    <div class="side-scroll">
+      <div class="legend" id="legend"></div>
+      <div class="tools">
+        <select id="communeSelect"><option value="">— Toutes les communes —</option></select>
+        <button class="btn-all" id="seeAll">Tout voir</button>
+      </div>
+      <div id="list"></div>
     </div>
-
-    <!-- Toggle sidebar button -->
-    <button class="btn-toggle-sidebar" id="toggleSidebar" aria-label="Ouvrir les filtres">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-    </button>
-
-    <!-- Map container -->
-    <div id="map"></div>
-
-    <!-- Loading overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner"></div>
-        <p>Chargement des données...</p>
+    <div class="side-foot" id="foot">
+      Cliquez un lieu pour le situer. Données : <code>data/victimes.csv</code>.
     </div>
+  </aside>
+  <div id="map"></div>
+</div>
 
-    <!-- Leaflet JS -->
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-    
-    <!-- PapaParse for CSV -->
-    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-    
-    <!-- Custom JS -->
-    <script src="js/carte.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+<script>
+const CATS={
+  executions:{label:'Exécutions',color:'#9e2a23',sym:'cross'},
+  civils:{label:'Victimes civiles',color:'#8a6d3b',sym:'cross'},
+  combats:{label:'Combats',color:'#2c4a7c',sym:'swords'}
+};
+const ORDER=['executions','civils','combats'];
+const GLYPH={
+  cross:'<svg width="13" height="13" viewBox="0 0 24 24"><path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z" fill="#fff"/></svg>',
+  swords:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 8"/><path d="M20 5l-8 8"/><path d="M3 7l3-3"/><path d="M21 7l-3-3"/></svg>'
+};
+function nkey(s){return String(s==null?'':s).replace(/[‘’ʼ`]/g,"'").replace(/\s+/g,' ').trim();}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function gmaps(lat,lng){return 'https://www.google.com/maps/search/?api=1&query='+lat+','+lng;}
+function fmtDate(d){if(!d)return '';const dt=new Date(d);return isNaN(dt)?d:dt.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});}
+
+// Coordonnées des lieux (issues de carte.js), clés normalisées
+const COORDS_RAW={
+ "Allemont (Allemond)_Fonderie d'Allemont":[45.1318,6.0395],
+ "Allemont (Allemond)_Les Granges (chalet)":[45.137,6.046],
+ "Claix_Les Peyrouses":[45.138,5.6675],
+ "La Morte_Les Combaz":[45.0275,5.862],
+ "La Morte_La Blache":[45.0315,5.8675],
+ "Le Bourg-d'Oisans_La Paute":[45.0747,6.012],
+ "Le Bourg-d'Oisans_Salle des fêtes (arrière)":[45.0558,6.0303],
+ "Le Bourg-d'Oisans_Les Ilats":[45.0635,6.035],
+ "Livet-et-Gavet_Poursollet":[45.0511,5.8986],
+ "Livet-et-Gavet_Livet - La Chambre d'eau":[45.095,5.915],
+ "Livet-et-Gavet_Gavet - L'Adret":[45.06,5.86],
+ "Livet-et-Gavet_Grand Gris":[45.085,5.885],
+ "Livet-et-Gavet_Gavet - Fonfroide":[45.055,5.87],
+ "Livet-et-Gavet_Rioupéroux - Les Clots / Les Ponants":[45.091165,5.909787],
+ "Livet-et-Gavet_Gavet":[45.055,5.87],
+ "Livet-et-Gavet_Rioupéroux":[45.0919,5.9031],
+ "Séchilienne_Village / Les Clots (stèle)":[45.0575,5.8375],
+ "Séchilienne_Combats de repli":[45.0542,5.8348],
+ "Séchilienne_Les Rivoirands (lieu-dit)":[45.05575,5.79536],
+ "Vizille_La Glacière (bord de route, après arrestation)":[45.0798,5.7798],
+ "Vizille_La Glacière (domicile Bontoux)":[45.0798,5.7798],
+ "Vizille_Domicile Georges Daillencourt (jardin)":[45.0753,5.7729],
+ "Vizille_Place du château (mitraillage)":[45.0753,5.7729],
+ "Vizille_Les Rivoirands (lieu-dit, soirée)":[45.05575,5.79536]
+};
+const COORDS={};
+Object.keys(COORDS_RAW).forEach(k=>{COORDS[nkey(k)]=COORDS_RAW[k];});
+
+const map=L.map('map',{zoomControl:true}).setView([45.07,5.82],12);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
+  maxZoom:19,attribution:'© OpenStreetMap, © CARTO'
+}).addTo(map);
+
+function pinIcon(cat){
+  const c=CATS[cat];
+  return L.divIcon({className:'',
+    html:`<div class="pin" style="--c:${c.color}"><div class="body">${GLYPH[c.sym]}</div><div class="tip"></div></div>`,
+    iconSize:[32,40],iconAnchor:[16,40],popupAnchor:[0,-36]});
+}
+function classify(statuts){
+  const s=statuts.map(x=>(x||'').toLowerCase());
+  if(s.some(x=>x.includes('combat'))) return 'combats';
+  if(s.some(x=>x.includes('civil'))) return 'civils';
+  return 'executions';
+}
+
+const active={executions:true,civils:true,combats:true};
+const records=[];
+const communeIndex=new Map();
+let noCoords=0;
+
+function processRows(data){
+  const groups=new Map();
+  data.forEach(r=>{
+    const commune=(r.commune||'').trim(), lieu=(r.lieu_dit||'').trim();
+    if(!commune && !lieu) return;
+    const k=nkey(commune+'_'+lieu);
+    if(!groups.has(k)) groups.set(k,{commune,lieu,dates:new Set(),victims:[]});
+    const g=groups.get(k);
+    if(r.date) g.dates.add(r.date);
+    g.victims.push({nom:r.nom||'', statut:r.statut||''});
+  });
+  groups.forEach((g,k)=>{
+    const coords=COORDS[k];
+    if(!coords){noCoords++;return;}
+    const cat=classify(g.victims.map(v=>v.statut));
+    const dates=Array.from(g.dates).sort();
+    const dateStr=dates.length<=1?fmtDate(dates[0]):fmtDate(dates[0])+' – '+fmtDate(dates[dates.length-1]);
+    const rec={commune:g.commune,lieu:g.lieu,cat,dates,dateStr,victims:g.victims,lat:coords[0],lng:coords[1]};
+    const vlist=g.victims.map(v=>`<li>${esc(v.nom)}${v.statut?' — '+esc(v.statut):''}</li>`).join('');
+    const popup=`<div class="pp-c">${esc(g.lieu||g.commune)}</div>`+
+      `<div class="pp-l">${esc(g.commune)}</div>`+
+      `<span class="pp-badge" style="background:${CATS[cat].color}">${CATS[cat].label}</span>`+
+      (dateStr?`<div class="pp-row">📅 ${esc(dateStr)}</div>`:'')+
+      `<div class="pp-victims"><b>Victimes (${g.victims.length}) :</b><ul>${vlist}</ul></div>`+
+      `<a class="pp-gm" href="${gmaps(coords[0],coords[1])}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>`;
+    rec.marker=L.marker([coords[0],coords[1]],{icon:pinIcon(cat)}).bindPopup(popup,{maxWidth:300});
+    records.push(rec);
+    if(!communeIndex.has(rec.commune)) communeIndex.set(rec.commune,[]);
+    communeIndex.get(rec.commune).push(rec);
+  });
+  buildLegend();buildCommuneSelect();buildList();refresh();fitAll();
+  if(noCoords) console.warn(noCoords+' lieu(x) sans coordonnées (ignorés)');
+}
+
+function counts(){const o={executions:0,civils:0,combats:0};records.forEach(r=>o[r.cat]++);return o;}
+function buildLegend(){
+  const el=document.getElementById('legend');const c=counts();el.innerHTML='';
+  ORDER.forEach(k=>{
+    const d=document.createElement('div');d.className='lg';d.dataset.k=k;
+    d.innerHTML=`<span class="dot" style="background:${CATS[k].color}"></span><span class="nm">${CATS[k].label}</span><span class="ct">${c[k]}</span>`;
+    d.onclick=()=>{active[k]=!active[k];d.classList.toggle('off',!active[k]);refresh();};
+    el.appendChild(d);
+  });
+}
+function buildCommuneSelect(){
+  const sel=document.getElementById('communeSelect');
+  const names=Array.from(communeIndex.keys()).sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+  names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o);});
+  sel.onchange=e=>{const n=e.target.value;
+    if(n){const recs=communeIndex.get(n).filter(r=>active[r.cat]);
+      if(recs.length){const b=L.latLngBounds(recs.map(r=>[r.lat,r.lng]));
+        recs.length===1?map.setView([recs[0].lat,recs[0].lng],15):map.fitBounds(b.pad(0.3));}
+    } else fitAll();
+    filterList(n);
+  };
+  document.getElementById('seeAll').onclick=()=>{sel.value='';filterList('');fitAll();};
+}
+function buildList(){
+  const el=document.getElementById('list');el.innerHTML='';
+  const names=Array.from(communeIndex.keys()).sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+  names.forEach(n=>{
+    const recs=communeIndex.get(n);
+    const grp=document.createElement('div');grp.className='commune-group';grp.dataset.commune=n;
+    grp.innerHTML=`<div class="commune-title">${esc(n)} <span class="gc">${recs.length}</span></div>`;
+    recs.forEach(r=>{
+      const ev=document.createElement('div');ev.className='ev';ev.dataset.cat=r.cat;
+      ev.innerHTML=`<span class="bar" style="background:${CATS[r.cat].color}"></span>`+
+        `<div><div class="lieu">${esc(r.lieu||r.commune)}</div>`+
+        `<div class="meta">${esc(r.dateStr)} · ${r.victims.length} victime(s)</div></div>`;
+      ev.onclick=()=>{map.setView([r.lat,r.lng],15);r.marker.openPopup();
+        if(window.innerWidth<=760)document.getElementById('sidebar').classList.remove('open');};
+      grp.appendChild(ev);
+    });
+    el.appendChild(grp);
+  });
+}
+function refresh(){
+  records.forEach(r=>{active[r.cat]?r.marker.addTo(map):map.removeLayer(r.marker);});
+  document.querySelectorAll('.ev').forEach(ev=>{ev.style.display=active[ev.dataset.cat]?'':'none';});
+  document.querySelectorAll('.commune-group').forEach(g=>{
+    const vis=Array.from(g.querySelectorAll('.ev')).some(e=>e.style.display!=='none');
+    g.style.display=vis?'':'none';
+  });
+}
+function filterList(commune){
+  document.querySelectorAll('.commune-group').forEach(g=>{g.style.display=(!commune||g.dataset.commune===commune)?'':'none';});
+  if(!commune)refresh();
+}
+function fitAll(){
+  const vis=records.filter(r=>active[r.cat]);
+  if(vis.length)map.fitBounds(L.latLngBounds(vis.map(r=>[r.lat,r.lng])).pad(0.2));
+}
+document.getElementById('toggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+
+function loadEmbedded(){processRows(Papa.parse(EMBEDDED_CSV.trim(),{header:true,skipEmptyLines:true}).data);}
+if(location.protocol==='file:'){loadEmbedded();}
+else{
+  Papa.parse('data/victimes.csv?cb='+Date.now(),{download:true,header:true,skipEmptyLines:true,
+    complete:({data})=>{(data&&data.length)?processRows(data):loadEmbedded();},
+    error:()=>loadEmbedded()
+  });
+}
+
+// Données de secours (aperçu local) — identiques à data/victimes.csv
+const EMBEDDED_CSV=`commune,lieu_dit,date,nom,statut,source
+Allemont (Allemond),Fonderie d’Allemont,1944-08-15,Albert ANGELIER,Exécuté (rafale mitrailleuse),"Maitron — Allemont/Allemond, 15–16 août 1944"
+Allemont (Allemond),Fonderie d’Allemont,1944-08-15,Léon SAVIOUX,Exécuté (rafale mitrailleuse),"Maitron — Allemont/Allemond, 15–16 août 1944"
+Allemont (Allemond),Les Granges (chalet),1944-08-16,André LE BARBU,Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
+Allemont (Allemond),Les Granges (chalet),1944-08-16,Erminio BELLOTTO,Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
+Allemont (Allemond),Les Granges (chalet),1944-08-16,Louise OLLIVIER (née TAIX),Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
+Allemont (Allemond),Les Granges (chalet),1944-08-16,Raymonde LE BARBU (née DAILLENCOURT),Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
+Allemont (Allemond),Les Granges (chalet),1944-08-16,Roger OLLIVIER,Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
+Claix,Les Peyrouses,1944-08-11,Paulette VERDON,Exécutée,"Maitron — Claix, 11 août 1944"
+La Morte,Les Combaz,1944-08-13,Antoine PABISK,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+La Morte,Les Combaz,1944-08-13,Domenico BASSANI,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+La Morte,Les Combaz,1944-08-13,Franciszek/François JANDA/YANDA,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+La Morte,Les Combaz,1944-08-13,Ilvo ZANCANARO,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+La Morte,Les Combaz,1944-08-13,Pierre DI FILIPPO,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+La Morte,Les Combaz,1944-08-13,Robert NICOLAS-CHARLES,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+La Morte,Les Combaz,1944-08-13,Wladimir ZUK,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+La Morte,La Blache,1944-08-14,Stoslaw NOWAK,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+Le Bourg-d’Oisans,La Paute,1944-08-13,Nông CHAN-DINH,Exécuté,"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Le Bourg-d’Oisans,La Paute,1944-08-14,Lucien NATANSON,Exécuté,"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Le Bourg-d’Oisans,Salle des fêtes (arrière),1944-08-14,Pierre WEBER,Exécuté,"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Le Bourg-d’Oisans,Les Ilats,1944-08-15,Adam LELIWA-KOPYTINSKI,Exécuté (balle dans la nuque),"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Le Bourg-d’Oisans,Les Ilats,1944-08-15,Bernard BRANDSILBER,Exécuté (balle dans la nuque),"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Le Bourg-d’Oisans,Les Ilats,1944-08-15,Maurice UNGER,Exécuté (balle dans la nuque),"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Le Bourg-d’Oisans,Les Ilats,1944-08-15,Stanislas HALKA,Exécuté (balle dans la nuque),"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Le Bourg-d’Oisans,Les Ilats,1944-08-15,Stefan MARTZICHEWSKI,Exécuté (balle dans la nuque),"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Livet-et-Gavet,Poursollet,1944-08-13,Charly VALLIN,Tué au combat,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Poursollet,1944-08-13,Georges ARMAND,Tué au combat,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Poursollet,1944-08-13,Inconnu,Tué au combat,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Poursollet,1944-08-13,Jean GILLY,Tué au combat,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Poursollet,1944-08-13,Moïse KOÏFMAN,Tué au combat,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Poursollet,1944-08-13,Pierre RIMEY-MEILLE,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Poursollet,1944-08-13,Roger CHARIGLIONE,Tué au combat,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Poursollet,1944-08-13,Émile PARDÉ,Blessé puis exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Albert CERVI,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Eugène BOUCHET,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Guerino MOCELLIN,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Louis FERLET,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - L’Adret,1944-08-14,Léonard MATHIEU,Abattu en fuyant,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Paul RÈCHE,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - L’Adret,1944-08-14,René BOUCHER,Abattu en fuyant,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - L’Adret,1944-08-14,Roger BOUYOL,Abattu en fuyant,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - L’Adret,1944-08-14,Roger GOUBET,Abattu en fuyant,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Grand Gris,1944-08-16,Inconnu (soldat indochinois),Tué,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Ernest ORLAREY,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Ferruccio BIGNOTTI,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Gilbert GHELFI,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Henri BUGUET,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Indaleccio GOMEZ PASTOR,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Joseph CONTRATTO,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Jésus DOMINGUEZ CLAVO,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Louis MERLIN,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,André PORQUET,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Antoine BONIFASSI,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Antolin/Antoine JUAN,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Francis FERRER,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Georges DUFFAUD,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Henri CARRIER,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Jean ARRICAU,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Lucien HERNANDEZ,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet,1944-08-18,Max ROBERT,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Méhédine ben Mohamed AZOUZ,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,René SUTTER,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Aldo MATTIUSSI,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,André ARCHIER,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Louis VEYRAT,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Marcel ROURE,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Nicolas ABRAMOFF,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Pierre MUZY,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Robert JOSSERAND,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Valentin BRUN,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Yahi SAÏD,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux,1944-08-22,Han NGUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux,1944-08-22,Nguyen TRAN COC COE,Capturé puis exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux,1944-08-22,Nhuong NGUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux,1944-08-22,Van Dan NGUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Livet‑et‑Gavet, août 1944"
+Séchilienne,Village / Les Clots (stèle),1944-08-12,Benjamin KLEINBERG,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Village / Les Clots (stèle),1944-08-12,Hippolyte BOUJARD,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Village / Les Clots (stèle),1944-08-12,Jean REY,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Village / Les Clots (stèle),1944-08-12,Léonard MATHIEU,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Village / Les Clots (stèle),1944-08-12,Marcel BOUJARD,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Combats de repli,1944-08-22,Lam NGUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Combats de repli,1944-08-22,Lê/Lo VAN LOI,Tué au combat (14e Cie Indochinoise),"Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Les Rivoirands (lieu-dit),1944-08-22,Pedro MARTINEZ‑ALONZO,"Tué au combat (GM n°2, section Pelletier)","Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Combats de repli,1944-08-22,Tuho TU TRAN,Tué au combat (14e Cie Indochinoise),"Maitron — Séchilienne, 12 & 22 août 1944"
+Séchilienne,Combats de repli,1944-08-22,Vu Van NGUYEN CHUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Séchilienne, 12 & 22 août 1944"
+Vizille,"La Glacière (bord de route, après arrestation)",1944-02-17,Charles ROUSSET,Exécuté (après extraction de la maison),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+Vizille,La Glacière (domicile Bontoux),1944-02-17,Jeanne BONTOUX,Exécuté·e par la Gestapo (tir dans la maison),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+Vizille,La Glacière (domicile Bontoux),1944-02-17,Maurice CHAUVIN,Exécuté·e par la Gestapo (tir dans la maison),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+Vizille,"La Glacière (bord de route, après arrestation)",1944-02-17,Paul BONTOUX,Exécuté (après extraction de la maison),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+Vizille,Domicile Georges Daillencourt (jardin),1944-03-08,Georges DAILLENCOURT,Exécuté sommairement,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+Vizille,Place du château (mitraillage),1944-08-22,Alfred SOUTISON,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+Vizille,Place du château (mitraillage),1944-08-22,Auguste MACHOT,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+Vizille,"Les Rivoirands (lieu-dit, soirée)",1944-08-22,Charles MERCIOL,Tué (circonstances exactes inconnues),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+Vizille,Place du château (mitraillage),1944-08-22,Henri JOURDAN,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo`;
+</script>
 </body>
 </html>
