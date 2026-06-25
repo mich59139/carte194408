@@ -43,7 +43,21 @@
   .ev .lieu{font-size:13px;font-weight:600;line-height:1.25}
   .ev .meta{font-size:11.5px;color:var(--muted);margin-top:1px}
   .side-foot{font-size:11px;color:var(--muted);line-height:1.5;padding:10px 18px 14px;border-top:1px solid var(--line)}
-  #map{flex:1;background:#e9e6e0}
+  #mapwrap{flex:1;position:relative}
+  #map{position:absolute;inset:0;background:#e9e6e0}
+  #timeline{position:absolute;left:16px;right:16px;bottom:14px;z-index:1000;background:rgba(253,251,247,.96);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 12px rgba(43,38,34,.18);padding:8px 14px 9px;font-size:11px;color:var(--muted)}
+  #tl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+  #tl-top b{font-family:"Crimson Pro",serif;color:var(--ink);font-size:12.5px;font-weight:600}
+  #tl-cur{color:#473f38;font-weight:600}
+  #tl-hist{position:relative;height:32px;margin:0 6px}
+  .tl-bar{position:absolute;bottom:0;background:#bcae9b;border-radius:1px 1px 0 0}
+  #tl-track{position:relative;height:18px;margin:3px 6px 0}
+  #tl-rail{position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line);border-radius:2px}
+  #tl-sel{position:absolute;top:8px;height:3px;background:#8a6d3b;border-radius:2px}
+  .tl-h{position:absolute;top:1px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2px solid #8a6d3b;cursor:ew-resize;box-shadow:0 1px 3px rgba(0,0,0,.3);touch-action:none;z-index:2}
+  #tl-months{position:relative;height:13px;margin:1px 6px 0}
+  .tl-m{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+  @media(max-width:760px){#timeline{left:10px;right:10px;bottom:10px;padding:6px 10px 8px}}
   .leaflet-div-icon{background:transparent;border:none}
   .pin{position:relative;width:32px;height:40px}
   .pin .body{position:absolute;top:0;left:1px;width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
@@ -91,7 +105,20 @@
       Cliquez un lieu pour le situer. Données : <code>data/victimes.csv</code>.
     </div>
   </aside>
-  <div id="map"></div>
+  <div id="mapwrap">
+    <div id="map"></div>
+    <div id="timeline">
+      <div id="tl-top"><b>Chronologie</b><span id="tl-cur"></span></div>
+      <div id="tl-hist"></div>
+      <div id="tl-track">
+        <div id="tl-rail"></div>
+        <div id="tl-sel"></div>
+        <div class="tl-h" id="tl-h-start"></div>
+        <div class="tl-h" id="tl-h-end"></div>
+      </div>
+      <div id="tl-months"></div>
+    </div>
+  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -164,6 +191,10 @@ const active={executions:true,civils:true,combats:true};
 const records=[];
 const communeIndex=new Map();
 let noCoords=0;
+let DMIN,DMAX,NDAYS,selStart,selEnd;
+function d2i(ds){return Math.round((Date.parse(ds)-Date.parse(DMIN))/86400000);}
+function i2d(i){return new Date(Date.parse(DMIN)+i*86400000).toISOString().slice(0,10);}
+function dateOK(min,max){if(!min||!max)return true;return max>=selStart&&min<=selEnd;}
 
 function processRows(data){
   const groups=new Map();
@@ -182,7 +213,7 @@ function processRows(data){
     const cat=classify(g.victims.map(v=>v.statut));
     const dates=Array.from(g.dates).sort();
     const dateStr=dates.length<=1?fmtDate(dates[0]):fmtDate(dates[0])+' – '+fmtDate(dates[dates.length-1]);
-    const rec={commune:g.commune,lieu:g.lieu,cat,dates,dateStr,victims:g.victims,lat:coords[0],lng:coords[1]};
+    const rec={commune:g.commune,lieu:g.lieu,cat,dates,dateStr,minDate:dates[0]||'',maxDate:dates[dates.length-1]||'',victims:g.victims,lat:coords[0],lng:coords[1]};
     const vlist=g.victims.map(v=>`<li>${esc(v.nom)}${v.statut?' — '+esc(v.statut):''}</li>`).join('');
     const popup=`<div class="pp-c">${esc(g.lieu||g.commune)}</div>`+
       `<div class="pp-l">${esc(g.commune)}</div>`+
@@ -195,8 +226,55 @@ function processRows(data){
     if(!communeIndex.has(rec.commune)) communeIndex.set(rec.commune,[]);
     communeIndex.get(rec.commune).push(rec);
   });
-  buildLegend();buildCommuneSelect();buildList();refresh();fitAll();
+  buildLegend();buildCommuneSelect();buildList();
+  const ds=data.map(r=>r.date).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  DMIN=ds[0]; DMAX=ds[ds.length-1];
+  NDAYS=Math.round((Date.parse(DMAX)-Date.parse(DMIN))/86400000)+1;
+  const dayCounts=new Array(NDAYS).fill(0);
+  data.forEach(r=>{if(/^\d{4}-\d{2}-\d{2}$/.test(r.date)){const i=d2i(r.date);if(i>=0&&i<NDAYS)dayCounts[i]++;}});
+  selStart=DMIN; selEnd=DMAX;
+  buildTimeline(dayCounts); setupHandles();
+  fitAll();
+  setTimeout(()=>map.invalidateSize(),200);
+  playIntro();
   if(noCoords) console.warn(noCoords+' lieu(x) sans coordonnées (ignorés)');
+}
+
+function buildTimeline(dayCounts){
+  const maxc=Math.max(1,...dayCounts), w=100/NDAYS;
+  const hist=document.getElementById('tl-hist');hist.innerHTML='';
+  dayCounts.forEach((c,i)=>{if(!c)return;const b=document.createElement('div');b.className='tl-bar';b.style.left=(i*w)+'%';b.style.width=Math.max(w,0.6)+'%';b.style.height=Math.max(10,c/maxc*100)+'%';b.title=fmtDate(i2d(i))+' : '+c+' victime(s)';hist.appendChild(b);});
+  const lab=document.getElementById('tl-months');lab.innerHTML='';
+  const M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  for(let i=0;i<NDAYS;i++){const dt=new Date(Date.parse(i2d(i)));if(dt.getUTCDate()===1){const s=document.createElement('span');s.className='tl-m';s.style.left=(i*w+w/2)+'%';s.textContent=M[dt.getUTCMonth()];lab.appendChild(s);}}
+  updateSliderUI();
+}
+function updateSliderUI(){
+  const span=Math.max(1,NDAYS-1);
+  const a=d2i(selStart)/span*100, b=d2i(selEnd)/span*100;
+  document.getElementById('tl-h-start').style.left=a+'%';
+  document.getElementById('tl-h-end').style.left=b+'%';
+  const sel=document.getElementById('tl-sel');sel.style.left=a+'%';sel.style.width=(b-a)+'%';
+  document.getElementById('tl-cur').textContent=fmtDate(selStart)+' → '+fmtDate(selEnd);
+}
+function setupHandles(){
+  const track=document.getElementById('tl-track'), span=Math.max(1,NDAYS-1);
+  function idxFromX(x){const r=track.getBoundingClientRect();let f=(x-r.left)/r.width;f=Math.max(0,Math.min(1,f));return Math.round(f*span);}
+  function start(which){return e=>{e.preventDefault();
+    const move=ev=>{const x=ev.touches?ev.touches[0].clientX:ev.clientX;let i=idxFromX(x);
+      if(which==='start'){i=Math.min(i,d2i(selEnd));selStart=i2d(i);}else{i=Math.max(i,d2i(selStart));selEnd=i2d(i);}
+      updateSliderUI();refresh();};
+    const up=()=>{document.removeEventListener('mousemove',move);document.removeEventListener('mouseup',up);document.removeEventListener('touchmove',move);document.removeEventListener('touchend',up);};
+    document.addEventListener('mousemove',move);document.addEventListener('mouseup',up);
+    document.addEventListener('touchmove',move,{passive:false});document.addEventListener('touchend',up);};}
+  const hs=document.getElementById('tl-h-start'),he=document.getElementById('tl-h-end');
+  hs.addEventListener('mousedown',start('start'));hs.addEventListener('touchstart',start('start'),{passive:false});
+  he.addEventListener('mousedown',start('end'));he.addEventListener('touchstart',start('end'),{passive:false});
+}
+function playIntro(){
+  const span=Math.max(1,NDAYS-1);selStart=DMIN;const t0=performance.now(),dur=2200;
+  function step(now){const p=Math.min(1,(now-t0)/dur);selEnd=i2d(Math.round(p*span));updateSliderUI();refresh();if(p<1)requestAnimationFrame(step);else{selEnd=DMAX;updateSliderUI();refresh();}}
+  requestAnimationFrame(step);
 }
 
 function counts(){const o={executions:0,civils:0,combats:0};records.forEach(r=>o[r.cat]++);return o;}
@@ -230,7 +308,7 @@ function buildList(){
     const grp=document.createElement('div');grp.className='commune-group';grp.dataset.commune=n;
     grp.innerHTML=`<div class="commune-title">${esc(n)} <span class="gc">${recs.length}</span></div>`;
     recs.forEach(r=>{
-      const ev=document.createElement('div');ev.className='ev';ev.dataset.cat=r.cat;
+      const ev=document.createElement('div');ev.className='ev';ev.dataset.cat=r.cat;ev.dataset.min=r.minDate;ev.dataset.max=r.maxDate;
       ev.innerHTML=`<span class="bar" style="background:${CATS[r.cat].color}"></span>`+
         `<div><div class="lieu">${esc(r.lieu||r.commune)}</div>`+
         `<div class="meta">${esc(r.dateStr)} · ${r.victims.length} victime(s)</div></div>`;
@@ -242,8 +320,8 @@ function buildList(){
   });
 }
 function refresh(){
-  records.forEach(r=>{active[r.cat]?r.marker.addTo(map):map.removeLayer(r.marker);});
-  document.querySelectorAll('.ev').forEach(ev=>{ev.style.display=active[ev.dataset.cat]?'':'none';});
+  records.forEach(r=>{(active[r.cat]&&dateOK(r.minDate,r.maxDate))?r.marker.addTo(map):map.removeLayer(r.marker);});
+  document.querySelectorAll('.ev').forEach(ev=>{ev.style.display=(active[ev.dataset.cat]&&dateOK(ev.dataset.min,ev.dataset.max))?'':'none';});
   document.querySelectorAll('.commune-group').forEach(g=>{
     const vis=Array.from(g.querySelectorAll('.ev')).some(e=>e.style.display!=='none');
     g.style.display=vis?'':'none';
