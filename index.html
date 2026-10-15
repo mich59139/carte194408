@@ -59,6 +59,9 @@
   .tl-m{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--muted)}
   @media(max-width:760px){#timeline{left:10px;right:10px;bottom:10px;padding:6px 10px 8px}}
   .leaflet-div-icon{background:transparent;border:none}
+  .fond-clair{filter:grayscale(1) contrast(.8) brightness(1.1)}
+  .leaflet-control-layers{font-family:"Source Sans 3",sans-serif;font-size:13px;border-radius:8px}
+  .leaflet-control-layers-base::before{content:"Fond de carte";display:block;font-family:"Crimson Pro",serif;font-weight:600;font-size:14px;margin-bottom:3px}
   .pin{position:relative;width:32px;height:40px}
   .pin .body{position:absolute;top:0;left:1px;width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
   .pin .body svg{display:block}
@@ -80,6 +83,7 @@
     #sidebar.open{transform:none}
     .toggle{display:flex}
     #map{width:100%}
+    .leaflet-top.leaflet-left{top:56px}
   }
 </style>
 </head>
@@ -170,9 +174,30 @@ const COORDS={};
 Object.keys(COORDS_RAW).forEach(k=>{COORDS[nkey(k)]=COORDS_RAW[k];});
 
 const map=L.map('map',{zoomControl:true}).setView([45.07,5.82],12);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-  maxZoom:19,attribution:'© OpenStreetMap, © CARTO'
-}).addTo(map);
+
+// Fonds de carte sans clé d'API : OpenStreetMap + Géoplateforme IGN (data.geopf.fr)
+function ign(layer,format,maxNative){
+  const l=L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+layer+
+    '&STYLE=normal&FORMAT='+format+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
+    {maxZoom:19,maxNativeZoom:maxNative,attribution:'© <a href="https://www.ign.fr/">IGN</a> – Géoplateforme'});
+  // La Géoplateforme renvoie parfois une erreur passagère, que le navigateur garde en cache 3 semaines : on retente une fois
+  l.on('tileerror',e=>{const t=e.tile;if(t.dataset.retry)return;t.dataset.retry=1;
+    setTimeout(()=>{t.src=t.src.split('&_r=')[0]+'&_r='+Date.now();},1000);});
+  return l;
+}
+const FONDS={
+  'Plan clair':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,className:'fond-clair',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}),
+  'Plan IGN':ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png',19),
+  'Photos aériennes':ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg',19),
+  'Photos aériennes 1950-1965':ign('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','image/png',18),
+  'Carte IGN 1950':ign('GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN50.1950','image/jpeg',15)
+};
+let fond='Plan clair';
+try{const f=localStorage.getItem('fond');if(FONDS[f])fond=f;}catch(e){}
+FONDS[fond].addTo(map);
+L.control.layers(FONDS,null,{position:'topright',collapsed:window.innerWidth<=760}).addTo(map);
+map.on('baselayerchange',e=>{try{localStorage.setItem('fond',e.name);}catch(err){}});
 
 function pinIcon(cat){
   const c=CATS[cat];
