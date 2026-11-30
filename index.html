@@ -66,6 +66,11 @@
   .pin .body{position:absolute;top:0;left:1px;width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
   .pin .body svg{display:block}
   .pin .tip{position:absolute;top:25px;left:11px;width:10px;height:10px;background:var(--c);transform:rotate(45deg);box-shadow:2px 2px 4px rgba(0,0,0,.18)}
+  /* Lieux au même endroit : épingle écartée, reliée au point exact par un trait */
+  .pin-ecart .pin-trait{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+  .pin-ecart .pin-trait line{stroke:#3a3a3a;stroke-width:1.6;stroke-dasharray:3 2}
+  .pin-ecart .pin-trait circle{fill:#3a3a3a;stroke:#fff;stroke-width:1.5}
+  .pin-ecart .pin-pos{position:absolute}
   .leaflet-popup-content{margin:12px 14px;font-family:"Source Sans 3",sans-serif}
   .pp-c{font-family:"Crimson Pro",serif;font-weight:700;font-size:15px;margin-bottom:1px}
   .pp-l{font-size:13px;font-style:italic;color:#5a514a;margin-bottom:7px}
@@ -161,9 +166,14 @@ const COORDS_RAW={
  "Livet-et-Gavet_Rioupéroux - Les Clots / Les Ponants":[45.091165,5.909787],
  "Livet-et-Gavet_Gavet":[45.055,5.87],
  "Livet-et-Gavet_Rioupéroux":[45.0919,5.9031],
+ "Livet-et-Gavet_Rioupéroux - Plan Jouve (sous la Barrière)":[45.078,5.914],
+ "Livet-et-Gavet_Gavet - Combe-Batalière":[45.055,5.87],
  "Séchilienne_Village / Les Clots (stèle)":[45.0575,5.8375],
  "Séchilienne_Combats de repli":[45.0542,5.8348],
  "Séchilienne_Les Rivoirands (lieu-dit)":[45.05575,5.79536],
+ "Vaujany_Village":[45.15862,6.07982],
+ "Vaujany_Grand Maison (PC du Groupe Mobile n°5)":[45.2101,6.1323],
+ "Vaujany_Col du Sabot":[45.19066,6.10913],
  "Vizille_La Glacière (bord de route, après arrestation)":[45.0798,5.7798],
  "Vizille_La Glacière (domicile Bontoux)":[45.0798,5.7798],
  "Vizille_Domicile Georges Daillencourt (jardin)":[45.0753,5.7729],
@@ -186,30 +196,34 @@ function ign(layer,format,maxNative){
   return l;
 }
 const FONDS={
+  'Plan IGN':ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png',19),
   'Plan clair':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,className:'fond-clair',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}),
-  'Plan IGN':ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png',19),
   'Photos aériennes':ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg',19),
   'Photos aériennes 1950-1965':ign('ORTHOIMAGERY.ORTHOPHOTOS.1950-1965','image/png',18),
   'Carte IGN 1950':ign('GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN50.1950','image/jpeg',15)
 };
-let fond='Plan clair';
+let fond='Plan IGN';
 try{const f=localStorage.getItem('fond');if(FONDS[f])fond=f;}catch(e){}
 FONDS[fond].addTo(map);
 L.control.layers(FONDS,null,{position:'topright',collapsed:window.innerWidth<=760}).addTo(map);
 map.on('baselayerchange',e=>{try{localStorage.setItem('fond',e.name);}catch(err){}});
 
-function pinIcon(cat){
+function pinIcon(cat,off){
   const c=CATS[cat];
-  return L.divIcon({className:'',
-    html:`<div class="pin" style="--c:${c.color}"><div class="body">${GLYPH[c.sym]}</div><div class="tip"></div></div>`,
-    iconSize:[32,40],iconAnchor:[16,40],popupAnchor:[0,-36]});
+  const pin=`<div class="pin" style="--c:${c.color}"><div class="body">${GLYPH[c.sym]}</div><div class="tip"></div></div>`;
+  if(!off) return L.divIcon({className:'',html:pin,iconSize:[32,40],iconAnchor:[16,40],popupAnchor:[0,-36],tooltipAnchor:[0,-38]});
+  // Épingle décalée de (dx, dy) pixels ; le trait et le point marquent l'emplacement exact
+  const {dx,dy}=off;
+  return L.divIcon({className:'pin-ecart',iconSize:[0,0],iconAnchor:[0,0],popupAnchor:[dx,dy-36],tooltipAnchor:[dx,dy-38],
+    html:`<svg class="pin-trait" width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}"/><circle r="3.5"/></svg>`+
+      `<div class="pin-pos" style="left:${dx-16}px;top:${dy-40}px">${pin}</div>`});
 }
+// Couleur d'un lieu : la catégorie la plus nombreuse parmi ses victimes (à égalité : combats, puis civils)
 function classify(statuts){
-  const s=statuts.map(x=>(x||'').toLowerCase());
-  if(s.some(x=>x.includes('combat'))) return 'combats';
-  if(s.some(x=>x.includes('civil'))) return 'civils';
-  return 'executions';
+  const n={combats:0,civils:0,executions:0};
+  statuts.forEach(x=>{const s=(x||'').toLowerCase();n[s.includes('combat')?'combats':s.includes('civil')?'civils':'executions']++;});
+  return ['combats','civils','executions'].reduce((a,b)=>n[b]>n[a]?b:a);
 }
 
 const active={executions:true,civils:true,combats:true};
@@ -232,9 +246,14 @@ function processRows(data){
     if(r.date) g.dates.add(r.date);
     g.victims.push({nom:r.nom||'', statut:r.statut||''});
   });
+  // Lieux qui partagent exactement la même position : on les écarte pour qu'aucun ne cache l'autre
+  const SAME=new Map();
+  groups.forEach((g,k)=>{const c=COORDS[k];if(!c)return;const ck=c.join(',');if(!SAME.has(ck))SAME.set(ck,[]);SAME.get(ck).push(k);});
   groups.forEach((g,k)=>{
     const coords=COORDS[k];
     if(!coords){noCoords++;return;}
+    const same=SAME.get(coords.join(',')), ns=same.length, is=same.indexOf(k);
+    const off=ns>1?{dx:Math.round((is-(ns-1)/2)*36),dy:-26}:null;
     const cat=classify(g.victims.map(v=>v.statut));
     const dates=Array.from(g.dates).sort();
     const dateStr=dates.length<=1?fmtDate(dates[0]):fmtDate(dates[0])+' – '+fmtDate(dates[dates.length-1]);
@@ -246,7 +265,8 @@ function processRows(data){
       (dateStr?`<div class="pp-row">📅 ${esc(dateStr)}</div>`:'')+
       `<div class="pp-victims"><b>Victimes (${g.victims.length}) :</b><ul>${vlist}</ul></div>`+
       `<a class="pp-gm" href="${gmaps(coords[0],coords[1])}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>`;
-    rec.marker=L.marker([coords[0],coords[1]],{icon:pinIcon(cat)}).bindPopup(popup,{maxWidth:300});
+    rec.marker=L.marker([coords[0],coords[1]],{icon:pinIcon(cat,off)}).bindPopup(popup,{maxWidth:300})
+      .bindTooltip(esc(g.lieu||g.commune),{direction:'top'});
     records.push(rec);
     if(!communeIndex.has(rec.commune)) communeIndex.set(rec.commune,[]);
     communeIndex.get(rec.commune).push(rec);
@@ -336,7 +356,7 @@ function buildList(){
       const ev=document.createElement('div');ev.className='ev';ev.dataset.cat=r.cat;ev.dataset.min=r.minDate;ev.dataset.max=r.maxDate;
       ev.innerHTML=`<span class="bar" style="background:${CATS[r.cat].color}"></span>`+
         `<div><div class="lieu">${esc(r.lieu||r.commune)}</div>`+
-        `<div class="meta">${esc(r.dateStr)} · ${r.victims.length} victime(s)</div></div>`;
+        `<div class="meta">${r.dateStr?esc(r.dateStr)+' · ':''}${r.victims.length} victime(s)</div></div>`;
       ev.onclick=()=>{map.setView([r.lat,r.lng],15);r.marker.openPopup();
         if(window.innerWidth<=760)document.getElementById('sidebar').classList.remove('open');};
       grp.appendChild(ev);
@@ -373,7 +393,7 @@ else{
 
 // Données de secours (aperçu local) — identiques à data/victimes.csv
 const EMBEDDED_CSV=`commune,lieu_dit,date,nom,statut,source
-Allemont (Allemond),Fonderie d’Allemont,1944-08-15,Albert ANGELIER,Exécuté (rafale mitrailleuse),"Maitron — Allemont/Allemond, 15–16 août 1944"
+Allemont (Allemond),Fonderie d’Allemont,1944-08-15,Albert ANGELIER,Victime civile — exécuté (rafale mitrailleuse),"Maitron — Allemont/Allemond, 15–16 août 1944"
 Allemont (Allemond),Fonderie d’Allemont,1944-08-15,Léon SAVIOUX,Exécuté (rafale mitrailleuse),"Maitron — Allemont/Allemond, 15–16 août 1944"
 Allemont (Allemond),Les Granges (chalet),1944-08-16,André LE BARBU,Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
 Allemont (Allemond),Les Granges (chalet),1944-08-16,Erminio BELLOTTO,Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
@@ -381,7 +401,7 @@ Allemont (Allemond),Les Granges (chalet),1944-08-16,Louise OLLIVIER (née TAIX),
 Allemont (Allemond),Les Granges (chalet),1944-08-16,Raymonde LE BARBU (née DAILLENCOURT),Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
 Allemont (Allemond),Les Granges (chalet),1944-08-16,Roger OLLIVIER,Exécuté·e (corps calciné),"Maitron — Allemont/Allemond, 15–16 août 1944"
 Claix,Les Peyrouses,1944-08-11,Paulette VERDON,Exécutée,"Maitron — Claix, 11 août 1944"
-La Morte,Les Combaz,1944-08-13,Antoine PABISK,Exécuté,"Maitron — La Morte, 13–14 août 1944"
+La Morte,Les Combaz,1944-08-13,Antoine PABISZ/PABISK,Exécuté,"Maitron — La Morte, 13–14 août 1944"
 La Morte,Les Combaz,1944-08-13,Domenico BASSANI,Exécuté,"Maitron — La Morte, 13–14 août 1944"
 La Morte,Les Combaz,1944-08-13,Franciszek/François JANDA/YANDA,Exécuté,"Maitron — La Morte, 13–14 août 1944"
 La Morte,Les Combaz,1944-08-13,Ilvo ZANCANARO,Exécuté,"Maitron — La Morte, 13–14 août 1944"
@@ -391,7 +411,7 @@ La Morte,Les Combaz,1944-08-13,Wladimir ZUK,Exécuté,"Maitron — La Morte, 13�
 La Morte,La Blache,1944-08-14,Stoslaw NOWAK,Exécuté,"Maitron — La Morte, 13–14 août 1944"
 Le Bourg-d’Oisans,La Paute,1944-08-13,Nông CHAN-DINH,Exécuté,"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
 Le Bourg-d’Oisans,La Paute,1944-08-14,Lucien NATANSON,Exécuté,"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
-Le Bourg-d’Oisans,Salle des fêtes (arrière),1944-08-14,Pierre WEBER,Exécuté,"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
+Le Bourg-d’Oisans,Salle des fêtes (arrière),1944-08-14,Jean Pierre WEBER,Exécuté,"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
 Le Bourg-d’Oisans,Les Ilats,1944-08-15,Adam LELIWA-KOPYTINSKI,Exécuté (balle dans la nuque),"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
 Le Bourg-d’Oisans,Les Ilats,1944-08-15,Bernard BRANDSILBER,Exécuté (balle dans la nuque),"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
 Le Bourg-d’Oisans,Les Ilats,1944-08-15,Maurice UNGER,Exécuté (balle dans la nuque),"Maitron — Le Bourg‑d’Oisans, 13–15 août 1944"
@@ -409,20 +429,20 @@ Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Albert CERVI,Exécuté,"Mai
 Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Eugène BOUCHET,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Guerino MOCELLIN,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Louis FERLET,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - L’Adret,1944-08-14,Léonard MATHIEU,Abattu en fuyant,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - L’Adret,1944-08-14,Léonard MATHIEU,Abattu en fuyant — victime civile,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Livet - La Chambre d’eau,1944-08-14,Paul RÈCHE,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Gavet - L’Adret,1944-08-14,René BOUCHER,Abattu en fuyant,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Gavet - L’Adret,1944-08-14,Roger BOUYOL,Abattu en fuyant,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Gavet - L’Adret,1944-08-14,Roger GOUBET,Abattu en fuyant,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Grand Gris,1944-08-16,Inconnu (soldat indochinois),Tué,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Ernest ORLAREY,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Ferruccio BIGNOTTI,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Gilbert GHELFI,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Henri BUGUET,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Indaleccio GOMEZ PASTOR,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Joseph CONTRATTO,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Jésus DOMINGUEZ CLAVO,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Louis MERLIN,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Ernest ORLAREY,Exécuté (corps découverts le 19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Ferruccio BIGNOTTI,Exécuté (corps découverts le 19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Gilbert GHELFI,Exécuté (corps découverts le 19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Henri BUGUET,Exécuté (corps découverts le 19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Indaleccio GOMEZ PASTOR,Exécuté (corps découverts le 19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Joseph CONTRATTO,Exécuté (corps découverts le 19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Jésus DOMINGUEZ CLAVO,Exécuté (corps découverts le 19 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-17,Louis MERLIN,Exécuté (corps découverts le 19 août),"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,André PORQUET,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Antoine BONIFASSI,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Antolin/Antoine JUAN,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
@@ -434,29 +454,36 @@ Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Lucien HERNANDEZ
 Livet-et-Gavet,Gavet,1944-08-18,Max ROBERT,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,Méhédine ben Mohamed AZOUZ,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux - Les Clots / Les Ponants,1944-08-18,René SUTTER,Exécuté (16–19 août),"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Aldo MATTIUSSI,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,André ARCHIER,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Louis VEYRAT,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Marcel ROURE,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Nicolas ABRAMOFF,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Pierre MUZY,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Robert JOSSERAND,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Valentin BRUN,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
-Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Yahi SAÏD,Exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Aldo MATTIUSSI,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,André ARCHIER,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Louis VEYRAT,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Marcel ROURE,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Nicolas ABRAMOFF,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Pierre MUZY,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Robert JOSSERAND,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Valentin BRUN,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Fonfroide,1944-08-19,Yahi SAÏD,Exécuté (corps découverts le 22 août),"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux,1944-08-22,Han NGUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux,1944-08-22,Nguyen TRAN COC COE,Capturé puis exécuté,"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux,1944-08-22,Nhuong NGUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Livet‑et‑Gavet, août 1944"
 Livet-et-Gavet,Rioupéroux,1944-08-22,Van Dan NGUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Rioupéroux - Plan Jouve (sous la Barrière),1944-08-14,Marcel WALGER,"Mort, circonstances inconnues (corps retrouvé en mai 1946)","Maitron — Livet‑et‑Gavet, août 1944"
+Livet-et-Gavet,Gavet - Combe-Batalière,,Inconnu,"Mort en août 1944, jour inconnu (restes découverts le 4 novembre 1945)","Maitron — Livet‑et‑Gavet, août 1944"
 Séchilienne,Village / Les Clots (stèle),1944-08-12,Benjamin KLEINBERG,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
 Séchilienne,Village / Les Clots (stèle),1944-08-12,Hippolyte BOUJARD,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
 Séchilienne,Village / Les Clots (stèle),1944-08-12,Jean REY,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
-Séchilienne,Village / Les Clots (stèle),1944-08-12,Léonard MATHIEU,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
 Séchilienne,Village / Les Clots (stèle),1944-08-12,Marcel BOUJARD,Tué par troupes allemandes (village incendié),"Maitron — Séchilienne, 12 & 22 août 1944"
 Séchilienne,Combats de repli,1944-08-22,Lam NGUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Séchilienne, 12 & 22 août 1944"
 Séchilienne,Combats de repli,1944-08-22,Lê/Lo VAN LOI,Tué au combat (14e Cie Indochinoise),"Maitron — Séchilienne, 12 & 22 août 1944"
 Séchilienne,Les Rivoirands (lieu-dit),1944-08-22,Pedro MARTINEZ‑ALONZO,"Tué au combat (GM n°2, section Pelletier)","Maitron — Séchilienne, 12 & 22 août 1944"
 Séchilienne,Combats de repli,1944-08-22,Tuho TU TRAN,Tué au combat (14e Cie Indochinoise),"Maitron — Séchilienne, 12 & 22 août 1944"
 Séchilienne,Combats de repli,1944-08-22,Vu Van NGUYEN CHUYEN,Tué au combat (14e Cie Indochinoise),"Maitron — Séchilienne, 12 & 22 août 1944"
+Vaujany,Village,1944-08-17,Étienne BASSET,Victime civile — massacré en représailles,"Maitron — Vaujany, 12 juillet, 17 et 21 août 1944"
+Vaujany,Village,1944-08-17,Joseph FAURE,Victime civile — massacré en représailles,"Maitron — Vaujany, 12 juillet, 17 et 21 août 1944"
+Vaujany,Village,1944-08-17,Maurice MONON,Tué au combat (Groupe Mobile n°4),"Maitron — Vaujany, 12 juillet, 17 et 21 août 1944"
+Vaujany,Grand Maison (PC du Groupe Mobile n°5),1944-08-21,Jan/Jean SIEMIATKOWSKI,"Blessé, capturé puis exécuté","Maitron — Vaujany, 12 juillet, 17 et 21 août 1944"
+Vaujany,Grand Maison (PC du Groupe Mobile n°5),1944-08-21,Czeslaw TUSTANOWSKI,Tué au combat (chef du peloton polonais),"Maitron — Vaujany, 12 juillet, 17 et 21 août 1944"
+Vaujany,Col du Sabot,1944-08-21,Wieczyslaw LITWINCZYK,Tué au combat (pendant le repli),"Maitron — Vaujany, 12 juillet, 17 et 21 août 1944"
 Vizille,"La Glacière (bord de route, après arrestation)",1944-02-17,Charles ROUSSET,Exécuté (après extraction de la maison),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
 Vizille,La Glacière (domicile Bontoux),1944-02-17,Jeanne BONTOUX,Exécuté·e par la Gestapo (tir dans la maison),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
 Vizille,La Glacière (domicile Bontoux),1944-02-17,Maurice CHAUVIN,Exécuté·e par la Gestapo (tir dans la maison),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
@@ -465,7 +492,8 @@ Vizille,Domicile Georges Daillencourt (jardin),1944-03-08,Georges DAILLENCOURT,E
 Vizille,Place du château (mitraillage),1944-08-22,Alfred SOUTISON,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
 Vizille,Place du château (mitraillage),1944-08-22,Auguste MACHOT,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
 Vizille,"Les Rivoirands (lieu-dit, soirée)",1944-08-22,Charles MERCIOL,Tué (circonstances exactes inconnues),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
-Vizille,Place du château (mitraillage),1944-08-22,Henri JOURDAN,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo`;
+Vizille,Place du château (mitraillage),1944-08-22,Henri JOURDAN,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
+`;
 </script>
 </body>
 </html>
