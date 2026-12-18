@@ -12,7 +12,7 @@
 <link rel="icon" href="data:," />
 <style>
   :root{
-    --exec:#9e2a23; --civ:#8a6d3b; --comb:#2c4a7c;
+    --exec:#9e2a23; --civ:#8a6d3b; --comb:#2c4a7c; --memo:#3f6b4a;
     --ink:#2b2622; --muted:#6f6760; --paper:#f4f1ec; --line:#e2dcd2;
   }
   *{box-sizing:border-box}
@@ -65,6 +65,7 @@
   .pin{position:relative;width:32px;height:40px}
   .pin .body{position:absolute;top:0;left:1px;width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
   .pin .body svg{display:block}
+  .pin.memo .body{border-radius:8px}
   .pin .tip{position:absolute;top:25px;left:11px;width:10px;height:10px;background:var(--c);transform:rotate(45deg);box-shadow:2px 2px 4px rgba(0,0,0,.18)}
   /* Lieux au même endroit : épingle écartée, reliée au point exact par un trait */
   .pin-ecart .pin-trait{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
@@ -82,6 +83,7 @@
   .pp-src{font-size:11px;color:var(--muted);margin-top:6px}
   .pp-gm{display:inline-block;margin-top:9px;font-size:12px;background:#3a3531;color:#fff;text-decoration:none;padding:5px 11px;border-radius:6px}
   .pp-gm:hover{background:#2b2622}
+  .leaflet-container a.pp-gm{color:#fff}
   .toggle{display:none;position:absolute;z-index:1000;top:12px;left:12px;background:#fff;border:1px solid var(--line);border-radius:8px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
   @media(max-width:760px){
     #sidebar{position:absolute;z-index:1001;height:100%;transform:translateX(-100%);transition:transform .25s;box-shadow:4px 0 18px rgba(0,0,0,.18)}
@@ -136,11 +138,13 @@
 const CATS={
   executions:{label:'Exécutions',color:'#9e2a23',sym:'cross'},
   civils:{label:'Victimes civiles',color:'#8a6d3b',sym:'cross'},
-  combats:{label:'Combats',color:'#2c4a7c',sym:'swords'}
+  combats:{label:'Combats',color:'#2c4a7c',sym:'swords'},
+  memoire:{label:'Lieux de mémoire',color:'#3f6b4a',sym:'lorraine'}
 };
-const ORDER=['executions','civils','combats'];
+const ORDER=['executions','civils','combats','memoire'];
 const GLYPH={
   cross:'<svg width="13" height="13" viewBox="0 0 24 24"><path d="M10 2h4v6h6v4h-6v10h-4V12H4V8h6z" fill="#fff"/></svg>',
+  lorraine:'<svg width="14" height="16" viewBox="0 0 24 24"><path d="M10.5 2h3v4h3v2.5h-3V10h5.5v2.5h-5.5V22h-3v-9.5H5V10h5.5V8.5h-3V6h3z" fill="#fff"/></svg>',
   swords:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l8 8"/><path d="M20 5l-8 8"/><path d="M3 7l3-3"/><path d="M21 7l-3-3"/></svg>'
 };
 function nkey(s){return String(s==null?'':s).replace(/[‘’ʼ`]/g,"'").replace(/\s+/g,' ').trim();}
@@ -180,10 +184,16 @@ const COORDS_RAW={
  "Vaujany_Col du Sabot":[45.19066,6.10913],
  "Vizille_La Glacière (bord de route, après arrestation)":[45.0821,5.775],
  "Vizille_La Glacière (domicile Bontoux)":[45.0821,5.775],
- "Vizille_Domicile Georges Daillencourt (jardin)":[45.0753,5.7729],
- "Vizille_Place du château (mitraillage)":[45.0753,5.7729],
+ "Vizille_Domicile Georges Daillencourt (jardin)":[45.07455,5.77051],
+ "Vizille_Place du château (mitraillage)":[45.07533,5.77206],
  "Vizille_Les Rivoirands (lieu-dit, soirée)":[45.05575,5.79536]
 };
+// Lieux de mémoire : lieux de la Résistance sans victime, affichés avec un repère à part
+const LIEUX_MEMOIRE=[
+  {commune:'Vizille',titre:'PC du capitaine Lanvin',lieu:'Café du Château, aujourd’hui Relais du Château',court:'Café du Château',periode:'1942 – 1944',
+   texte:'Les propriétaires du Café du Château, M. Enrione et Mme Barbet, y ont accueilli au péril de leur vie les groupes francs de Combat et de l’Armée secrète de Vizille, ainsi que le PC du capitaine Lanvin, chef du secteur 1 de l’Isère et du maquis de l’Oisans.',
+   source:'Plaque commémorative, place du Château',lat:45.07574,lng:5.77229}
+];
 const COORDS={};
 Object.keys(COORDS_RAW).forEach(k=>{COORDS[nkey(k)]=COORDS_RAW[k];});
 
@@ -215,7 +225,7 @@ map.on('baselayerchange',e=>{try{localStorage.setItem('fond',e.name);}catch(err)
 
 function pinIcon(cat,off){
   const c=CATS[cat];
-  const pin=`<div class="pin" style="--c:${c.color}"><div class="body">${GLYPH[c.sym]}</div><div class="tip"></div></div>`;
+  const pin=`<div class="pin${cat==='memoire'?' memo':''}" style="--c:${c.color}"><div class="body">${GLYPH[c.sym]}</div><div class="tip"></div></div>`;
   if(!off) return L.divIcon({className:'',html:pin,iconSize:[32,40],iconAnchor:[16,40],popupAnchor:[0,-36],tooltipAnchor:[0,-38]});
   // Épingle décalée de (dx, dy) pixels ; le trait et le point marquent l'emplacement exact
   const {dx,dy}=off;
@@ -230,7 +240,7 @@ function classify(statuts){
   return ['combats','civils','executions'].reduce((a,b)=>n[b]>n[a]?b:a);
 }
 
-const active={executions:true,civils:true,combats:true};
+const active={executions:true,civils:true,combats:true,memoire:true};
 const records=[];
 const communeIndex=new Map();
 let noCoords=0;
@@ -271,6 +281,21 @@ function processRows(data){
       `<a class="pp-gm" href="${gmaps(coords[0],coords[1])}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>`;
     rec.marker=L.marker([coords[0],coords[1]],{icon:pinIcon(cat,off)}).bindPopup(popup,{maxWidth:300})
       .bindTooltip(esc(g.lieu||g.commune),{direction:'top'});
+    records.push(rec);
+    if(!communeIndex.has(rec.commune)) communeIndex.set(rec.commune,[]);
+    communeIndex.get(rec.commune).push(rec);
+  });
+  LIEUX_MEMOIRE.forEach(m=>{
+    const rec={commune:m.commune,lieu:m.titre+' ('+m.court+')',cat:'memoire',dates:[],dateStr:m.periode,minDate:'',maxDate:'',victims:[],lat:m.lat,lng:m.lng,memo:true};
+    const popup=`<div class="pp-c">${esc(m.titre)}</div>`+
+      `<div class="pp-l">${esc(m.commune)} — ${esc(m.lieu)}</div>`+
+      `<span class="pp-badge" style="background:${CATS.memoire.color}">Lieu de mémoire</span>`+
+      `<div class="pp-row">📅 ${esc(m.periode)}</div>`+
+      `<div class="pp-victims">${esc(m.texte)}</div>`+
+      `<div class="pp-src">Source : ${esc(m.source)}</div>`+
+      `<a class="pp-gm" href="${gmaps(m.lat,m.lng)}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>`;
+    rec.marker=L.marker([m.lat,m.lng],{icon:pinIcon('memoire',null)}).bindPopup(popup,{maxWidth:300})
+      .bindTooltip(esc(m.titre),{direction:'top'});
     records.push(rec);
     if(!communeIndex.has(rec.commune)) communeIndex.set(rec.commune,[]);
     communeIndex.get(rec.commune).push(rec);
@@ -326,7 +351,7 @@ function playIntro(){
   requestAnimationFrame(step);
 }
 
-function counts(){const o={executions:0,civils:0,combats:0};records.forEach(r=>o[r.cat]++);return o;}
+function counts(){const o={executions:0,civils:0,combats:0,memoire:0};records.forEach(r=>o[r.cat]++);return o;}
 function buildLegend(){
   const el=document.getElementById('legend');const c=counts();el.innerHTML='';
   ORDER.forEach(k=>{
@@ -360,7 +385,7 @@ function buildList(){
       const ev=document.createElement('div');ev.className='ev';ev.dataset.cat=r.cat;ev.dataset.min=r.minDate;ev.dataset.max=r.maxDate;
       ev.innerHTML=`<span class="bar" style="background:${CATS[r.cat].color}"></span>`+
         `<div><div class="lieu">${esc(r.lieu||r.commune)}</div>`+
-        `<div class="meta">${r.dateStr?esc(r.dateStr)+' · ':''}${r.victims.length} victime(s)</div></div>`;
+        `<div class="meta">${r.dateStr?esc(r.dateStr)+' · ':''}${r.memo?'lieu de mémoire':r.victims.length+' victime(s)'}</div></div>`;
       ev.onclick=()=>{map.setView([r.lat,r.lng],15);r.marker.openPopup();
         if(window.innerWidth<=760)document.getElementById('sidebar').classList.remove('open');};
       grp.appendChild(ev);
