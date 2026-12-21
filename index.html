@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <title>Dauphiné 1944</title>
-<meta name="description" content="Carte interactive du Dauphiné en 1944 (Oisans, Romanche, Matheysine, Vercors, Lautaret) — mémoire des victimes de la répression nazie." />
+<meta name="description" content="Carte interactive du Dauphiné en 1944 (Oisans, Romanche, Matheysine, Vercors, Grésivaudan, Lautaret) — mémoire des victimes de la répression nazie." />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
@@ -83,6 +83,7 @@
   .pin-trait{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
   .pin-trait line{stroke:#3a3a3a;stroke-width:1.6;stroke-dasharray:3 2}
   .pin-trait circle{fill:#3a3a3a;stroke:#fff;stroke-width:1.5}
+  @media(max-width:760px){#map:has(.leaflet-popup) .leaflet-top{opacity:0;pointer-events:none}}
   .leaflet-popup-content{margin:12px 14px;font-family:"Source Sans 3",sans-serif}
   .pp-c{font-family:"Crimson Pro",serif;font-weight:700;font-size:15px;margin-bottom:1px}
   .pp-l{font-size:13px;font-style:italic;color:#5a514a;margin-bottom:7px}
@@ -187,6 +188,44 @@ function fmtDate(d){if(!d)return '';const dt=new Date(d);return isNaN(dt)?d:dt.t
 
 // Coordonnées des lieux (issues de carte.js), clés normalisées
 const COORDS_RAW={
+ "Crolles_Rue Henri-Lanier":[45.28637,5.88473],
+ "Meylan_Stèle Roger Guigue":[45.2194,5.78565],
+ "Meylan_Hameau de l'Église":[45.22817,5.7891],
+ "Meylan_La Détourbe, route nationale 90":[45.22346,5.79218],
+ "Montbonnot-Saint-Martin_Les Évêquaux, route nationale 90":[45.23819,5.81655],
+ "Saint-Ismier_Le Manival, route nationale 90":[45.25449,5.84069],
+ "Saint-Ismier_Plaque André Lagier":[45.24806,5.82762],
+ "Corenc_Bouquéron, villa Gariot":[45.21613,5.75616],
+ "La Tronche_La Vierge Noire":[45.21377,5.74455],
+ "Gières_Village et environs (lieu précis non situé)":[45.18437,5.79049],
+ "Gières_La Combe, le long de la voie ferrée":[45.17377,5.78961],
+ "Gières_Fort du Mûrier":[45.17372,5.78327],
+ "Gières_Rue Jean-Jaurès":[45.18255,5.79533],
+ "Gières_Rue des Martinets":[45.18068,5.78967],
+ "Saint-Martin-d'Uriage_Le Bouloud":[45.13619,5.83842],
+ "Saint-Martin-d'Uriage_Au-dessus des Seiglières, vers le col de la Pra":[45.1544,5.87083],
+ "Murianette_Village et environs (lieu précis non situé)":[45.19224,5.81998],
+ "Le Versoud_La Riverade":[45.20947,5.85309],
+ "Domène_Rue de la République":[45.20275,5.84135],
+ "Domène_Parc du château Dodo":[45.2038,5.84008],
+ "Revel_Village et environs (lieu précis non situé)":[45.18612,5.87031],
+ "Villard-Bonnot_Village et environs (lieu précis non situé)":[45.24351,5.88812],
+ "Villard-Bonnot_Ferme du Planay, Brignoud":[45.25468,5.90957],
+ "Villard-Bonnot_Château de Miribel, à Vorz":[45.24744,5.89349],
+ "Villard-Bonnot_Route nationale 523, boulevard Jules-Ferry":[45.23946,5.88961],
+ "Villard-Bonnot_Lancey, rue Auguste-Bois":[45.23226,5.88238],
+ "Froges_Brignoud":[45.26065,5.91091],
+ "Froges_Champ au bord de la route nationale 523":[45.26807,5.91878],
+ "Les Adrets_Village et environs (lieu précis non situé)":[45.27097,5.96575],
+ "Tencin_Route nationale 523, vers Froges":[45.30458,5.95428],
+ "Goncelin_Mas du Combre":[45.34453,5.98522],
+ "Le Cheylas_Cité de l'usine, route nationale 523":[45.38287,5.99707],
+ "Allevard_Rue Charamil":[45.39302,6.07423],
+ "Allevard_Place de Verdun":[45.39428,6.07543],
+ "Le Moutaret_Bois (lieu précis non situé)":[45.43184,6.08808],
+ "Pontcharra_Canal des Papeteries et bourg":[45.42434,6.01756],
+ "Barraux_Fort Barraux":[45.43564,5.9871],
+ "Saint-Pierre-d'Entremont_Cirque de Saint-Même":[45.39882,5.8904],
   "Corrençon-en-Vercors_Pas de la Balme":[44.99603,5.54755],
   "Corrençon-en-Vercors_Le Frier du Bois":[45.05462,5.55129],
   "Corrençon-en-Vercors_Croix du Liorin":[45.05374,5.52581],
@@ -401,7 +440,10 @@ const COORDS_RAW={
 const LIEUX_MEMOIRE=[
   {commune:'Vizille',titre:'PC du capitaine Lanvin',lieu:'Café du Château, aujourd’hui Relais du Château',court:'Café du Château',periode:'1942 – 1944',debut:'1942-01-01',fin:'1944-08-31',
    texte:'Les propriétaires du Café du Château, M. Enrione et Mme Barbet, y ont accueilli au péril de leur vie les groupes francs de Combat et de l’Armée secrète de Vizille, ainsi que le PC du capitaine Lanvin, chef du secteur 1 de l’Isère et du maquis de l’Oisans.',
-   source:'Plaque commémorative, place du Château',lat:45.07574,lng:5.77229}
+   source:'Plaque commémorative, place du Château',lat:45.07574,lng:5.77229},
+  {commune:'Les Adrets',titre:'Monument des Maquisards',lieu:'Près de Prabert, au-dessus de Laval',court:'Prabert',periode:'1943 – 1944',debut:'1943-01-01',fin:'1944-08-31',
+   texte:'Sculpture dédiée aux morts des maquis du Grésivaudan : « À nos glorieux morts ».',
+   source:'Inscription du monument',lat:45.25509,lng:5.97078}
 ];
 const COORDS={};
 Object.keys(COORDS_RAW).forEach(k=>{COORDS[nkey(k)]=COORDS_RAW[k];});
@@ -472,7 +514,8 @@ let PER=PERIODES[0];
 const SECTEURS=[
   {l:'Oisans',b:[[45.00,5.75],[45.25,6.42]]},
   {l:'Matheysine',b:[[44.75,5.60],[45.03,6.05]]},
-  {l:'Vercors',b:[[44.72,5.12],[45.25,5.70]]}
+  {l:'Vercors',b:[[44.72,5.12],[45.25,5.70]]},
+  {l:'Grésivaudan',b:[[45.13,5.74],[45.45,6.13]]}
 ];
 const DEFENSE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l14 14"/><path d="M20 4L6 18"/><path d="M14 20l6-6"/><path d="M10 20l-6-6"/></svg>';
 const LORRAINE='<svg width="14" height="16" viewBox="0 0 24 24"><path d="M10.5 2h3v4h3v2.5h-3V10h5.5v2.5h-5.5V22h-3v-9.5H5V10h5.5V8.5h-3V6h3z" fill="#fff"/></svg>';
@@ -590,7 +633,7 @@ function fenetre(it){
 }
 function ajouter(it){
   it.vict=it.vict||[];it.evts=it.evts||[];it.ve=it.evts;it.vv=it.vict;
-  it.marker=L.marker([it.lat,it.lng],{it}).bindPopup(()=>fenetre(it),{maxWidth:320,minWidth:210})
+  it.marker=L.marker([it.lat,it.lng],{it}).bindPopup(()=>fenetre(it),{maxWidth:320,minWidth:210,autoPanPaddingTopLeft:[10,window.innerWidth<=760?66:10],autoPanPaddingBottomRight:[10,10]})
     .bindTooltip(()=>esc(it.titre)+(it.memo?'':' — '+(it.vv.length||it.t==='mouvements'?resume([it]):esc((it.ve[0]||{}).role||''))),{direction:'top'});
   ITEMS.push(it);return it;
 }
@@ -1652,6 +1695,66 @@ Chamaloc,Village et environs (lieu précis non situé),1944-07-29,Raymond LAY,"R
 Châtillon-en-Diois,Village et environs (lieu précis non situé),1944-07-22,Robert VINCENT,Victime civile — cultivateur abattu par une sentinelle en rentrant des champs,civil,,Maitron — notice VINCENT Robert
 Châtillon-en-Diois,Village et environs (lieu précis non situé),1944-07-21,Jean BONNET,"Victime civile — cultivateur de 16 ans, de Treschenu, fusillé par des Allemands en marche vers Châtillon",civil,,"Maitron — notice BONNET Jean, Célestin"
 Châtillon-en-Diois,Mensac,1944-07-21,Paul LIOTIER,"Scieur et résistant, exécuté par des Allemands en marche vers Châtillon",résistant,,Maitron — notice LIOTIER Paul
+Crolles,Rue Henri-Lanier,1943-05-29,Henri LANIER,"Réfractaire de 23 ans venu de Lyon, du premier camp FTP du Manival, pris après l'attaque d'une voiture postale italienne et fusillé par les Italiens après jugement",résistant,,Maitron — notice LANIER Henri
+Meylan,Stèle Roger Guigue,1943-11-26,Roger GUIGUE,"Membre d'un groupe franc (Armée secrète), arrêté la veille dans le salon de coiffure de sa femme et exécuté (« Saint-Barthélemy grenobloise »)",résistant,,Maitron — notice GUIGUE Roger
+Meylan,Hameau de l'Église,1944-03-20,Inconnu (homme de 35 ans environ),"Corps découvert le 3 avril 1944 sous les décombres d'une maison du hameau, cerné par les Allemands et la Milice le 20 mars",non établie,,"Maitron — notice INCONNU, Meylan, découvert le 3 avril 1944"
+Meylan,"La Détourbe, route nationale 90",1944-06-17,Georges CHAPPUY,"Maquis de Biviers (compagnie Dax, Armée secrète), abattu par des Allemands au retour d'une action à la gare de Meylan",résistant,,Maitron — notice CHAPPUY Georges
+Meylan,"La Détourbe, route nationale 90",1944-06-17,Jean NOGUÈS,"Maquis de Biviers (compagnie Dax, Armée secrète), abattu par des Allemands au retour d'une action à la gare de Meylan",résistant,,Maitron — notice NOGUÈS Jean
+Montbonnot-Saint-Martin,"Les Évêquaux, route nationale 90",1943-12-21,René GOSSE,"Doyen de la faculté des sciences de Grenoble, responsable dans l'Armée secrète, arrêté avec son fils et exécuté dans la nuit",résistant,,Maitron — notice GOSSE René
+Saint-Ismier,"Le Manival, route nationale 90",1943-12-21,Jean GOSSE,"Avocat, adjoint de son père le doyen Gosse dans l'Armée secrète, arrêté avec lui et exécuté dans la nuit",résistant,,"Maitron — notice GOSSE Jean, Michel"
+Saint-Ismier,Plaque André Lagier,1944-06-29,André LAGIER,"Gendarme passé à la compagnie Stéphane (Armée secrète), tué au combat lors d'une embuscade",résistant,oui,Maitron — notice LAGIER André
+Corenc,"Bouquéron, villa Gariot",1944-04-12,André MOCH,"Lieutenant au 6e BCA reconstitué du Vercors et membre du réseau Buckmaster, abattu à la fenêtre de la villa par des miliciens",résistant,,Maitron — notice MOCH André
+La Tronche,La Vierge Noire,1944-03-10,Dezso GERSTENFELD,"Victime civile — coiffeur de 21 ans, arrêté à Corenc par la Gestapo et abattu en tentant de s'échapper",civil,,Maitron — notice GERSTENFELD Dezso
+Gières,Village et environs (lieu précis non situé),1944-04-22,"RAYMOND, dit « Antoine »",Résistant tué au combat ; son nom complet n'est pas connu,résistant,oui,Maitron — notice RAYMOND
+Gières,"La Combe, le long de la voie ferrée",1944-06-12,Noël BARRAL,"Cheminot, réseau NAP et FTP-MOI, exécuté d'une balle dans la nuque ; corps déposé là par des Allemands",résistant,,Maitron — notice BARRAL Noël
+Gières,"La Combe, le long de la voie ferrée",1944-06-12,Claudius ROUSSILLON,"Cheminot, réseau NAP et FTP-MOI, exécuté d'une balle dans la nuque ; corps déposé là par des Allemands",résistant,,Maitron — notice ROUSSILLON Claudius
+Gières,Fort du Mûrier,1944-07-11,Antoine BOURELLY,"Capitaine FTP, tué lors de l'attaque du fort, dépôt d'explosifs et de munitions",résistant,oui,Maitron — notice BOURELLY Antoine
+Gières,Village et environs (lieu précis non situé),1944-08-24,Marcel DEYGAS,"Chef des bataillons FTP engagés avec les Américains, blessé par un éclat de mortier puis achevé à la baïonnette",résistant,oui,Maitron — notice DEYGAS Marcel
+Gières,Village et environs (lieu précis non situé),1944-08-24,Louis DEGLIESPOSTI,"FTP, tué au combat",résistant,oui,Maitron — notice DEGLIESPOSTI Louis
+Gières,Rue Jean-Jaurès,1944-08-24,Pierre BLANC,"Victime civile — jardinier, tué par un obus près de son domicile pendant les combats de la Libération",civil,,"Maitron — notice BLANC Pierre, Louis"
+Gières,Rue des Martinets,1944-08-24,Hippolyte RAMUS,"Victime civile — retraité des chemins de fer, tué pendant les combats de la Libération",civil,,Maitron — notice RAMUS Hippolyte
+Saint-Martin-d'Uriage,Le Bouloud,1944-07-05,Richard BOURLA,"Victime civile — 17 ans, exécuté en représailles après un engagement entre résistants et Allemands",civil,,Maitron — notice BOURLA Richard
+Saint-Martin-d'Uriage,Le Bouloud,1944-07-05,Samuel PULVERMACKER,"Victime civile — commerçant, exécuté en représailles après un engagement entre résistants et Allemands",civil,,Maitron — notice PULVERMACKER Samuel
+Saint-Martin-d'Uriage,"Au-dessus des Seiglières, vers le col de la Pra",1944-08-13,Joseph BERT,"Victime civile — 20 ans, mortellement blessé par une rafale en fuyant vers la montagne ; retrouvé trois jours plus tard",civil,,"Maitron — notice BERT Joseph, Claude"
+Murianette,Village et environs (lieu précis non situé),1944-06-11,Alphonse PERROT,"Victime civile — cultivateur de 83 ans, achevé par des soldats après l'attaque d'un convoi sur la route nationale 523",civil,,Maitron — notice PERROT Alphonse
+Murianette,Village et environs (lieu précis non situé),1944-06-11,Mélanie PERRIN née ROSSIN-ARTHIAT,"Victime civile — 75 ans, mortellement blessée par une grenade jetée dans sa maison après l'attaque d'un convoi sur la route nationale 523",civil,,"Maitron — notice ROSSIN-ARTHIAT Mélanie, épouse PERRIN"
+Le Versoud,La Riverade,1944-06-09,Paul CHRÉTIEN,"Boulanger, groupes francs de l'Armée secrète, tué lors d'un accrochage avec des soldats allemands",résistant,oui,Maitron — notice CHRÉTIEN Paul
+Domène,Rue de la République,1944-08-20,"Aloyzy HOPICKI, dit Éloi KOPISKI","Résistant polonais des groupes francs de l'Armée secrète, mort au combat",résistant,oui,Maitron — notice HOPICKI Aloyzy
+Domène,Parc du château Dodo,1944-08-21,Elja PAPIR,"Maroquinier d'origine polonaise, accusé d'avoir aidé deux soldats à déserter et exécuté",résistant,,Maitron — notice PAPIR Elja
+Revel,Village et environs (lieu précis non situé),1944-08-16,Xavier MITHIEUX,"Victime civile — 22 ans, circonstances inconnues ; la commune reste à confirmer",civil,,Maitron — notice MITHIEUX Xavier
+Villard-Bonnot,Village et environs (lieu précis non situé),1944-06-10,René ROI,"Chauffeur, FTP, tué dans une embuscade allemande après avoir ravitaillé un camp de Belledonne",résistant,oui,Maitron — notice ROI René
+Villard-Bonnot,"Ferme du Planay, Brignoud",1944-07-17,Pierre SÉVERAC,"Compagnie Stéphane (Armée secrète), 21 ans, tué au combat en reconnaissance contre un convoi allemand",résistant,oui,Maitron — notice SÉVERAC Pierre
+Villard-Bonnot,"Château de Miribel, à Vorz",1944-07-19,Alphonse COLLIN,"Armée secrète, arrêté dans le secteur d'Allevard et fusillé dans le parc du château",résistant,,Maitron — notice COLLIN Alphonse
+Villard-Bonnot,"Château de Miribel, à Vorz",1944-07-19,Georges RUAT,"FTP, arrêté dans le secteur d'Allevard et fusillé dans le parc du château",résistant,,Maitron — notice RUAT Georges
+Villard-Bonnot,"Château de Miribel, à Vorz",1944-07-19,Louis POUCHOT-ROUGE-BLANC,"Victime civile — jardinier du château, tué alors qu'il assistait caché à l'exécution",civil,,Maitron — notice POUCHOT-ROUGE-BLANC Louis
+Villard-Bonnot,"Route nationale 523, boulevard Jules-Ferry",1944-08-21,Marius CHARLES,"Instituteur, groupe franc du maquis de Belledonne (Armée secrète), tué dans l'embuscade",résistant,oui,Maitron — notice CHARLES Marius
+Villard-Bonnot,"Route nationale 523, boulevard Jules-Ferry",1944-08-21,Jean FLORI,"Gendarme, groupe franc du maquis de Belledonne (Armée secrète), tué dans l'embuscade",résistant,oui,Maitron — notice FLORI Jean
+Villard-Bonnot,"Route nationale 523, boulevard Jules-Ferry",1944-08-21,Angelo BRUNATTO,"Métallurgiste, groupe franc du maquis de Belledonne (Armée secrète), tué dans l'embuscade",résistant,oui,Maitron — notice BRUNATTO Angelo
+Villard-Bonnot,"Route nationale 523, boulevard Jules-Ferry",1944-08-21,Marcel COUTURIER,"Sergent au 27e BCA, groupe franc du maquis de Belledonne (Armée secrète), tué dans l'embuscade",résistant,oui,Maitron — notice COUTURIER Marcel
+Villard-Bonnot,"Route nationale 523, boulevard Jules-Ferry",1944-08-21,Marcel BOUCHET,"Gendarme, groupe franc du maquis de Belledonne (Armée secrète), tué dans l'embuscade",résistant,oui,"Maitron — notice BOUCHET Marcel, Ernest"
+Villard-Bonnot,"Route nationale 523, boulevard Jules-Ferry",1944-08-21,Léon MURGIER,"Cultivateur, groupe franc du maquis de Belledonne (Armée secrète), tué dans l'embuscade",résistant,oui,Maitron — notice MURGIER Léon
+Villard-Bonnot,"Route nationale 523, boulevard Jules-Ferry",1944-08-21,Robert HUANT,"Contremaître, groupe franc du maquis de Belledonne (Armée secrète), tué dans l'embuscade",résistant,oui,Maitron — notice HUANT Robert
+Villard-Bonnot,"Lancey, rue Auguste-Bois",1944-08-21,Marcel MONTEGANI,"Armée secrète, surpris à Lancey en gardant un camion, frappé puis exécuté",résistant,,Maitron — notice MONTEGANI Marcel
+Villard-Bonnot,"Lancey, rue Auguste-Bois",1944-08-21,Pierre FERRIER,"Armée secrète, surpris à Lancey en gardant un camion, puis exécuté",résistant,,"Maitron — notice FERRIER Pierre, Félicien"
+Froges,Brignoud,1944-08-21,Sante BRUTTI,"Victime civile — ouvrier d'usine, exécuté par des soldats allemands ; circonstances mal connues",civil,,Maitron — notice BRUTTI Sante
+Froges,Champ au bord de la route nationale 523,1944-08-22,Eugène BELLIN,"Chauffeur, FTP, exécuté à la mitraillette sous les yeux de sa femme",résistant,,Maitron — notice BELLIN Eugène
+Froges,Champ au bord de la route nationale 523,1944-08-22,Albert JULLIEN,"Victime civile — ouvrier d'usine, exécuté à la mitraillette avec son voisin Eugène Bellin",civil,,Maitron — notice JULLIEN Albert
+Les Adrets,Village et environs (lieu précis non situé),1944-06-19,Jean MARIANI,"Ouvrier papetier, FTP, probablement arrêté à Lancey, puis fusillé",résistant,,Maitron — notice MARIANI Jean
+Tencin,"Route nationale 523, vers Froges",1944-08-23,Joseph MARTIN-GARIN,"Victime civile — cheminot, blessé pendant une embuscade de résistants, mort le soir même à l'hôpital de La Tronche",civil,,Maitron — notice MARTIN-GARIN Joseph
+Goncelin,Mas du Combre,1944-06-11,Camille BILLAZ,"Victime civile — cultivateur, abattu avec son frère en fuyant des soldats qui cernaient le bourg",civil,,Maitron — notice BILLAZ Camille
+Goncelin,Mas du Combre,1944-06-11,Léon BILLAZ,"Victime civile — cultivateur, abattu avec son frère en fuyant des soldats qui cernaient le bourg",civil,,Maitron — notice BILLAZ Léon
+Le Cheylas,"Cité de l'usine, route nationale 523",1944-08-11,Mohamed BEN AHMED,"Victime civile — ouvrier marocain, exécuté en représailles des tirs du maquis depuis Le Villard",civil,,Maitron — notice BEN AHMED Mohamed
+Le Cheylas,"Cité de l'usine, route nationale 523",1944-08-11,Abdelkader BEN EL HAOURI BEN ALI,"Victime civile — ouvrier marocain, exécuté en représailles des tirs du maquis depuis Le Villard",civil,,Maitron — notice BEN EL HAOURI BEN ALI Abdelkader
+Allevard,Rue Charamil,1944-07-17,Alphonse CHODEZ,"Bûcheron de 19 ans, Armée secrète, mortellement blessé en tentant d'échapper à une rafle",résistant,,Maitron — notice CHODEZ Alphonse
+Allevard,Place de Verdun,1944-08-02,Antonio LOPEZ,"Victime civile — écolier de 12 ans, tué par une bombe lâchée par un avion allemand",civil,,Maitron — notice LOPEZ Antonio
+Allevard,Place de Verdun,1944-08-02,Jean ROCHE,Victime civile — enfant mortellement blessé par une bombe lâchée par un avion allemand,civil,,"Maitron — notice ROCHE Jules, Jean, Fernand"
+Le Moutaret,Bois (lieu précis non situé),1944-07-10,Robert CAZAN,"Apprenti maréchal-ferrant de 18 ans, FTP, fusillé dans un bois",résistant,,Maitron — notice CAZAN Robert
+Pontcharra,Canal des Papeteries et bourg,1944-06-04,Fernand BÉRENGUIER,"Armée secrète, 17 ans, abattu en tentant de fuir par le canal",résistant,,Maitron — notice BÉRENGUIER Fernand
+Pontcharra,Canal des Papeteries et bourg,1944-06-04,Jules PACAGNINI,"FTP, fait prisonnier puis fusillé",résistant,,Maitron — notice PACAGNINI Jules
+Pontcharra,Canal des Papeteries et bourg,1944-06-04,René CAPELLI,"Maquisard FTP de 17 ans, arrêté ce jour-là ; officiellement mort à Pontcharra, mais sans doute exécuté plus tard à Grenoble",résistant,,Maitron — notice CAPELLI René
+Pontcharra,Canal des Papeteries et bourg,1944-06-04,Roger GAYRAUD,"Maquisard FTP de 21 ans ; officiellement mort à Pontcharra, mais sans doute exécuté à Grenoble en juillet ou août 1944",résistant,,Maitron — notice GAYRAUD Roger
+Barraux,Fort Barraux,1944-08-06,Ernest LOTH,"Armée secrète, tué accidentellement à l'intérieur du fort en aidant les maquisards qui l'attaquaient",résistant,oui,Maitron — notice LOTH Ernest
+Saint-Pierre-d'Entremont,Cirque de Saint-Même,1944-08-13,Jean MARIETTA,"Compagnie Stéphane (Armée secrète), 19 ans, tué lors du bombardement des positions du maquis par l'aviation allemande",résistant,oui,Maitron — notice MARIETTA Jean
 `;
 </script>
 </body>
