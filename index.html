@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <title>Dauphiné 1944</title>
-<meta name="description" content="Carte interactive du Dauphiné en 1944 (Oisans, Romanche, Matheysine, Vercors, Grésivaudan, Lautaret) — mémoire des victimes de la répression nazie." />
+<meta name="description" content="Carte interactive du Dauphiné en 1944 (Grenoble, Oisans, Romanche, Matheysine, Vercors, Grésivaudan, Lautaret) — mémoire des victimes de la répression nazie." />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
@@ -188,6 +188,71 @@ function fmtDate(d){if(!d)return '';const dt=new Date(d);return isNaN(dt)?d:dt.t
 
 // Coordonnées des lieux (issues de carte.js), clés normalisées
 const COORDS_RAW={
+ "Grenoble_Polygone d'artillerie, chemin des Buttes":[45.20546,5.69941],
+ "Grenoble_Angle cours Berriat et rue Ampère (square des Fusillés)":[45.18855,5.70528],
+ "Grenoble_16 rue d'Alembert":[45.18994,5.71127],
+ "Grenoble_Angle rue Anthoard et rue d'Alembert":[45.189,5.7112],
+ "Grenoble_Angle cours Berriat et cours Jean-Jaurès":[45.1881,5.7188],
+ "Grenoble_6 rue du Quatre-Septembre":[45.18858,5.71572],
+ "Grenoble_5 rue de Palanka":[45.19081,5.7244],
+ "Grenoble_2 place Vaucanson":[45.18865,5.72832],
+ "Grenoble_Les Eaux-Claires (emplacement approché)":[45.17748,5.71037],
+ "Grenoble_Institut d'électrochimie, rue Hoche":[45.18539,5.72715],
+ "Grenoble_Établissements Sappey (rue Marcel-Peretto)":[45.17833,5.73019],
+ "Grenoble_28 cours Berriat, siège de la Gestapo en 1943":[45.188,5.7206],
+ "Grenoble_12 rue de Bonne":[45.18913,5.72596],
+ "Grenoble_Rue Thiers":[45.18569,5.72016],
+ "Grenoble_Hôtel Suisse et Bordeaux, place de la Gare":[45.19099,5.71525],
+ "Grenoble_Angle cours Jean-Jaurès et avenue Alsace-Lorraine":[45.1895,5.7193],
+ "Grenoble_Clinique Saint-Paul, 109 bis cours Berriat":[45.18848,5.71058],
+ "Grenoble_Rue de l'Alma":[45.19115,5.73402],
+ "Grenoble_Rue Jean-Jacques-Rousseau":[45.19144,5.72865],
+ "Grenoble_Rue Honoré-de-Balzac, près de la voie ferrée":[45.17394,5.72195],
+ "Grenoble_Siège de la police allemande, hôtel Gambetta":[45.18676,5.72424],
+ "Grenoble_Quai Créqui, dans l'Isère":[45.19254,5.72341],
+ "Grenoble_14 rue de la Poste":[45.18957,5.72727],
+ "Grenoble_1 rue du Président-Carnot":[45.192,5.73118],
+ "Grenoble_Clos Jourdan, 19 rue Maurice-Barrès (auj. rue de la Bajatière)":[45.17937,5.73896],
+ "Grenoble_8 place Grenette":[45.19106,5.72734],
+ "Grenoble_Avenue Maréchal-Randon":[45.19696,5.73637],
+ "Grenoble_Rue Colbert":[45.18692,5.7174],
+ "Grenoble_Caserne de Bonne":[45.1831,5.72188],
+ "Grenoble_Rue Charrel":[45.1823,5.71377],
+ "Grenoble_Parc Paul-Mistral":[45.18613,5.73939],
+ "Grenoble_Abords de la Bastille":[45.19873,5.72477],
+ "Grenoble_Mont Rachais, les fours à chaux (emplacement approché)":[45.205,5.735],
+ "Grenoble_1 montée de Rabot":[45.19466,5.72563],
+ "Grenoble_Aérodrome, hangar sud (emplacement approché)":[45.16,5.727],
+ "Grenoble_4 rue Étienne-Marcel":[45.18637,5.71771],
+ "Grenoble_Rue des Alliés":[45.17212,5.72259],
+ "Grenoble_Voie ferrée, barrière de l'Aigle (emplacement approché)":[45.1818,5.7192],
+ "Grenoble_23 Grande Rue":[45.19144,5.72815],
+ "Grenoble_Cour du lycée Champollion":[45.18755,5.72505],
+ "Grenoble_Pont suspendu Saint-Laurent":[45.19439,5.72914],
+ "Grenoble_Rue des Bains":[45.18619,5.71948],
+ "Grenoble_Ville (lieu précis non situé)":[45.1879,5.7262],
+ "Saint-Martin-d'Hères_Biscuiterie Brun":[45.18458,5.75191],
+ "Saint-Martin-d'Hères_Place de l'ancienne mairie":[45.16492,5.76804],
+ "Saint-Martin-d'Hères_La Galochère":[45.17849,5.77225],
+ "Saint-Martin-le-Vinoux_Infirmerie clandestine, route de Clémencières":[45.21934,5.72306],
+ "Échirolles_La Ponatière":[45.14648,5.70239],
+ "Quaix-en-Chartreuse_Entre le col de Clémencières et Quaix (emplacement approché)":[45.242,5.7235],
+ "Voreppe_Hameau de la Poste (stèle, avenue des Martyrs)":[45.30537,5.62315],
+ "Voreppe_La Crue de Moirans":[45.30698,5.62185],
+ "Voreppe_Route nationale 75, entre Le Chevalon et Le Péage":[45.2826,5.6455],
+ "Voreppe_Bas de la montée du Chevalon":[45.27759,5.65138],
+ "Voreppe_Village et environs (lieu précis non situé)":[45.2928,5.6363],
+ "Vif_Les Garcins, route nationale 75":[45.06153,5.66828],
+ "Le Pont-de-Claix_Mairie":[45.12327,5.69799],
+ "Le Pont-de-Claix_Digue du Drac":[45.12448,5.69644],
+ "Le Pont-de-Claix_École, poste de commandement allemand":[45.12302,5.69684],
+ "Le Pont-de-Claix_Route d'Échirolles (auj. rue de Stalingrad)":[45.12364,5.6995],
+ "Le Pont-de-Claix_Village et environs (lieu précis non situé)":[45.1222,5.7003],
+ "Jarrie_Pont de Champ, bord de la Romanche":[45.08817,5.73093],
+ "Vizille_Le Péage-de-Vizille, pont sur la Romanche":[45.05695,5.76952],
+ "Vizille_Le Péage-de-Vizille, la Croix du Mottet (emplacement approché)":[45.05797,5.77128],
+ "Vizille_Village et environs (lieu précis non situé)":[45.0785,5.769],
+ "Saint-Marcellin_Village et environs (lieu précis non situé)":[45.1536,5.3212],
  "Crolles_Rue Henri-Lanier":[45.28637,5.88473],
  "Meylan_Stèle Roger Guigue":[45.2194,5.78565],
  "Meylan_Hameau de l'Église":[45.22817,5.7891],
@@ -515,7 +580,8 @@ const SECTEURS=[
   {l:'Oisans',b:[[45.00,5.75],[45.25,6.42]]},
   {l:'Matheysine',b:[[44.75,5.60],[45.03,6.05]]},
   {l:'Vercors',b:[[44.72,5.12],[45.25,5.70]]},
-  {l:'Grésivaudan',b:[[45.13,5.74],[45.45,6.13]]}
+  {l:'Grésivaudan',b:[[45.13,5.74],[45.45,6.13]]},
+  {l:'Grenoble',b:[[45.115,5.66],[45.225,5.785]]}
 ];
 const DEFENSE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l14 14"/><path d="M20 4L6 18"/><path d="M14 20l6-6"/><path d="M10 20l-6-6"/></svg>';
 const LORRAINE='<svg width="14" height="16" viewBox="0 0 24 24"><path d="M10.5 2h3v4h3v2.5h-3V10h5.5v2.5h-5.5V22h-3v-9.5H5V10h5.5V8.5h-3V6h3z" fill="#fff"/></svg>';
@@ -628,7 +694,8 @@ function fenetre(it){
   el.querySelectorAll('.pp-voir a').forEach(a=>a.onclick=ev=>{ev.preventDefault();aller(ITEMS[+a.dataset.i]);});
   const zone=el.querySelector('.pp-victims'), vols=Array.from(el.querySelectorAll('details'));   // un seul volet ouvert à la fois
   vols.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)vols.forEach(o=>{if(o!==d)o.open=false;});
-    it.marker.getPopup().update();if(d.open)zone.scrollTop=d.offsetTop-zone.offsetTop;}));
+    const p=it.marker.getPopup();p._updateLayout();p._updatePosition();p._adjustPan();   // surtout pas update() : il refait la fiche et referme le volet
+    if(d.open)zone.scrollTop=d.offsetTop-zone.offsetTop;}));
   return el;
 }
 function ajouter(it){
@@ -1755,6 +1822,184 @@ Pontcharra,Canal des Papeteries et bourg,1944-06-04,René CAPELLI,"Maquisard FTP
 Pontcharra,Canal des Papeteries et bourg,1944-06-04,Roger GAYRAUD,"Maquisard FTP de 21 ans ; officiellement mort à Pontcharra, mais sans doute exécuté à Grenoble en juillet ou août 1944",résistant,,Maitron — notice GAYRAUD Roger
 Barraux,Fort Barraux,1944-08-06,Ernest LOTH,"Armée secrète, tué accidentellement à l'intérieur du fort en aidant les maquisards qui l'attaquaient",résistant,oui,Maitron — notice LOTH Ernest
 Saint-Pierre-d'Entremont,Cirque de Saint-Même,1944-08-13,Jean MARIETTA,"Compagnie Stéphane (Armée secrète), 19 ans, tué lors du bombardement des positions du maquis par l'aviation allemande",résistant,oui,Maitron — notice MARIETTA Jean
+Saint-Martin-d'Hères,Biscuiterie Brun,1943-07-07,"Léon GAIST, alias Marcel Gaubert","Étudiant né en 1924, FTP-MOI du détachement Liberté, abattu par le gardien pendant le sabotage de l'usine",résistant,oui,"Maitron — notice GAIST Leoch, Léon"
+Grenoble,5 rue de Palanka,1943-10-06,André ABRY,"Victime civile — ingénieur, abattu par une sentinelle devant le cinéma Royal ; première victime de l'occupation allemande à Grenoble",civil,,Maitron — notice ABRY André
+Grenoble,Ville (lieu précis non situé),1943-10-27,José GARCERON-SAURA,"Victime civile — Espagnol de 21 ans, arrêté rue de Sassenage par la police allemande et abattu",civil,,Maitron — notice GARCERON-SAURA José
+Grenoble,Angle cours Berriat et cours Jean-Jaurès,1943-11-14,Albert ALLARD,"Victime civile — boulanger, abattu à bout portant en fermant ses volets, la nuit de l'explosion du parc d'artillerie",civil,,Maitron — notice ALLARD Albert
+Grenoble,16 rue d'Alembert,1943-11-14,"Marie-Louise REVOL, née PÉPIN","Victime civile — tuée par la rafale d'une patrouille, la nuit de l'explosion du parc d'artillerie",civil,,"Maitron — notice PÉPIN Marie, Louise, épouse REVOL"
+Grenoble,Angle rue Anthoard et rue d'Alembert,1943-11-14,"Teresa NARDINO, née LAZZAROTO","Victime civile — 70 ans, mortellement blessée en fuyant son logement, la nuit de l'explosion du parc d'artillerie",civil,,Maitron — notice LAZZAROTO Teresa
+Grenoble,Angle rue Anthoard et rue d'Alembert,1943-11-14,"Olga JARDON, née NARDINO","Victime civile — mortellement blessée avec sa mère, la nuit de l'explosion du parc d'artillerie ; † le 15 novembre à l'hôpital",civil,,Maitron — notice NARDINO Olga
+Grenoble,6 rue du Quatre-Septembre,1943-11-14,Abel CHATONNAY,"Journaliste et poète, réseau Corvette, abattu par derrière après un contrôle d'identité alors qu'il enquêtait sur l'explosion du parc d'artillerie",résistant,,Maitron — notice CHATONNAY Abel
+Grenoble,6 rue du Quatre-Septembre,1943-11-14,Henri PARRAT,"Victime civile — journaliste, abattu par derrière avec son confrère Abel Chatonnay",civil,,Maitron — notice PARRAT Henri
+Grenoble,2 place Vaucanson,1943-11-26,Joseph BERNARD,"Agent d'assurances de 68 ans, membre de l'Armée secrète, tué chez lui (« Saint-Barthélemy grenobloise »)",résistant,,"Maitron — notice BERNARD Joseph, Jean"
+Grenoble,Les Eaux-Claires (emplacement approché),1943-11-26,Alphonse AUDINOS,"Ingénieur de 61 ans, membre de Combat, enlevé chez lui et abattu (« Saint-Barthélemy grenobloise »)",résistant,,"Maitron — notice AUDINOS Eugène, Joseph, Alphonse"
+Vif,"Les Garcins, route nationale 75",1943-11-26,Henri BÜTTERLIN,"Médecin, adjoint du chef des MUR, arrêté rue de Palanka à Grenoble, exécuté ; corps trouvé là le 27 novembre (« Saint-Barthélemy grenobloise »). Lieu officiel du décès : Grenoble",résistant,,Maitron — notice BÜTTERLIN Henri
+Voreppe,Bas de la montée du Chevalon,1943-11-26,Jean PAIN,"Photographe et journaliste, membre des MUR, enlevé à Grenoble et exécuté ; corps trouvé là le 27 novembre (« Saint-Barthélemy grenobloise »)",résistant,,"Maitron — notice PAIN Jean, Paul"
+Claix,Les Peyrouses,1943-11-26,Henri GIRARD « Toubib »,"Médecin de 65 ans, membre de l'Armée secrète, arrêté chez lui à Grenoble et exécuté ; corps trouvé là le 27 novembre (« Saint-Barthélemy grenobloise »)",résistant,,"Maitron — notice GIRARD Henri, Jacques"
+Varces-Allières-et-Risset,Village et environs (lieu précis non situé),1943-11-26,Georges DURON « Dudu »,"Militaire de carrière, membre d'un groupe franc, arrêté à Grenoble et exécuté ; corps trouvé au bord de la route nationale 75 (« Saint-Barthélemy grenobloise »)",résistant,,Maitron — notice DURON Georges
+Grenoble,"28 cours Berriat, siège de la Gestapo en 1943",1943-11-29,Gaston VALOIS,"Médecin, chef des MUR de l'Isère, arrêté et torturé ; il se donne la mort dans sa cellule (« Saint-Barthélemy grenobloise »)",résistant,,Maitron — notice VALOIS Gaston
+Grenoble,"Institut d'électrochimie, rue Hoche",1943-11-29,Jean BISTESI,"Professeur, chef de Combat en Isère, abattu au moment de son arrestation (« Saint-Barthélemy grenobloise »)",résistant,,Maitron — notice BISTESI Jean
+Grenoble,Établissements Sappey (rue Marcel-Peretto),1943-11-29,Jean PERROT,"Industriel, chef de Franc-Tireur en Isère, abattu dans son bureau ; † le soir même à l'hôpital (« Saint-Barthélemy grenobloise »)",résistant,,"Maitron — notice PERROT Jean, Justin"
+Saint-Marcellin,Village et environs (lieu précis non situé),1943-11-29,Victor CARRIER,"Médecin, chef du secteur de Saint-Marcellin de l'Armée secrète, abattu chez lui en résistant à son arrestation (« Saint-Barthélemy grenobloise »)",résistant,,Maitron — notice CARRIER Victor
+Vizille,Village et environs (lieu précis non situé),1943-12-14,Pierre OLIVERO « Oudard »,"Chef du groupe franc de Vizille, arrêté le 12 décembre et torturé, puis relâché ; mort chez lui de ses blessures ou par suicide selon les sources",résistant,,Maitron — notice OLIVERO Pierre
+Grenoble,12 rue de Bonne,1943-12-16,Jean BRIEVSKI (identité d'emprunt),"FTP-MOI, membre de l'Union des Juifs pour la Résistance, pris dans un piège et abattu pendant son transfert",résistant,,Maitron — notice INCONNU Grenoble (16 décembre 1943)
+Grenoble,12 rue de Bonne,1943-12-16,Julius ZERMAN,"Étudiant de 19 ans, membre de l'Union de la jeunesse juive, pris dans un piège et abattu pendant son transfert",résistant,,Maitron — notice ZERMAN ou ZERMANN Julius
+Grenoble,Rue Thiers,1943-12-20,Charles HAUSBERGER,"Ancien adjudant-chef, employé au cadastre, résistant abattu dans la rue par trois hommes",résistant,,Maitron — notice HAUSBERGER Charles
+Le Pont-de-Claix,Mairie,1943-12-30,Jean SOUKALSKI,"Étudiant de 21 ans, Armée juive, blessé par un gendarme français lors d'une prise de tickets d'alimentation à la mairie ; † le 12 janvier 1944 à l'hôpital",résistant,,Maitron — notice SOUKALSKI Jean
+Grenoble,"Hôtel Suisse et Bordeaux, place de la Gare",1944-02-20,Marc HAGUENAU,"Dirigeant des Éclaireurs israélites clandestins, arrêté le 18 février, tombé du cinquième étage en tentant de s'évader ; † à l'hôpital",résistant,,Maitron — notice HAGUENAU Marc
+Grenoble,Angle cours Jean-Jaurès et avenue Alsace-Lorraine,1944-02-23,Fernand KATZ,"Victime civile — horloger juif de 61 ans, abattu ; son fils Claude a été tué à Malleval",civil,,Maitron — notice KATZ Fernand
+Grenoble,"Clinique Saint-Paul, 109 bis cours Berriat",1944-02-24,Jean-France SCHWARZFELD,"Ingénieur, mouvement France d'abord, mort de ses blessures ; circonstances inconnues",résistant,,Maitron — notice SCHWARZFELD Jean-France
+Grenoble,"Hôtel Suisse et Bordeaux, place de la Gare",1944-02-25,Denis MARX,"Étudiant de 21 ans, Forces unies de la jeunesse patriotique, exécuté dans les locaux de la Feldgendarmerie",résistant,,Maitron — notice MARX Denis
+Grenoble,Ville (lieu précis non situé),1944-03-04,Raymond BANK,"Journaliste, chef d'état-major de Combat en Isère, abattu dans la rue par la police allemande",résistant,,Maitron — notice BANK Raymond
+Grenoble,Rue de l'Alma,1944-04-08,Joseph VERNE,"Victime civile — mécanicien sourd-muet, abattu à vélo par une sentinelle",civil,,Maitron — notice VERNE Joseph
+Grenoble,Rue Jean-Jacques-Rousseau,1944-04-19,Georges CARRAUD,"Victime civile — écolier de 13 ans, touché par une balle perdue d'une patrouille ; † le 20 avril à l'hôpital",civil,,Maitron — notice CARRAUD Georges
+Grenoble,Ville (lieu précis non situé),1944-04-25,André CHAPAYS,Victime civile — colporteur ; circonstances inconnues,civil,,Maitron — notice CHAPAYS André
+Grenoble,"Siège de la police allemande, hôtel Gambetta",1944-05-06,Albert DE SEGUIN DE REYNIÈS,"Commandant, chef de l'ORA puis de l'Armée secrète en Isère, arrêté place de Verdun et mort aux mains de la police allemande ; corps jamais retrouvé",résistant,,"Maitron — notice DE SEGUIN DE REYNIÈS Ferdinand, Marie, Jean, Albert"
+Grenoble,"Rue Honoré-de-Balzac, près de la voie ferrée",1944-05-10,Abdallah CHERGUI,"Victime civile — ajusteur de 40 ans, abattu par une patrouille allemande",civil,,Maitron — notice CHERGUI Abdallah
+Grenoble,"Quai Créqui, dans l'Isère",1944-05-19,Roger IMBERT,"Victime civile — étudiant de 20 ans, enlevé le 19 mai par des miliciens ; corps retrouvé dans l'Isère le 12 juillet",civil,,Maitron — notice IMBERT Roger
+Saint-Martin-le-Vinoux,"Infirmerie clandestine, route de Clémencières",1944-06-07,André TISSERAND,"FTP, blessé lors de l'attaque de l'infirmerie clandestine par la Milice, qui se sert de lui comme bouclier ; † le 9 juin",résistant,,Maitron — notice TISSERAND André
+Grenoble,14 rue de la Poste,1944-06-08,Marcel DUMAS,"Représentant de commerce, résistant, abattu par une patrouille allemande",résistant,,Maitron — notice DUMAS Marcel
+Grenoble,1 rue du Président-Carnot,1944-06-08,Élie VERNET « Loulou »,"Manœuvre de 22 ans, Armée secrète, tué par les Allemands",résistant,,Maitron — notice VERNET Élie
+Jarrie,"Pont de Champ, bord de la Romanche",1944-06-09,Constant ROSA-MARIN,"Électricien, Armée secrète, grièvement blessé en forçant un barrage allemand puis achevé",résistant,,Maitron — notice ROSA-MARIN Constant
+Jarrie,"Pont de Champ, bord de la Romanche",1944-06-09,Joseph THÉVENET,"Militaire en retraite, Armée secrète, pris au barrage et exécuté ; corps trouvé à Champ-sur-Drac le 10 juin",résistant,,Maitron — notice THÉVENET Joseph
+Jarrie,"Pont de Champ, bord de la Romanche",1944-06-09,Jacques LUTTIQUE,"Gardien d'usine, Armée secrète, pris au barrage et exécuté ; corps trouvé à Champagnier le 22 juin",résistant,,Maitron — notice LUTTIQUE Jacques
+Échirolles,La Ponatière,1944-06-10,René RIVAL,"Résistant de 18 ans, exécuté la veille ; corps déposé là par des Allemands",résistant,,Maitron — notice RIVAL René
+Échirolles,La Ponatière,1944-06-10,Maurice GROS-BALTHAZARD,"Résistant de 18 ans, exécuté la veille ; corps déposé là par des Allemands",résistant,,Maitron — notice GROS-BALTHAZARD Maurice
+Quaix-en-Chartreuse,Entre le col de Clémencières et Quaix (emplacement approché),1944-06-11,Léopold PERLI,"Ouvrier chocolatier, FTP, abattu en tentant de fuir",résistant,,Maitron — notice PERLI Leopoldo
+Grenoble,"Clos Jourdan, 19 rue Maurice-Barrès (auj. rue de la Bajatière)",1944-06-12,Jean DORCHE,"Résistant de 22 ans, abattu lors d'une descente de la police allemande dans un café",résistant,,Maitron — notice DORCHE Jean
+Grenoble,"Clos Jourdan, 19 rue Maurice-Barrès (auj. rue de la Bajatière)",1944-06-12,Alfred BOUJARD,"Victime civile — cordonnier de 58 ans, abattu lors d'une descente de la police allemande dans un café",civil,,Maitron — notice BOUJARD Alfred
+Grenoble,"Clos Jourdan, 19 rue Maurice-Barrès (auj. rue de la Bajatière)",1944-06-12,"Inconnu, dit « René »","Homme abattu lors d'une descente de la police allemande dans un café, jamais identifié",non établie,,"Maitron — notice INCONNU, dit René"
+Grenoble,8 place Grenette,1944-06-22,Hagop ARSHAGIAN,"Victime civile — plongeur de restaurant, abattu dans sa chambre par la police allemande et des miliciens",civil,,Maitron — notice ARSHAGIAN Hagop
+Grenoble,8 place Grenette,1944-06-22,Stéphan CRAMER,"Victime civile — coiffeur, abattu dans la même chambre par la police allemande et des miliciens",civil,,Maitron — notice CRAMER Stéphan
+Grenoble,8 place Grenette,1944-06-22,Dominique BARLA,"Victime civile — agent de lycée, abattu dans la même chambre par la police allemande et des miliciens",civil,,Maitron — notice BARLA Dominique
+Grenoble,Avenue Maréchal-Randon,1944-07-01,Thérèse BARRÉ,"Victime civile — infirmière de 32 ans, blessée par balle ; † le 2 juillet à l'hôpital",civil,,Maitron — notice BARRÉ Thérèse
+Voreppe,La Crue de Moirans,1944-07-03,Marius VACHON-FRANCE,"Victime civile — cultivateur de 72 ans, exécuté en représailles d'une embuscade contre des miliciens",civil,,Maitron — notice VACHON-FRANCE Marius
+Voreppe,La Crue de Moirans,1944-07-03,Jean BÉCHARD,"Victime civile — manœuvre, exécuté en représailles d'une embuscade contre des miliciens",civil,,Maitron — notice BÉCHARD Jean
+Grenoble,Rue Colbert,1944-07-07,Jean RAYMOND,"Gendarme, Armée secrète, abattu par la Milice en protégeant deux jeunes lors d'une rafle",résistant,,"Maitron — notice RAYMOND Jean, Élie"
+Voreppe,"Route nationale 75, entre Le Chevalon et Le Péage",1944-07-17,"Lucienne DONZEL, née PETTI","Victime civile — cultivatrice, tuée dans son champ par la balle d'un milicien pendant une embuscade",civil,,Maitron — notice DONZEL Lucienne
+Grenoble,Caserne de Bonne,1944-07-19,Félix MOSCA « Strauss »,"Résistant de 19 ans, Armée secrète, pris à Voreppe, mort de ses blessures ou exécuté",résistant,,Maitron — notice MOSCA Félix
+Grenoble,Rue Charrel,1944-07-22,Albert BROZEK,"Marchand forain, FTP-MOI, exécuté",résistant,,Maitron — notice BROZEK ou BRZOZEK Albert
+Le Pont-de-Claix,"École, poste de commandement allemand",1944-07-23,Arsène PIRONATO,"Maquisard du Vercors vu pour la dernière fois à l'école, disparu, considéré comme exécuté",résistant,,Maitron — notice PIRONATO Arsenio
+Grenoble,Abords de la Bastille,1944-07-27,François-Henri DE QUINSONAS « Lieutenant Fiancey »,"Compagnie Stéphane, blessé au combat ; † le 29 juillet à Saint-Égrève",résistant,oui,"Maitron — notice POURROY DE LAUBÉRIVIÈRE DE QUINSONAS François, Henri"
+Le Pont-de-Claix,Digue du Drac,1944-07-28,Manuel MELLADO,"Maquisard du Vercors de 18 ans, arrêté au barrage du pont et fusillé sur la digue",résistant,,Maitron — notice MELLADO Manuel
+Le Pont-de-Claix,Digue du Drac,1944-07-28,Abel MORO,"Maquisard du Vercors de 21 ans, arrêté au barrage du pont et fusillé sur la digue",résistant,,Maitron — notice MORO Abele
+Le Pont-de-Claix,Digue du Drac,1944-07-28,Inconnu (Le Pont-de-Claix),"Maquisard du Vercors non identifié, fusillé sur la digue ; un quatrième homme, Antoine Reche, a survécu",résistant,,Maitron — notice MORO Abele
+Grenoble,Parc Paul-Mistral,1944-07-29,Pierre BLANC-MASSIT,"Ouvrier mécanicien, résistant, abattu par des miliciens",résistant,,Maitron — notice BLANC-MASSIT Pierre
+Grenoble,Parc Paul-Mistral,1944-07-29,Robert RAYNAUD,"Victime civile — tourneur de 24 ans, abattu par des miliciens",civil,,Maitron — notice RAYNAUD Robert
+Grenoble,"Mont Rachais, les fours à chaux (emplacement approché)",1944-07-30,Eugène PICHOT,"Compagnie Bernard, Armée secrète, tué par l'explosion d'un mortier pendant un tir",résistant,oui,Maitron — notice PICHOT Eugène
+Grenoble,"Mont Rachais, les fours à chaux (emplacement approché)",1944-07-30,Lucien MIRANDE,"Compagnie Bernard, Armée secrète, mortellement blessé par l'explosion d'un mortier pendant un tir",résistant,oui,Maitron — notice MIRANDE Lucien
+Voreppe,"Hameau de la Poste (stèle, avenue des Martyrs)",1944-07-30,Henri RUNDWASSER,"Adjudant, parc auto des maquis du Grésivaudan, prisonnier pendu à un platane en représailles d'une embuscade",résistant,,Maitron — notice RUNDWASSER Henri
+Voreppe,"Hameau de la Poste (stèle, avenue des Martyrs)",1944-07-30,Louis CARLIN,"Chauffeur, parc auto des maquis du Grésivaudan, prisonnier pendu à un platane en représailles d'une embuscade",résistant,,Maitron — notice CARLIN Louis
+Voreppe,"Hameau de la Poste (stèle, avenue des Martyrs)",1944-07-30,Inconnu n° 1 (Voreppe),"Prisonnier non identifié amené de Grenoble, pendu à un platane en représailles d'une embuscade",non établie,,"Maitron — notice INCONNU 1 Voreppe, 30 juillet 1944"
+Voreppe,"Hameau de la Poste (stèle, avenue des Martyrs)",1944-07-30,Inconnu n° 2 (Voreppe),"Prisonnier non identifié amené de Grenoble, pendu à un platane en représailles d'une embuscade",non établie,,"Maitron — notice INCONNU 2 Voreppe, 30 juillet 1944"
+Voreppe,"Hameau de la Poste (stèle, avenue des Martyrs)",1944-07-30,Marcel ROCHET,"Victime civile — ouvrier agricole de 27 ans, pendu à un platane en représailles d'une embuscade",civil,,Maitron — notice ROCHET Marcel
+Voreppe,"Hameau de la Poste (stèle, avenue des Martyrs)",1944-07-30,Édouard PENET,"Victime civile — boulanger, exécuté alors qu'il passait à vélo",civil,,Maitron — notice PENET Édouard
+Voreppe,"Hameau de la Poste (stèle, avenue des Martyrs)",1944-07-30,Gaston ROYER,"Victime civile — fondeur de 21 ans, exécuté alors qu'il passait à vélo",civil,,Maitron — notice ROYER Gaston
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-30,Inconnu (30 juillet),"Victime non identifiée, corps découvert dans un cratère de bombe",non établie,,"Maitron — notice INCONNU, Grenoble (Isère), Polygone, découvert le 30 juillet 1944"
+Grenoble,Ville (lieu précis non situé),1944-08-04,Gilles AUSSARESSES,"Maquisard du Vercors, disparu après le 4 août, probablement exécuté à Grenoble",résistant,,Maitron — notice AUSSARESSES Giles
+Grenoble,Ville (lieu précis non situé),1944-08-06,Maurice GOLDBAUM,"Maquisard du Vercors, pris à Montbonnot le 6 août et disparu à Grenoble",résistant,,"Maitron — notice GOLDBAUM Moroka, dit Maurice"
+Grenoble,1 montée de Rabot,1944-08-07,Madjôr WARSCHER (Max WARSZER),"Victime civile — musicien juif de 42 ans, assassiné par des Allemands",civil,,Maitron — notice WARSZER Max
+Grenoble,"Aérodrome, hangar sud (emplacement approché)",1944-08-07,Maurice BRZEZINSKI,"Maroquinier de 18 ans, FTP, enlevé place Grenette et exécuté en représailles par les hommes de Guy Éclache",résistant,,Maitron — notice BRZEZINSKI Maurice
+Grenoble,"Aérodrome, hangar sud (emplacement approché)",1944-08-07,Maurice GRINWALD,"Victime civile — apprenti de 16 ans, enlevé place Grenette et exécuté en représailles par les hommes de Guy Éclache",civil,,Maitron — notice GRINWALD Maurice
+Grenoble,"Aérodrome, hangar sud (emplacement approché)",1944-08-07,Inconnu (homme de 35 à 40 ans),"Homme non identifié, enlevé place Grenette et exécuté en représailles par les hommes de Guy Éclache",non établie,,"Maitron — notice INCONNU, Grenoble (Isère), Aéroport, 7 août 1944"
+Grenoble,4 rue Étienne-Marcel,1944-08-09,André SAIVE,"Victime civile — gérant d'épicerie, tué par la Milice",civil,,Maitron — notice SAIVE André
+Grenoble,Rue des Alliés,1944-08-14,Inconnu (rue des Alliés),"Homme non identifié, corps découvert le 26 août",non établie,,"Maitron — notice INCONNU, Grenoble (Isère), rue des Alliés, 14 août 1944"
+Grenoble,"Siège de la police allemande, hôtel Gambetta",1944-08-15,Alain (Nuta) KLAJN,"Ancien des Brigades internationales, FTP-MOI, arrêté le 7 août, vu pour la dernière fois le 15",résistant,,Maitron — notice KLAJN ou KLAYN Nuta
+Grenoble,"Siège de la police allemande, hôtel Gambetta",1944-08-17,Abraham TORDJMAN (Albert TROUJMAN),"Victime civile — employé de 63 ans, arrêté 2 rue Alphand par la Gestapo, mort sous la torture ; corps jamais retrouvé",civil,,Maitron — notice TORDJMAN Abraham
+Grenoble,"Siège de la police allemande, hôtel Gambetta",1944-08-19,Albert SERT-MARC « Petit-Louis »,"Comptable né à Vizille, Armée secrète, mort sous la torture en août (date exacte non établie)",résistant,,Maitron — notice SERT-MARC Albert
+Grenoble,Caserne de Bonne,1944-08-18,Giacomo VERGOLINI,"Victime civile — maçon de 45 ans, abattu par une sentinelle",civil,,Maitron — notice VERGOLINI Jacques
+Grenoble,Ville (lieu précis non situé),1944-08-18,Félix FAURE,"Potier, FTP, arrêté chez lui par des miliciens et des Waffen-SS français, exécuté",résistant,,Maitron — notice FAURE Félix
+Voreppe,Village et environs (lieu précis non situé),1944-08-18,Daniel GOULA,"Victime civile — facteur-télégraphiste de 23 ans, exécuté",civil,,Maitron — notice GOULA Daniel
+Voreppe,"Hameau de la Poste (stèle, avenue des Martyrs)",1944-08-18,Jean GAUTHERON,"Ancien du Vercors, compagnie Stéphane, tué lors des embuscades sur la route nationale 75",résistant,oui,Maitron — notice GAUTHERON Jean
+Grenoble,23 Grande Rue,1944-08-19,Léon « Paul » HUILLIER,"Transporteur, Armée secrète, abattu dans la rue",résistant,,Maitron — notice HUILLIER Léon
+Grenoble,Cour du lycée Champollion,1944-08-19,Louis CHAIX « Kairouan »,"Policier en retraite, réseau Ajax, arrêté chez lui et tué ; corps trouvé dans la cour du lycée",résistant,,Maitron — notice CHAIX Louis
+Grenoble,"Voie ferrée, barrière de l'Aigle (emplacement approché)",1944-08-19,Fernand ALLOUCHE,"Étudiant de 19 ans, lieutenant dans la Résistance, arrêté par des Waffen-SS français et tué ; corps trouvé sur la voie ferrée",résistant,,Maitron — notice ALLOUCHE Fernand
+Saint-Martin-d'Hères,Place de l'ancienne mairie,1944-08-20,Nello SARTINI,"Maçon, maquisard du Vercors, fusillé sur la place",résistant,,Maitron — notice SARTINI Nello
+Grenoble,Pont suspendu Saint-Laurent,1944-08-21,Léon FARAGGI,Victime civile — famille juive : abattu à 59 ans et jeté dans l'Isère par des Français en uniforme de Waffen-SS,civil,,Maitron — notice FARAGGI Léon
+Grenoble,Pont suspendu Saint-Laurent,1944-08-21,"Rachèle FARAGGI, née SASSON",Victime civile — famille juive : abattue avec son mari et jetée dans l'Isère,civil,,"Maitron — notice SASSON Rachèle, épouse FARAGGI"
+Grenoble,Pont suspendu Saint-Laurent,1944-08-21,"Flore COHEN, née FARAGGI","Victime civile — famille juive : abattue à 30 ans avec ses parents et son fils, jetée dans l'Isère",civil,,Maitron — notice FARAGGI Flore
+Grenoble,Pont suspendu Saint-Laurent,1944-08-21,Léon « Jack » COHEN,"Victime civile — famille juive : écolier de 8 ans, abattu avec sa mère et ses grands-parents, jeté dans l'Isère",civil,,"Maitron — notice COHEN Léon, Jack"
+Le Pont-de-Claix,Digue du Drac,1944-08-21,André RODILLON « Marc »,"FTP, tué le long du Drac en guidant l'assaut pour la libération du Pont-de-Claix",résistant,oui,Maitron — notice RODILLON André
+Le Pont-de-Claix,Village et environs (lieu précis non situé),1944-08-21,Robert BARRAT,"Soldat du 1er bataillon de choc, tué dans les combats pour la libération du Pont-de-Claix",non établie,oui,"Maitron — page « Le Pont-de-Claix, 30 décembre 1943, juillet, août 1944 »"
+Le Pont-de-Claix,Village et environs (lieu précis non situé),1944-08-21,Joseph BRUN,"Victime civile — garagiste, tué avenue de Vizille pendant les combats de la Libération",civil,,"Maitron — notice BRUN Joseph, Auguste"
+Le Pont-de-Claix,Route d'Échirolles (auj. rue de Stalingrad),1944-08-21,Gaston BLAY,"Victime civile — ajusteur, abattu par un soldat allemand",civil,,Maitron — notice BLAY Gaston
+Le Pont-de-Claix,Village et environs (lieu précis non situé),1944-08-22,Albino BOLZON,"Armée secrète, blessé dans les combats pour la libération du Pont-de-Claix ; † le 20 septembre à l'hôpital",résistant,oui,Maitron — notice BOLZON Albino
+Vizille,"Le Péage-de-Vizille, pont sur la Romanche",1944-08-22,Roger LAVERGNE,"Maquis de La Vacherie, Armée secrète, tué par une rafale de mitrailleuse en voulant passer le pont",résistant,oui,Maitron — notice LAVERGNE Roger
+Vizille,"Le Péage-de-Vizille, la Croix du Mottet (emplacement approché)",1944-08-22,Pierre DROGAT,"Maquis de l'Oisans, Armée secrète, tué au combat vers 17 h",résistant,oui,Maitron — notice DROGAT Pierre
+Vizille,"Le Péage-de-Vizille, la Croix du Mottet (emplacement approché)",1944-08-22,François BEL,"Plombier du Pont-de-Claix, maquis de l'Oisans, Armée secrète, tué au combat vers 16 h 30",résistant,oui,Maitron — notice BEL François
+Grenoble,Abords de la Bastille,1944-08-22,Jean-Paul BARBIERI « Zizi »,"Armée secrète, tué par une mine à la libération de Grenoble",résistant,oui,Maitron — notice BARBIERI Jean-Paul
+Grenoble,Abords de la Bastille,1944-08-22,Jean LAMORLETTE,"Étudiant de 21 ans, Armée secrète, tué par une mine à la libération de Grenoble",résistant,oui,Maitron — notice LAMORLETTE Jean
+Grenoble,Rue des Bains,1944-08-22,Maurice GURFINKIEL,"Tailleur, FTP-MOI, pris par erreur pour un milicien et abattu à la libération de Grenoble",résistant,,Maitron — notice GURFINKIEL Maurice
+Saint-Martin-d'Hères,La Galochère,1944-08-24,Jean BELLIN,"Cultivateur, groupes francs de l'AS-ORA, tué dans les combats pour la libération de Gières",résistant,oui,Maitron — notice BELLIN Jean
+Saint-Martin-d'Hères,La Galochère,1944-08-24,Étienne LESBROS,"Cultivateur, AS-ORA, tué dans les combats pour la libération de Gières",résistant,oui,"Maitron — notice LESBROS Jacques, Joseph, Étienne"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Fernand ALLARD,"Étudiant et scout de 20 ans, résistant, exécuté",résistant,,Maitron — notice ALLARD Fernand
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Robert AUDÉOUD,"Inspecteur de police de 24 ans, réseau NAP, exécuté",résistant,,Maitron — notice AUDÉOUD Robert
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Jean BARAN,"Ouvrier polonais de 39 ans, mouvement POWN Monica, exécuté",résistant,,Maitron — notice BARAN Jean
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Georges BELLEMIN,"Garçon boucher de 21 ans, Armée secrète, exécuté",résistant,,Maitron — notice BELLEMIN Georges
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Fernand DOUX,"Inspecteur de police de 27 ans, résistant, exécuté",résistant,,Maitron — notice DOUX Fernand
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Paul GUILLON,"Menuisier de Pontcharra, 33 ans, FTP, exécuté",résistant,,Maitron — notice GUILLON Paul
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Georges JANIN-COSTE,"Secrétaire de mairie de 28 ans, résistant, exécuté",résistant,,Maitron — notice JANIN-COSTE Georges
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Georges MARROU,"Inspecteur de police de 30 ans, réseau F2, exécuté",résistant,,Maitron — notice MARROU Georges
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Georges MARTIN,"Industriel de 53 ans, résistant, exécuté",résistant,,"Maitron — notice MARTIN Georges, Jules"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Jean MICHEL,"Cafetier de 28 ans, maquis de l'Oisans, Armée secrète, exécuté",résistant,,"Maitron — notice MICHEL Jean, Édouard"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Marcel PLATEL,"Élève forestier de Vaulnaveys-le-Haut, 20 ans, FTP, exécuté",résistant,,Maitron — notice PLATEL Marcel
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Joseph ROJEK,"Ingénieur polonais de 30 ans, résistant, exécuté",résistant,,Maitron — notice ROJEK Josef
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Ernest SCHULTE,"Mécanicien allemand de 28 ans, résistant, exécuté",résistant,,Maitron — notice SCHULTE Ernest
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Arthur VIOLLET,"Hôtelier de 34 ans, résistant, exécuté",résistant,,Maitron — notice VIOLLET Arthur
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Georges VIOLLET,"Hôtelier de 32 ans, lieutenant de l'Armée secrète, exécuté",résistant,,Maitron — notice VIOLLET Georges
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Hubert COURTOT,"Victime civile — avocat de 34 ans, exécuté",civil,,Maitron — notice COURTOT Hubert
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,"Inconnu, d'abord identifié comme Georges COTTE","Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU, d’abord identifié comme étant COTTE Georges"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,"Inconnu, d'abord identifié comme Georges LEGRAND","Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU, d’abord identifié comme étant LEGRAND Georges"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Inconnu n° 1 (13 juillet),"Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU 1, charnier 2 Polygone Grenoble"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Inconnu n° 2 (13 juillet),"Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU 2, charnier 2 Polygone Grenoble"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Inconnu n° 3 (13 juillet),"Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU 3, charnier 2 Polygone Grenoble"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Inconnu n° 4 (13 juillet),"Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU 4, charnier 2 Polygone Grenoble"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Inconnu n° 5 (13 juillet),"Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU 5, charnier 2 Polygone Grenoble"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Inconnu n° 6 (13 juillet),"Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU 6, charnier 2 Polygone Grenoble"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-07-13,Inconnu n° 7 (13 juillet),"Victime non identifiée, exécutée",non établie,,"Maitron — notice INCONNU 7, charnier 2 Polygone Grenoble"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Benny BLITZ,"Médecin roumain de 35 ans, responsable du service de santé des FTP, fusillé dans la nuit",résistant,,Maitron — notice BLITZ Benny
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Henri CAROFF,"Ancien militaire de 41 ans, trésorier de l'Armée secrète, fusillé dans la nuit",résistant,,Maitron — notice CAROFF Henri
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Louis CLOT,"Chauffeur de 36 ans, agent de liaison du Vercors, fusillé dans la nuit",résistant,,Maitron — notice CLOT Louis
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Roger DASSONVILLE,"Journalier de 30 ans, résistant, fusillé dans la nuit",résistant,,Maitron — notice DASSONVILLE Roger
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Raymond DUPOUY,"Agent d'assurances de 33 ans, Armée secrète, fusillé dans la nuit",résistant,,Maitron — notice DUPOUY Raymond
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Ladislas FISCHER,"Médecin de l'hôpital du Vercors, 32 ans, pris à la grotte de la Luire ; son corps compte parmi les non-identifiés",résistant,,Maitron — notice FISCHER Ladislas
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Marcel ULLMANN,"Médecin de l'hôpital du Vercors, 35 ans, pris à la grotte de la Luire, fusillé dans la nuit",résistant,,Maitron — notice ULLMANN Marcel
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Jules JARRAND,"Chauffeur d'Autrans, 22 ans, arrêté chez lui le 1er août, fusillé dans la nuit",résistant,,Maitron — notice JARRAND Jules
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Lucien JARRAND,"Chauffeur d'autocars d'Autrans, 27 ans, arrêté lors du recensement, fusillé dans la nuit",résistant,,Maitron — notice JARRAND Lucien
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Samuel MELMAN,"Maroquinier de 19 ans, FTP, pris à Méaudre le 5 août, fusillé dans la nuit",résistant,,Maitron — notice MELMAN Samuel
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Yves MOREAU DE MONTCHEUIL,"Jésuite et théologien de 44 ans, pris à la grotte de la Luire ; son corps compte parmi les non-identifiés",résistant,,Maitron — notice MOREAU DE MONTCHEUIL Yves
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Louis NICOLAS,"Cultivateur de 20 ans, résistant, pris à Châtillon-en-Diois, fusillé dans la nuit",résistant,,Maitron — notice NICOLAS Louis
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,René THOMAS,"Chef d'équipe à la Viscose, 30 ans, militant communiste, capitaine FFI, fusillé dans la nuit",résistant,,Maitron — notice THOMAS René
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Paul WOLPERT,"Étudiant de 22 ans, Mouvement national contre le racisme, fusillé dans la nuit",résistant,,Maitron — notice WOLPERT Paul
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Raphaël GANI,"Victime civile — ingénieur et professeur né au Caire, exécuté dans la nuit",civil,,Maitron — notice GANI Rafael
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Inconnu n° 1 (11 août),"Victime non identifiée, exécutée dans la nuit",non établie,,"Maitron — notices INCONNU, charnier 1 Polygone Grenoble (Isère), 11 août 1944"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Inconnu n° 2 (11 août),"Victime non identifiée, exécutée dans la nuit",non établie,,"Maitron — notices INCONNU, charnier 1 Polygone Grenoble (Isère), 11 août 1944"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Inconnu n° 3 (11 août),"Victime non identifiée, exécutée dans la nuit",non établie,,"Maitron — notices INCONNU, charnier 1 Polygone Grenoble (Isère), 11 août 1944"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Inconnu n° 4 (11 août),"Victime non identifiée, exécutée dans la nuit",non établie,,"Maitron — notices INCONNU, charnier 1 Polygone Grenoble (Isère), 11 août 1944"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Inconnu n° 5 (11 août),"Victime non identifiée, exécutée dans la nuit",non établie,,"Maitron — notices INCONNU, charnier 1 Polygone Grenoble (Isère), 11 août 1944"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Inconnu n° 6 (11 août),"Victime non identifiée, exécutée dans la nuit",non établie,,"Maitron — notices INCONNU, charnier 1 Polygone Grenoble (Isère), 11 août 1944"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Inconnu n° 7 (11 août),"Victime non identifiée, exécutée dans la nuit",non établie,,"Maitron — notices INCONNU, charnier 1 Polygone Grenoble (Isère), 11 août 1944"
+Grenoble,"Polygone d'artillerie, chemin des Buttes",1944-08-11,Inconnu n° 8 (11 août),"Victime non identifiée, exécutée dans la nuit",non établie,,"Maitron — notices INCONNU, charnier 1 Polygone Grenoble (Isère), 11 août 1944"
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Jacques ALBERTO,"Cuisinier de Villard-de-Lans, 24 ans, fusillé en représailles",résistant,,Maitron — notice ALBERTO Jacques
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Joseph ARNAUD,"Cultivateur de Villard-de-Lans, 21 ans, fusillé en représailles",résistant,,Maitron — notice ARNAUD Joseph
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Henri ARRIBERT-NARCE,"Cultivateur de Villard-de-Lans, 22 ans, fusillé en représailles",résistant,,Maitron — notice ARRIBERT-NARCE
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Paul BELLE,"Cantonnier du tramway de Villard-de-Lans, 47 ans, fusillé en représailles",résistant,,Maitron — notice BELLE Paul
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Henri BERTHOIN,"Cultivateur de 22 ans, fusillé en représailles",résistant,,Maitron — notice BERTHOIN Henri
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Robert BONNET,"Élève garde forestier, 27 ans, fusillé en représailles",résistant,,Maitron — notice BONNET Robert
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Alfred BONNET-BALLON,"Cultivateur de Villard-de-Lans, 25 ans, fusillé en représailles",résistant,,"Maitron — notice BONNET-BALLON Joseph, Alfred"
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Louis BRENAUT,"Ébéniste né à Brest, 25 ans, fusillé en représailles",résistant,,Maitron — notice BRENAUT Louis
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Marcel CHABERT,"Cultivateur de Villard-de-Lans, 22 ans, fusillé en représailles",résistant,,Maitron — notice CHABERT Marcel
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Henri GAILLARD,"Cultivateur de Villard-de-Lans, 24 ans, fusillé en représailles",résistant,,"Maitron — notice GAILLARD Joseph, Henri"
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Jean GIRARD-BLANC,"Étudiant de Villard-de-Lans, 22 ans, fusillé en représailles",résistant,,"Maitron — notice GIRARD-BLANC Jules, Jean"
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Émile GUILLOT,"Horloger de Villard-de-Lans, 21 ans, fusillé en représailles",résistant,,Maitron — notice GUILLOT Émile
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Gérard MAGNAT,"Cultivateur de Villard-de-Lans, 21 ans, fusillé en représailles",résistant,,Maitron — notice MAGNAT Gérard
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,David MONDEL,"Tailleur né à Paris, 24 ans, fusillé en représailles",résistant,,Maitron — notice MONDEL David
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Marius REPELLIN,"Cultivateur de Méaudre, 22 ans, fusillé en représailles",résistant,,Maitron — notice REPELLIN Marius
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Pierre ROCHAS,"Cultivateur de Méaudre, 20 ans, fusillé en représailles",résistant,,Maitron — notice ROCHAS Pierre
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Marcel RONZA-PASCAL,"Cultivateur de Villard-de-Lans, 24 ans, probablement résistant, fusillé en représailles",résistant,,Maitron — notice RONZA-PASCAL Marcel
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Henri SALLIQUET,"Cultivateur de Villard-de-Lans, 21 ans, fusillé en représailles",résistant,,Maitron — notice SALLIQUET Henri
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Pierre SALVI,"Maquisard d'Autrans né en Italie, 21 ans, fusillé en représailles",résistant,,Maitron — notice SALVI Pierre
+Grenoble,Angle cours Berriat et rue Ampère (square des Fusillés),1944-08-14,Giovanni VARONI,"Maçon italien, 21 ans, fusillé en représailles",résistant,,Maitron — notice VARONI Giovanni
 `;
 </script>
 </body>
