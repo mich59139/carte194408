@@ -107,7 +107,7 @@
   .rz.ind{border-style:dashed}
   .rz-n{position:absolute;left:15px;top:-7px;background:#fff;color:#2b2622;font:700 10px/14px "Source Sans 3",sans-serif;border-radius:7px;padding:0 4px;box-shadow:0 1px 2px rgba(0,0,0,.4)}
   .rz-cl{width:30px;height:30px;transform:rotate(45deg);background:#4a4038;border:2px solid #fff;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
-  .rz-cl span{transform:rotate(-45deg);color:#fff;font:700 12px "Source Sans 3",sans-serif}
+  .rz-cl span{transform:rotate(-45deg);color:#2b2622;background:#fff;border-radius:8px;padding:0 4px;font:700 11px/15px "Source Sans 3",sans-serif}
   .rs-list{max-height:330px;overflow:auto;margin-top:2px}
   .rs-e{border-top:1px solid #eee7dc;padding:7px 0 6px}
   .rs-e:first-child{border-top:none;padding-top:2px}
@@ -185,6 +185,68 @@ function fmtDate(d){if(!d)return '';const dt=new Date(d);return isNaN(dt)?d:dt.t
 
 // Coordonnées des lieux (issues de carte.js), clés normalisées
 const COORDS_RAW={
+  "Corrençon-en-Vercors_Pas de la Balme":[44.99603,5.54755],
+  "Corrençon-en-Vercors_Le Frier du Bois":[45.05462,5.55129],
+  "Corrençon-en-Vercors_Croix du Liorin":[45.05374,5.52581],
+  "Corrençon-en-Vercors_Village et environs (lieu précis non situé)":[45.03247,5.52645],
+  "Choranche_Village et environs (lieu précis non situé)":[45.06621,5.39222],
+  "Saint-André-en-Royans_Les Arnaux":[45.08917,5.36927],
+  "Pont-en-Royans_Bourg (bombardements des 29 juin et 21 juillet)":[45.06266,5.34076],
+  "Pont-en-Royans_Village et environs (lieu précis non situé)":[45.06266,5.34076],
+  "Izeron_Moulin des Godards":[45.12462,5.3956],
+  "Izeron_Les Brosses (bord de l'Isère)":[45.16403,5.3839],
+  "Cognin-les-Gorges_Village et environs (lieu précis non situé)":[45.17075,5.41192],
+  "Rovon_Place du village":[45.199,5.4563],
+  "Rovon_Village et environs (lieu précis non situé)":[45.199,5.4563],
+  "Saint-Gervais_Village et environs (lieu précis non situé)":[45.20152,5.48038],
+  "La Rivière_Les Îles Fleuvants (traversée de l'Isère)":[45.23478,5.50586],
+  "Saint-Quentin-sur-Isère_Le Replat (bord de l'Isère)":[45.29115,5.58028],
+  "Veurey-Voroize_Village et environs (lieu précis non situé)":[45.27334,5.61103],
+  "Noyarey_Ézy":[45.25333,5.59892],
+  "Noyarey_Digue de l'Isère":[45.247,5.65],
+  "Noyarey_Village et environs (lieu précis non situé)":[45.24289,5.63315],
+  "Sassenage_Pont Charvet":[45.20759,5.64202],
+  "Sassenage_Clémencière":[45.224,5.66154],
+  "Fontaine_Clos Berthon (La Poya)":[45.19543,5.67063],
+  "Fontaine_Mairie":[45.19181,5.68821],
+  "Fontaine_Avenue Aristide-Briand":[45.18967,5.69382],
+  "Fontaine_Commune (lieu précis non situé)":[45.19527,5.67976],
+  "Seyssinet-Pariset_Désert de l'Écureuil":[45.17636,5.67805],
+  "Claix_Malhivert":[45.13186,5.66546],
+  "Claix_Village et environs (lieu précis non situé)":[45.12465,5.67508],
+  "Saint-Paul-de-Varces_Le Champ de la Porte":[45.07182,5.64826],
+  "Varces-Allières-et-Risset_Village et environs (lieu précis non situé)":[45.09329,5.6822],
+  "Vif_Rue Champollion":[45.05394,5.66933],
+  "Saint-Martin-de-la-Cluze_Fontfroide":[44.9732,5.6421],
+  "Avignonet_Les Cadorats":[44.96587,5.63989],
+  "Monestier-de-Clermont_Col du Fau":[44.90648,5.62603],
+  "Roissard_Farceyre":[44.89991,5.61513],
+  "Le Percy_Ermitage d'Esparron":[44.77488,5.60504],
+  "Saint-Jean-en-Royans_Village et environs (lieu précis non situé)":[45.01725,5.29081],
+  "Saint-Jean-en-Royans_Ferme Ferlin":[44.99471,5.32379],
+  "Saint-Laurent-en-Royans_Village et environs (lieu précis non situé)":[45.02703,5.32501],
+  "Saint-Laurent-en-Royans_La Sapine (maison forestière)":[44.98887,5.36659],
+  "Saint-Laurent-en-Royans_Ferme Chaloin":[44.99653,5.36409],
+  "Saint-Thomas-en-Royans_Village et environs (lieu précis non situé)":[45.04843,5.29464],
+  "Échevis_Village et environs (lieu précis non situé)":[45.02654,5.38489],
+  "Beauregard-Baret_Village et environs (lieu précis non situé)":[45.01599,5.14965],
+  "Hostun_Village et environs (lieu précis non situé)":[45.0387,5.20004],
+  "Charpey_Village et environs (lieu précis non situé)":[44.9394,5.09357],
+  "Peyrus_Village et environs (lieu précis non situé)":[44.9125,5.10576],
+  "Le Chaffal_Ferme du Chaffal":[44.86117,5.18091],
+  "Combovin_Village et environs (lieu précis non situé)":[44.87549,5.07858],
+  "Combovin_Ferme Mottet (Marquet)":[44.84327,5.09321],
+  "Combovin_Ferme des Grioles":[44.83767,5.10693],
+  "Gigors-et-Lozeron_Montagne de la Raye":[44.81795,5.07387],
+  "Gigors-et-Lozeron_La Rivière":[44.79785,5.09281],
+  "Beaufort-sur-Gervanne_Village et environs (lieu précis non situé)":[44.77738,5.14032],
+  "La Baume-Cornillane_Village et environs (lieu précis non situé)":[44.82294,5.0366],
+  "Saint-Andéol-en-Quint_Ferme Bertrand (col des Tourettes)":[44.79122,5.27027],
+  "Saint-Andéol-en-Quint_Village et environs (lieu précis non situé)":[44.79959,5.25903],
+  "Sainte-Croix_Village et environs (lieu précis non situé)":[44.76861,5.28254],
+  "Chamaloc_Village et environs (lieu précis non situé)":[44.79916,5.38577],
+  "Châtillon-en-Diois_Village et environs (lieu précis non situé)":[44.69272,5.48105],
+  "Châtillon-en-Diois_Mensac":[44.68665,5.51845],
   "Saint-Agnan-en-Vercors_Village et environs (lieu précis non situé)":[44.93664,5.43135],
   "Saint-Agnan-en-Vercors_Hameau des Trucs":[44.94887,5.43086],
   "Saint-Agnan-en-Vercors_Hameau de Chabotte":[44.9552,5.43867],
@@ -335,7 +397,7 @@ const COORDS_RAW={
 };
 // Lieux de mémoire : lieux de la Résistance sans victime, affichés avec un repère à part
 const LIEUX_MEMOIRE=[
-  {commune:'Vizille',titre:'PC du capitaine Lanvin',lieu:'Café du Château, aujourd’hui Relais du Château',court:'Café du Château',periode:'1942 – 1944',
+  {commune:'Vizille',titre:'PC du capitaine Lanvin',lieu:'Café du Château, aujourd’hui Relais du Château',court:'Café du Château',periode:'1942 – 1944',debut:'1942-01-01',fin:'1944-08-31',
    texte:'Les propriétaires du Café du Château, M. Enrione et Mme Barbet, y ont accueilli au péril de leur vie les groupes francs de Combat et de l’Armée secrète de Vizille, ainsi que le PC du capitaine Lanvin, chef du secteur 1 de l’Isère et du maquis de l’Oisans.',
    source:'Plaque commémorative, place du Château',lat:45.07574,lng:5.77229}
 ];
@@ -392,7 +454,10 @@ let noCoords=0;
 let DMIN,DMAX,NDAYS,selStart,selEnd;
 function d2i(ds){return Math.round((Date.parse(ds)-Date.parse(DMIN))/86400000);}
 function i2d(i){return new Date(Date.parse(DMIN)+i*86400000).toISOString().slice(0,10);}
-function dateOK(min,max){if(!min||!max)return true;return max>=selStart&&min<=selEnd;}
+let ANNEE=null;   // année choisie dans le panneau « Résistance » : elle vaut aussi pour les victimes
+function dateOK(min,max){
+  if(ANNEE&&((max||'1944-08-01')<ANNEE.a||(min||'1944-08-31')>ANNEE.b))return false;   // sans date connue : été 1944
+  if(!min||!max)return true;return max>=selStart&&min<=selEnd;}
 
 // Longues listes de victimes : rangées par circonstances, puis par date, dans des volets à ouvrir
 const LISTE_LONGUE=12;
@@ -466,7 +531,7 @@ function processRows(data){
     communeIndex.get(rec.commune).push(rec);
   });
   LIEUX_MEMOIRE.forEach(m=>{
-    const rec={commune:m.commune,lieu:m.titre+' ('+m.court+')',cat:'memoire',dates:[],dateStr:m.periode,minDate:'',maxDate:'',victims:[],lat:m.lat,lng:m.lng,memo:true};
+    const rec={commune:m.commune,lieu:m.titre+' ('+m.court+')',cat:'memoire',dates:[],dateStr:m.periode,minDate:m.debut||'',maxDate:m.fin||'',victims:[],lat:m.lat,lng:m.lng,memo:true};
     const popup=`<div class="pp-c">${esc(m.titre)}</div>`+
       `<div class="pp-l">${esc(m.commune)} — ${esc(m.lieu)}</div>`+
       `<span class="pp-badge" style="background:${CATS.memoire.color}">Lieu de mémoire</span>`+
@@ -592,35 +657,44 @@ function fitAll(){
 // ===== Couche « Organisations de la Résistance » : data/resistance_dauphine_1940_1944.csv =====
 // Indépendante des victimes : ni leur frise d'août 1944, ni leur légende ne s'y appliquent.
 const FAM={
+  'Premiers groupes':{label:'Premiers groupes et divers',court:'Premiers groupes, divers',color:'#8d8478'},
+  Combat:{label:'Combat',court:'Combat',color:'#c8650a'},
+  'Libération-Sud':{label:'Libération-Sud',court:'Libération-Sud',color:'#8a45b5'},
+  'Franc-Tireur':{label:'Franc-Tireur',court:'Franc-Tireur',color:'#007d6e'},
+  'Front national':{label:'Front national et Parti communiste clandestin',court:'Front national (PC)',color:'#d0508f'},
   AS:{label:'Armée secrète (AS)',court:'AS',color:'#265896'},
-  Mouvements:{label:'Mouvements',court:'Mouvements',color:'#265896'},
   FTP:{label:'FTP',court:'FTP',color:'#ad3427'},
   ORA:{label:'ORA',court:'ORA',color:'#5b6a26'},
-  'Libération':{label:'Libération',court:'Libération',color:'#3a3f46'},
+  'Libération':{label:'Combats de la Libération',court:'Combats de la Libération',color:'#3a3f46'},
   'Répression':{label:'Répression allemande',court:'Répression',color:'#1b1b1b'}
 };
-const FAM_ORDER=['AS','Mouvements','FTP','ORA','Libération','Répression'];
+const FAM_GROUPES=[
+  {t:'Mouvements',f:['Premiers groupes','Combat','Libération-Sud','Franc-Tireur','Front national']},
+  {t:'Groupes armés',f:['AS','FTP','ORA']},
+  {t:'Événements',f:['Libération','Répression']}
+];
+const FAM_ORDER=FAM_GROUPES.flatMap(g=>g.f);
 const PERIODES=[
   {k:'tout',l:'Toutes'},
-  {k:'p1',l:'1940 – 1942',a:'1940-01-01',b:'1942-12-31'},
-  {k:'p2',l:'1943',a:'1943-01-01',b:'1943-12-31'},
-  {k:'p3',l:'1944, jusqu’en juillet',a:'1944-01-01',b:'1944-07-31'},
-  {k:'p4',l:'Août 1944',a:'1944-08-01',b:'1944-08-31'}
+  ...[1940,1941,1942,1943,1944].map(y=>({k:'a'+y,l:String(y),a:y+'-01-01',b:y+'-12-31'})),
+  {k:'aout',l:'Août 1944',a:'1944-08-01',b:'1944-08-31'}
 ];
 const VUES=[
   {l:'Maquis de l’Oisans, août 1944',b:[[45.03,5.75],[45.25,6.25]]},
   {l:'Secteur V et Matheysine',b:[[44.75,5.60],[45.20,6.45]]},
-  {l:'Dauphiné',b:[[44.50,4.80],[45.40,6.60]]}
+  {l:'Dauphiné',b:[[44.50,4.75],[45.78,6.55]]}
 ];
 const RES={on:true,fam:Object.fromEntries(FAM_ORDER.map(f=>[f,true])),per:'tout',sites:[],cluster:null};
 map.createPane('resPane').style.zIndex=590;   // sous les épingles des victimes, qui restent toujours visibles
 function resKm(a,b){return Math.hypot((a[0]-b[0])*111.2,(a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180));}
 function resPeriodeOK(e){const p=PERIODES.find(x=>x.k===RES.per);return !p.a||(e.date_debut<=p.b&&(e.date_fin||e.date_debut)>=p.a);}
 function resVisible(e){return !!RES.fam[e.famille]&&resPeriodeOK(e);}
+function resFond(entries){   // une couleur par famille présente
+  const cols=FAM_ORDER.filter(f=>entries.some(e=>e.famille===f)).map(f=>FAM[f].color);
+  return cols.length===1?cols[0]:'conic-gradient('+cols.map((c,i)=>`${c} ${i*100/cols.length}% ${(i+1)*100/cols.length}%`).join(',')+')';
+}
 function resIcon(site,vis){
-  const fams=FAM_ORDER.filter(f=>vis.some(e=>e.famille===f));
-  const cols=[...new Set(fams.map(f=>FAM[f].color))];
-  const bg=cols.length===1?cols[0]:'conic-gradient('+cols.map((c,i)=>`${c} ${i*100/cols.length}% ${(i+1)*100/cols.length}%`).join(',')+')';
+  const bg=resFond(vis);
   const ind=vis.every(e=>e.precision==='zone'||e.precision==='approx');
   return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11-site.dx,11],popupAnchor:[site.dx,-8],tooltipAnchor:[site.dx,-10],
     html:`<div class="rz-w"><div class="rz${ind?' ind':''}" style="background:${bg}"></div>${vis.length>1?`<span class="rz-n">${vis.length}</span>`:''}</div>`});
@@ -652,22 +726,25 @@ function resRefresh(){
     const n=RES.sites.reduce((a,s)=>a+s.entries.filter(e=>e.famille===f&&resPeriodeOK(e)).length,0);
     c.querySelector('.ct').textContent=n;});
 }
+function resAnnee(){const p=PERIODES.find(x=>x.k===RES.per);ANNEE=RES.on&&p.a?p:null;refresh();resRefresh();}
 function resBuildBox(nEntries){
   const box=document.getElementById('resist');box.className='res-box';
-  box.innerHTML=`<div class="lg" id="rs-toggle" style="border:none;padding:6px 0 2px;margin:0"><span class="lz" style="background:conic-gradient(#265896 0 33%,#ad3427 0 66%,#5b6a26 0)"></span>`+
+  box.innerHTML=`<div class="lg" id="rs-toggle" style="border:none;padding:6px 0 2px;margin:0"><span class="lz" style="background:conic-gradient(#c8650a 0 25%,#007d6e 0 50%,#265896 0 75%,#ad3427 0)"></span>`+
     `<span class="nm"><b>Organisations de la Résistance</b> (1940-1944)</span><span class="ct">${nEntries}</span></div>`+
-    `<div class="rb-body"><div class="rb-t">Familles</div><div class="chips" id="rs-fam"></div>`+
-    `<div class="rb-t">Période</div><div class="chips" id="rs-per"></div>`+
+    `<div class="rb-body"><div id="rs-fam"></div>`+
+    `<div class="rb-t">Année (toute la carte)</div><div class="chips" id="rs-per"></div>`+
     `<div class="rb-t">Vues</div><div class="chips" id="rs-vues"></div></div>`;
   const t=document.getElementById('rs-toggle');
-  t.onclick=()=>{RES.on=!RES.on;t.classList.toggle('off',!RES.on);box.classList.toggle('off',!RES.on);resRefresh();};
+  t.onclick=()=>{RES.on=!RES.on;t.classList.toggle('off',!RES.on);box.classList.toggle('off',!RES.on);resAnnee();};
   const famEl=document.getElementById('rs-fam');
-  FAM_ORDER.forEach(f=>{const c=document.createElement('span');c.className='chip';c.dataset.fam=f;
+  FAM_GROUPES.forEach(g=>{
+    famEl.insertAdjacentHTML('beforeend',`<div class="rb-t">${g.t}</div><div class="chips"></div>`);const ligne=famEl.lastElementChild;
+    g.f.forEach(f=>{const c=document.createElement('span');c.className='chip';c.dataset.fam=f;
     c.innerHTML=`<span class="lz" style="background:${FAM[f].color}"></span>${esc(FAM[f].court)} <span class="ct" style="color:var(--muted);font-size:11px"></span>`;
-    c.onclick=()=>{RES.fam[f]=!RES.fam[f];c.classList.toggle('off',!RES.fam[f]);resRefresh();};famEl.appendChild(c);});
+    c.onclick=()=>{RES.fam[f]=!RES.fam[f];c.classList.toggle('off',!RES.fam[f]);resRefresh();};c.title=FAM[f].label;ligne.appendChild(c);});});
   const perEl=document.getElementById('rs-per');
   PERIODES.forEach(p=>{const c=document.createElement('span');c.className='chip'+(p.k===RES.per?' sel':'');c.textContent=p.l;
-    c.onclick=()=>{RES.per=p.k;perEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===c));resRefresh();};perEl.appendChild(c);});
+    c.onclick=()=>{RES.per=p.k;perEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===c));resAnnee();};perEl.appendChild(c);});
   const vEl=document.getElementById('rs-vues');
   VUES.forEach(v=>{const c=document.createElement('span');c.className='chip';c.textContent=v.l;
     c.onclick=()=>{if(!RES.on)t.click();map.fitBounds(v.b);if(window.innerWidth<=760)document.getElementById('sidebar').classList.remove('open');};vEl.appendChild(c);});
@@ -693,13 +770,13 @@ function resBuild(rows){
     s.marker=L.marker([s.lat,s.lng],{pane:'resPane',icon:resIcon(s,s.entries)})
       .bindPopup(()=>resPopup(s),{maxWidth:330})
       .bindTooltip(()=>esc(s.titre)+' — '+s.n+' organisation'+(s.n>1?'s':''),{direction:'top'});
-    s.marker.options.nb=()=>s.n;
+    s.marker.options.vis=()=>s.entries.filter(resVisible);
   });
   RES.sites=sites;
   // 3) Vue de loin : les repères voisins se rassemblent en un seul losange chiffré (un clic pour s'en approcher)
   RES.cluster=L.markerClusterGroup({clusterPane:'resPane',maxClusterRadius:38,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:false,
-    iconCreateFunction:c=>{const n=c.getAllChildMarkers().reduce((a,m)=>a+m.options.nb(),0);
-      return L.divIcon({className:'',iconSize:[34,34],html:`<div class="rz-cl"><span>${n}</span></div>`});}}).addTo(map);
+    iconCreateFunction:c=>{const e=c.getAllChildMarkers().flatMap(m=>m.options.vis());
+      return L.divIcon({className:'',iconSize:[34,34],html:`<div class="rz-cl" style="background:${resFond(e)}"><span>${e.length}</span></div>`});}}).addTo(map);
   resBuildBox(ok.length);
   resRefresh();
 }
@@ -1444,6 +1521,174 @@ Saint-Nazaire-en-Royans,Village et environs (lieu précis non situé),,Inconnu n
 Saint-Nazaire-en-Royans,Les Massotiers,1944-08-28,Jean TOURNISSA,"Capitaine « Paquebot », chargé du terrain de Vassieux, mort au combat sous le tir d'un char embusqué",Maitron — notice TOURNISSA Jean
 Saint-Nazaire-en-Royans,Les Massotiers,1944-08-28,Victor BOIRON,"Adjoint du capitaine Tournissa, mort au combat sous le tir d'un char embusqué","Maitron — notice BOIRON Victor, Jules, Pierre, Lois, Marie"
 Saint-Nazaire-en-Royans,Les Massotiers,1944-08-28,Louis AMADÉO DEL POSTAL,"Brigadier, mort au combat, tué par un obus (27 ou 28 août)","Maitron — notice AMADÉO DEL POSTAL Louis,"
+Corrençon-en-Vercors,Pas de la Balme,1944-07-22,Xavier ROBBY,"Résistant de 21 ans du 6e BCA, pris dans les bois, forcé de porter des munitions jusqu'au pas puis fusillé","Maitron — notice ROBBY Xavier, Marie, Théodore"
+Corrençon-en-Vercors,Pas de la Balme,1944-07-22,Robert SAUVAN,"Résistant de 19 ans, blessé en secourant ses camarades puis achevé","Maitron — notice SAUVAN Robert, René"
+Corrençon-en-Vercors,Pas de la Balme,1944-07-22,Ernest BESSON,"Résistant fait prisonnier, fusillé à l'entrée du pas","Maitron — notice BESSON Ernest, Théophile"
+Corrençon-en-Vercors,Pas de la Balme,1944-07-22,Marcel VACHON,"Résistant de 21 ans, tué au combat par les premiers tirs de l'attaque","Maitron — notice VACHON Marcel, Claude"
+Corrençon-en-Vercors,Le Frier du Bois,1944-07-23,Julien LESAICHOT,"Matelot breton et résistant, retrouvé mort (combat ou exécution : non précisé)","Maitron — notice LESAICHOT Jules, Marie, Ange (prénommé Jules dans l'en-tête, Julien sur la page du lieu)"
+Corrençon-en-Vercors,Croix du Liorin,1944-08-06,Marcel GIRARD,"Résistant du village, arrêté sans motif connu et fusillé avec André Gauthier","Maitron — notice GIRARD Marcel, Alphonse, Marius"
+Corrençon-en-Vercors,Croix du Liorin,1944-08-06,André GAUTHIER,"Résistant du village, arrêté sans motif connu et fusillé avec Marcel Girard","Maitron — notice GAUTHIER André, Paul"
+Corrençon-en-Vercors,Village et environs (lieu précis non situé),1944-07-22,Maurice ROLLAND (de Corrençon),"Résistant de 17 ans, pris dans les bois et abattu ; corps retrouvé aux Genétys en septembre","Maitron — notice ROLLAND Maurice, René (à distinguer de Maurice Rolland, fusillé à La Chapelle-en-Vercors)"
+Corrençon-en-Vercors,Village et environs (lieu précis non situé),1944-07-22,Elia SALKIND,"Victime civile — réfugié juif de 55 ans, arrêté et abattu au bord de la route",Maitron — notice SALKIND Elia ou Ilia
+Corrençon-en-Vercors,Village et environs (lieu précis non situé),1944-07-22,Jacob GLAS,"Victime civile — réfugié juif de 62 ans, arrêté et abattu au bord de la route",Maitron — notice GLAS Jacob
+Choranche,Village et environs (lieu précis non situé),1944-07-28,Auguste GAUTHIER,"Victime civile — ouvrier agricole de 22 ans, pris à la ferme Idelon et fusillé près d'un ruisseau","Maitron — notice GAUTHIER Auguste (le récit donne le 26 juillet, corps trouvé deux jours plus tard)"
+Saint-André-en-Royans,Les Arnaux,1944-07-29,Auguste IDELON,"Victime civile — cultivateur de 26 ans, blessé en s'évadant, mort le même jour à Pont-en-Royans","Maitron — notice IDELON Auguste, Marius"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-06-29,Marie MERCIER née PROST,Victime civile — tuée à 23 ans par le bombardement allemand,"Maitron — notice MERCIER Marie, Jeannine, Victorine née PROST"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-06-29,Marie OLLIVIER-PALLUD née MOLINARD,"Victime civile — directrice d'école retraitée, tuée par le bombardement allemand","Maitron — notice OLLIVIER-PALLUD Marie, Alexandrine, née MOLINARD"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-06-29,René MAYET,"Victime civile — industriel, tué avec sa mère par le bombardement allemand","Maitron — notice MAYET René, Mary, Fernand"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-06-29,Anaïs MAYET née BÉNISTRAND,Victime civile — tuée à 74 ans avec son fils René par le bombardement allemand,"Maitron — notice MAYET Lucie, Anaïs, née BÉNISTRAND"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-06-29,Félix GERIN,"Victime civile — plâtrier-peintre, tué par le bombardement allemand","Maitron — notice GERIN Félix, Alexandre"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-06-29,Michèle GÉNISSIEUX,"Victime civile — écolière de 11 ans, tuée par le bombardement allemand","Maitron — notice GÉNISSIEUX Michèle, Lucienne, Angeline"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-06-29,Lucien MARTIN-JARRAND,"Victime civile — manœuvre, tué par le bombardement allemand","Maitron — notice MARTIN-JARRAND Lucien, Joseph (prénommé Joseph sur la page du lieu)"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-06-30,Joseph BOISSIEUX,"Victime civile — blessé par le bombardement du 29 juin, mort le lendemain à l'hôpital de Saint-Martin","Maitron — notice BOISSIEUX Joseph, Hippolyte, Victor"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-07-02,Marie-Claude GÉNISSIEUX,"Victime civile — bébé de 7 mois, blessé par le bombardement du 29 juin","Maitron — notice GÉNISSIEUX Marie-Claude, Françoise"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-07-21,Julien GHUITINY,"Victime civile — plâtrier-peintre, tué par le second bombardement allemand","Maitron — notice GHUITINY Julien, André, Louis"
+Pont-en-Royans,Bourg (bombardements des 29 juin et 21 juillet),1944-07-21,Hugues REYNAUD DU CHARMEIL,"Résistant de 18 ans du 11e cuirassiers, tué par une bombe allemande près de chez lui","Maitron — notice REYNAUD DU CHARMEIL Hugues, Charles, Gabriel"
+Pont-en-Royans,Village et environs (lieu précis non situé),1944-07-25,Jean-Paul DAMIEN,"Résistant de 17 ans du 11e cuirassiers, mort en service commandé ; circonstances inconnues","Maitron — notice DAMIEN Jean, Paul"
+Izeron,Moulin des Godards,1944-08-08,Félicien INARD-GODARD,"Victime civile — meunier, retrouvé carbonisé dans son moulin, sans doute brûlé vif","Maitron — notice INARD-GODARD Félicien, Auguste"
+Izeron,Moulin des Godards,1944-08-08,Marie SAC,"Victime civile — compagne du meunier, retrouvée carbonisée au moulin, sans doute brûlée vive",Maitron — notice SAC Marie
+Izeron,Les Brosses (bord de l'Isère),1944-08-10,Georges GUENDE,"Employé de tramway et résistant, retrouvé dans l'Isère ; circonstances inconnues","Maitron — notice GUENDE Georges, Marius, Gabriel (date de la découverte, mort une huitaine de jours plus tôt)"
+Cognin-les-Gorges,Village et environs (lieu précis non situé),1944-08-07,Joseph WEISZ,"Étudiant né en Roumanie et résistant, abattu d'une balle dans la tête, retrouvé dans l'Isère",Maitron — notice WEISZ Joseph (date de la découverte du corps)
+Rovon,Place du village,1944-07-29,Jean GUIBOUT,"Étudiant de 19 ans et résistant, capturé en fuyant Malleval, fusillé sur la place","Maitron — notice GUIBOUT Jean, Marius"
+Rovon,Village et environs (lieu précis non situé),1944-07-29,Élie SIRVEN,Résistant du Vercors disparu au bord de l'Isère (noyé ou abattu) ; circonstances inconnues,"Maitron — notice SIRVEN Julien, Élie"
+Saint-Gervais,Village et environs (lieu précis non situé),1944-07-21,Florentin FONTAINE,"Victime civile — marchand de primeurs, touché par balle au passage de son camion","Maitron — notice FONTAINE Florentin, Alfred"
+La Rivière,Les Îles Fleuvants (traversée de l'Isère),1944-08-03,Hyacinthe PENIA (dit Yvon),"Adjudant-chef du camp C5, mort en tentant de passer l'Isère à la nage après les combats de la Croix-Perrin ; circonstances non précisées",Maitron — notice PEÑA Jacinto ou PENIA Hyacinthe ou Yacinthe (nuit du 2 au 3 août)
+La Rivière,Les Îles Fleuvants (traversée de l'Isère),1944-08-03,Louis GUICHERD (dit La Botte),"Résistant du camp C5, mort en tentant de passer l'Isère à la nage après les combats de la Croix-Perrin ; circonstances non précisées","Maitron — notice GUICHERD Louis, Antonin (nuit du 2 au 3 août ; corps trouvé à Rovon le 15)"
+La Rivière,Les Îles Fleuvants (traversée de l'Isère),1944-08-03,Jean CHIOSO (dit Aimé Chabert),"Sergent du camp C5, mort en tentant de passer l'Isère à la nage après les combats de la Croix-Perrin ; circonstances non précisées","Maitron — notice CHIOSO Jean, Albert, Gaston (nuit du 2 au 3 août ; corps non retrouvé)"
+La Rivière,Les Îles Fleuvants (traversée de l'Isère),1944-08-03,André BEN CIMON,"Résistant du camp C5, mort en tentant de passer l'Isère à la nage après les combats de la Croix-Perrin ; circonstances non précisées",Maitron — notice BEN CIMON André (nuit du 2 au 3 août ; corps non retrouvé)
+La Rivière,Les Îles Fleuvants (traversée de l'Isère),1944-08-03,Victor VIARD (dit La Biffe),"Résistant du camp C5, mort en tentant de passer l'Isère à la nage après les combats de la Croix-Perrin ; circonstances non précisées","Maitron — notice VIARD Victor, Jean (nuit du 2 au 3 août ; prénommé Jean dans le récit)"
+Saint-Quentin-sur-Isère,Le Replat (bord de l'Isère),1944-08-05,Charles GOLDBAUM,"Résistant juif de 20 ans sorti du Vercors, tué au combat ; corps retiré de l'Isère le 8 août","Maitron — notice GOLDBAUM Szjja, Charles"
+Veurey-Voroize,Village et environs (lieu précis non situé),1944-07-27,Antoine SERVANT,"Résistant du Vercors pris en quittant le massif, exécuté","Maitron — notice SERVANT Antoine, Joseph (le lieu et la date sont donnés au conditionnel)"
+Noyarey,Ézy,1944-07-27,Angelo FRANCESCATO,"Résistant de 21 ans pris aux Côtes de Sassenage, exécuté et jeté dans le torrent",Maitron — notice FRANCESCATO Angelo
+Noyarey,Digue de l'Isère,1944-08-02,Georges HUREAU,"Résistant du Vercors fait prisonnier, exécuté et jeté dans l'Isère",Maitron — notice HUREAU Georges
+Noyarey,Digue de l'Isère,1944-08-02,Auguste DUMOULIN,"Résistant du Vercors fait prisonnier, exécuté et jeté dans l'Isère","Maitron — notice DUMOULIN Auguste, Louis"
+Noyarey,Digue de l'Isère,1944-08-04,José INFANZON ALVAREZ (dit Pépé),"Résistant espagnol pris en rentrant chez lui, exécuté sur la digue","Maitron — notice INFANZON ALVAREZ José, Antonio"
+Noyarey,Village et environs (lieu précis non situé),1944-07-25,Émeric WEISZ,"Résistant de 20 ans né en Roumanie, fusillé",Maitron — notice WEISZ Émeric (la notice juge cette date officielle peu compatible avec les faits de Noyarey)
+Noyarey,Village et environs (lieu précis non situé),1944-07-27,René ARGOUD,"Résistant de 18 ans pris en quittant le massif, fusillé dans le bois de Planchin","Maitron — notice ARGOUD René, Gabriel"
+Noyarey,Village et environs (lieu précis non situé),1944-08-02,Julien SORDET,"Résistant du Vercors, exécuté","Maitron — notice SORDET Auguste, Julien (gendarme, à vérifier ; prénommé Auguste en premier)"
+Sassenage,Pont Charvet,1944-08-01,Jean PRÉVOST (capitaine Goderville),"Écrivain et chef de compagnie, tombé dans l'embuscade allemande au sortir des gorges ; tué sur le coup ou exécuté, non précisé",Maitron — notice PRÉVOST Jean
+Sassenage,Pont Charvet,1944-08-01,Charles LOYSEL (dit Bouysse),"Capitaine, tombé dans l'embuscade allemande au sortir des gorges ; tué sur le coup ou exécuté, non précisé","Maitron — notice LOYSEL Charles, Fernand, Marie"
+Sassenage,Pont Charvet,1944-08-01,Jean VEYRAT (dit Raymond),"Cheminot et lieutenant, tombé dans l'embuscade allemande au sortir des gorges ; tué sur le coup ou exécuté, non précisé","Maitron — notice VEYRAT Jean, Pierre"
+Sassenage,Pont Charvet,1944-08-01,André JULLIEN DU BREUIL,"Homme de lettres et lieutenant, tombé dans l'embuscade allemande au sortir des gorges ; tué sur le coup ou exécuté, non précisé","Maitron — notice JULLIEN André, Gaston, Pierre, Henry dit JULLIEN DU BREUIL"
+Sassenage,Pont Charvet,1944-08-01,Alfred LEIZER,"Résistant de 21 ans, tombé dans l'embuscade allemande au sortir des gorges ; tué sur le coup ou exécuté, non précisé",Maitron — notice LEIZER Alfred
+Sassenage,Clémencière,1944-07-30,René AUGUSTIN,"Résistant de 17 ans pris aux Engenières en quittant le massif, exécuté dans un champ","Maitron — notice AUGUSTIN René, Alphonse"
+Fontaine,Clos Berthon (La Poya),1944-07-22,Moïse ROSENBERG,"Commerçant juif de Sassenage qui aidait la Résistance, dénoncé, torturé et abattu","Maitron — notice ROSENBERG Moïse ou Moshé, Wolff"
+Fontaine,Clos Berthon (La Poya),1944-07-30,Abel BLANCO,"Résistant du Vercors pris après l'ordre de dispersion, exécuté dans le parc",Maitron — notice BLANCO Abel
+Fontaine,Clos Berthon (La Poya),1944-07-30,Gaston FRANCILLARD-LAVIT (dit Popoff),"Résistant du Vercors pris après l'ordre de dispersion, exécuté dans le parc",Maitron — notice FRANCILLARD-LAVIT Gaston
+Fontaine,Clos Berthon (La Poya),1944-07-30,Albert PERRONNARD-PERROT,"Résistant du Vercors pris après l'ordre de dispersion, exécuté dans le parc","Maitron — notice PERRONNARD-PERROT Albert, François, Raphaël"
+Fontaine,Clos Berthon (La Poya),1944-08-04,Inconnu n° 1 (Fontaine),"Victime non identifiée, arrêtée dans la nuit du 3 au 4 août, torturée et exécutée","Maitron — notice INCONNU Fontaine, 4 août 1944"
+Fontaine,Mairie,1944-03-15,Georges MAGNIN,"Boucher et résistant de 22 ans, arrêté avec Manuel Olivero et abattu","Maitron — notice MAGNIN Georges, Joanny, Charles"
+Fontaine,Mairie,1944-03-15,Manuel OLIVERO,"Bûcheron et résistant, arrêté chez son oncle et abattu",Maitron — notice OLIVERO Manuel
+Fontaine,Avenue Aristide-Briand,1944-03-24,Paul GARIBOLDY (dit Paul Vallier),"Chef de groupe franc de Grenoble, tué au combat dans un guet-apens en couvrant un camarade","Maitron — notice GARIBOLDY Paul, François"
+Fontaine,Commune (lieu précis non situé),1944-05-17,Jules POLOTTI,"Responsable FTP, mort au combat en résistant à son arrestation, rue de la Poste","Maitron — notice POLOTTI Jules, Antoine"
+Fontaine,Commune (lieu précis non situé),1944-06-11,Ettore PAÏTA,"Victime civile — machiniste abattu à sa porte, probablement par des miliciens",Maitron — notice PAÏTA Ettore
+Fontaine,Commune (lieu précis non situé),1944-08-01,Georges ROLANDO,"Chauffeur sanitaire du Vercors, sans doute pris puis exécuté ; corps retrouvé dans l'Isère à La Sône",Maitron — notice ROLANDO Georges
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,Georges TORD,"Restaurateur et résistant de l'Armée secrète, tiré de la caserne de Bonne à Grenoble et fusillé","Maitron — notice TORD Georges, Désiré, André"
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,Bernard SZWARCBART (dit Guillaume),"Résistant FTP-MOI, tiré de la caserne de Bonne à Grenoble et fusillé","Maitron — notice SZWARCBART Burek, Lejb, Bernard, Léon"
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,André RHEM (dit Rochard),"Sous-officier et résistant, tiré de la caserne de Bonne à Grenoble et fusillé","Maitron — notice RHEM André, Eugène"
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,André MAYER,"Responsable scout et résistant, tiré de la caserne de Bonne à Grenoble et fusillé","Maitron — notice MAYER André, Jean"
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,Michel GIERCZAK,"Mineur polonais, résistant FTP, tiré de la caserne de Bonne à Grenoble et fusillé",Maitron — notice GIERCZAK Michel
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,Stanislas DWOJAKOWSKI,"Résistant FTP de 20 ans, tiré de la caserne de Bonne à Grenoble et fusillé",Maitron — notice DWOJAKOSWKI Stanislas
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,Marcel DULYS (dit Max David),"Garde-voies, résistant FTP, tiré de la caserne de Bonne à Grenoble et fusillé","Maitron — notice DULYS Marcel, Raymond"
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,André CHENEVIER,"Charpentier, résistant FTP, tiré de la caserne de Bonne à Grenoble et fusillé","Maitron — notice CHENEVIER André, Joseph"
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,Nicolas AIZEMBERG (dit Luc),"Chef FTP-MOI, ancien d'Espagne, tiré de la caserne de Bonne à Grenoble et fusillé",Maitron — notice AIZEMBERG Nicolas
+Seyssinet-Pariset,Désert de l'Écureuil,1944-07-21,Marco LIPSZYC (dit commandant Lenoir),"Responsable FTP, tiré de la caserne de Bonne à Grenoble et fusillé",Maitron — notice LIPSZYC Mordcha ou Marco
+Claix,Malhivert,1944-07-20,Georges JOURDAN,"Gendarme de garde au fort de Comboire, désarmé puis exécuté sans motif avec deux collègues","Maitron — notice JOURDAN Georges, Albert"
+Claix,Malhivert,1944-07-20,Georges DOURET,"Gendarme de garde au fort de Comboire, désarmé puis exécuté sans motif avec deux collègues",Maitron — notice DOURET Georges
+Claix,Malhivert,1944-07-20,Jean BOURREL,"Gendarme de garde au fort de Comboire, désarmé puis exécuté sans motif avec deux collègues","Maitron — notice BOURREL Jean, Cyprien"
+Claix,Village et environs (lieu précis non situé),1944-07-27,Pierre LAVASTRE,"Résistant de 19 ans du 6e BCA, fait prisonnier puis exécuté","Maitron — notice LAVASTRE Pierre, Roger, Léon"
+Saint-Paul-de-Varces,Le Champ de la Porte,1944-08-07,Antoine GINOT,"Résistant du Vercors pris en gagnant la vallée du Drac, exécuté fin juillet","Maitron — notice GINOT Antoine, Marius (7 août : date officielle, corps découverts le 6)"
+Saint-Paul-de-Varces,Le Champ de la Porte,1944-08-07,Robert GARCET,"Résistant du Vercors pris en gagnant la vallée du Drac, exécuté fin juillet","Maitron — notice GARCET Robert, Jean, Maurice (7 août : date officielle, corps découverts le 6)"
+Saint-Paul-de-Varces,Le Champ de la Porte,1944-08-07,Adolphe DORNAND,"Résistant du Vercors pris en gagnant la vallée du Drac, exécuté fin juillet","Maitron — notice DORNAND Adolphe, Félicien, Marius (7 août : date officielle, corps découverts le 6)"
+Saint-Paul-de-Varces,Le Champ de la Porte,1944-08-07,Auguste BONNAUD,"Résistant du Vercors pris en gagnant la vallée du Drac, exécuté fin juillet","Maitron — notice BONNAUD Auguste, Lucien, Aimé (7 août : date officielle, corps découverts le 6)"
+Saint-Paul-de-Varces,Le Champ de la Porte,1944-08-07,Néron ROSSI,"Résistant du Vercors pris en gagnant la vallée du Drac, exécuté fin juillet","Maitron — notice ROSSI Nerone ou Néron (7 août : date officielle, corps découverts le 6)"
+Saint-Paul-de-Varces,Le Champ de la Porte,1944-08-07,Roger GÉRARD,"Résistant du Vercors pris en gagnant la vallée du Drac, exécuté fin juillet","Maitron — notice GÉRARD Roger, Auguste, Camille (7 août : date officielle, corps découverts le 6)"
+Varces-Allières-et-Risset,Village et environs (lieu précis non situé),1944-07-27,Pierre FABRE (dit Pierrot),"Résistant de 20 ans pris dans la nuit en quittant le Vercors, exécuté","Maitron — notice FABRE Pierre, Alphonse, Louis"
+Varces-Allières-et-Risset,Village et environs (lieu précis non situé),1944-07-27,Robert RAVANAT,"Mineur et résistant de 21 ans pris dans la nuit en quittant le Vercors, exécuté",Maitron — notice RAVANAT Robert
+Varces-Allières-et-Risset,Village et environs (lieu précis non situé),1944-07-27,Inconnu n° 1 (Varces),"Victime non identifiée, probablement un résistant du Vercors, exécutée","Maitron — notice INCONNU, Varces (aujourd’hui Varces-Allières-et-Risset, Isère), 27 juillet 1944"
+Vif,Rue Champollion,1944-06-03,Moïse MIRÉ,"Victime civile — Juif polonais, arrêté et abattu par des miliciens ou la police allemande","Maitron — notice MIRÉ Moïse, Chaïm, ou Maurice (la plaque sur place dit le 5 juin)"
+Vif,Rue Champollion,1944-06-03,Eliezer MILLER,"Victime civile — cordonnier juif polonais, arrêté près de chez lui et abattu",Maitron — notice MILLER Eliezer (la plaque sur place dit le 5 juin)
+Vif,Rue Champollion,1944-06-03,Abraham SOBELMAN (dit Albert),"Résistant juif polonais, arrêté et abattu par des miliciens ou la police allemande",Maitron — notice SOBELMAN Abram ou Abraham (la plaque sur place dit le 5 juin)
+Saint-Martin-de-la-Cluze,Fontfroide,1944-07-13,Rolande ALBERTO,"Victime civile — employée d'hôtel de 24 ans, retrouvée criblée de balles au bord de la route","Maitron — notice ALBERTO Rolande, Rosine, Marie"
+Avignonet,Les Cadorats,1944-07-13,Marcel LOISEAU (dit Jean Aimar),"Résistant, combat de la nationale 75 ; s'est tué à la grenade pour ne pas être pris",Maitron — notice LOISEAU Marcel
+Monestier-de-Clermont,Col du Fau,1944-07-20,Lucien PAUCHER (dit Lulu),"Cafetier et résistant, arrêté à Vif et fusillé en représailles dans la carrière",Maitron — notice PAUCHER Lucien
+Monestier-de-Clermont,Col du Fau,1944-07-20,Philippe KRISTENKO,"Mécanicien d'origine russe et résistant, arrêté à Vif et fusillé en représailles dans la carrière",Maitron — notice KRISTENKO Philippe
+Monestier-de-Clermont,Col du Fau,1944-07-20,René GRILL,"Cultivateur et résistant, arrêté à Vif et fusillé en représailles dans la carrière",Maitron — notice GRILL René
+Monestier-de-Clermont,Col du Fau,1944-07-20,Georges GILIER,"Militaire de carrière et résistant, arrêté à Vif et fusillé en représailles dans la carrière",Maitron — notice GILIER ou GILLIER Georges
+Monestier-de-Clermont,Col du Fau,1944-07-20,Jean DURBET,"Manœuvre et résistant de 18 ans, arrêté à Vif et fusillé en représailles dans la carrière","Maitron — notice DURBET Jean, Louis, Gabriel"
+Monestier-de-Clermont,Col du Fau,1944-07-20,Jean-Pierre BRACHET (dit Jeannot),"Employé de bureau et capitaine FTP, arrêté à Vif et fusillé en représailles dans la carrière","Maitron — notice BRACHET Jean-Pierre, Louis"
+Monestier-de-Clermont,Col du Fau,1944-07-20,Alphonse ARNAUDON,"Cultivateur et résistant, arrêté à Vif et fusillé en représailles dans la carrière","Maitron — notice ARNAUDON Alphonse, Robert"
+Monestier-de-Clermont,Col du Fau,1944-07-20,Marcel ABONNEL (dit Bourru),"Cheminot communiste et résistant, arrêté à Vif et fusillé en représailles dans la carrière",Maitron — notice ABONNEL Marcel
+Monestier-de-Clermont,Col du Fau,1944-07-20,Georges BAUDOIN,"Victime civile — gabionneur, arrêté à Vif et fusillé en représailles dans la carrière","Maitron — notice BAUDOIN Georges, Henri"
+Monestier-de-Clermont,Col du Fau,1944-07-20,Frédéric BANCEL,Victime civile — arrêté à Vif et fusillé en représailles dans la carrière,"Maitron — notice BANCEL Frédéric, Clovis"
+Monestier-de-Clermont,Col du Fau,1944-07-20,Jacques ALESSI,"Victime civile — manœuvre de 18 ans, arrêté à Vif et fusillé en représailles dans la carrière","Maitron — notice ALESSI Jacques, Joseph"
+Roissard,Farceyre,1944-07-22,Ernest GRANIER,"Victime civile — ancien officier de 50 ans, maltraité puis abattu pour avoir dénoncé la tuerie du col du Fau","Maitron — notice GRANIER Ernest, Jules, Etienne (corps trouvé le 23)"
+Le Percy,Ermitage d'Esparron,1944-02-03,Charles BASINET-DELFOUR (dit Bordeaux),"Résistant du camp 11, resté couvrir le repli ; mort au combat ou achevé après capture","Maitron — notice BASINET-DELFOUR Charles, Yves (l'en-tête donne le 4 février, jour où le corps fut trouvé)"
+Le Percy,Ermitage d'Esparron,1944-02-03,Marius DESSERRE (dit Berlingot),"Cuisinier du camp 11, disparu pendant le repli (tué ou tombé dans un ravin) ; circonstances inconnues","Maitron — notice DESSERRE Marius, Joseph"
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-06-24,Jean MOUTET (dit Jeannot),"Résistant FTP, tué au combat par les Allemands","Maitron — notice MOUTET Jean, Marie, Evariste, Lucien dit Jeannot"
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-06-27,Pierre PENIN (dit Namou),"Galocher et résistant FTP de 18 ans, tué au combat","Maitron — notice PENIN Pierre, Louis, Adrien"
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-06-27,René DEMANDIER (dit Latringle),"Résistant FTP de 18 ans, tué au combat","Maitron — notice DEMANDIER René, Émile, Paul"
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-06-27,Jacques DOURMIAS,"Dentiste et résistant FTP, tué au combat avec Demandier et Penin",Maitron — notice DOURMIAS Jacques (combat indiqué par la notice DEMANDIER)
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-06-27,René VALLON,Résistant de 17 ans tué le même jour que trois FTP ; circonstances non précisées,"Maitron — notice VALLON René, Gaston"
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-06-29,Maxime LIPSCHITZ,"Médecin parisien réfugié et résistant, tué par le bombardement allemand",Maitron — notice LIPSCHITZ Maxime
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-06-29,Simone HÉRAUD,"Victime civile — artiste lyrique, tuée par le bombardement allemand","Maitron — notice HÉRAUD Simone, Paule, Marie"
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-07-25,Roger CLAUDEL,Résistant tué par les troupes allemandes ; circonstances non précisées,"Maitron — notice CLAUDEL Roger, Adrien (dit disparu à Saint-Nazaire-en-Royans par son dossier)"
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-07-29,Fernand BOREL,"Résistant du bourg, fusillé",Maitron — notice BOREL Fernand
+Saint-Jean-en-Royans,Village et environs (lieu précis non situé),1944-08-03,Adolphe ISSARTEL (dit Roger),"Résistant du camp C11, achevé à la baïonnette","Maitron — notice ISSARTEL Adolphe, Lucien (l'en-tête dit le 3 août à Saint-Jean, le récit le 1er août à Bouvante)"
+Saint-Jean-en-Royans,Ferme Ferlin,1944-07-29,KAISER (pseudonyme),"Maquisard allemand de l'escadron Bourgeois, tué à la ferme ; circonstances non précisées",Maitron — notice KAISER
+Bouvante,Col de l'Écharasson,1944-07-29,Adrien BERGERET,"Résistant de Saint-Jean-en-Royans, fusillé au col",Maitron — notice BERGERET Adrien (la notice situe le col à Saint-Jean-en-Royans)
+Bouvante,Col de l'Écharasson,1944-07-29,Laurent RUCHON,"Victime civile — habitant de Saint-Jean-en-Royans, fusillé à l'Écharasson","Maitron — notice RUCHON Laurent, Aimé, Auguste (la notice situe l'Écharasson à Saint-Jean-en-Royans)"
+Bouvante,Forêt de Lente (lieu précis non situé),1944-06-20,Gabriel BELLE,Victime civile — fusillé dans la forêt de Lente,"Maitron — notice BELLE Gabriel, Osée (appelé aussi BEYLE ; la notice situe les faits à Saint-Jean-en-Royans)"
+Omblèze,Col de la Bataille,1944-07-31,Robert FINOT,"Blessé lorrain sorti de la grotte de la Luire avant l'arrivée des Allemands, tué au col",Maitron — notice FINOT Robert
+Saint-Laurent-en-Royans,Village et environs (lieu précis non situé),1944-05-25,Jean-René LEROUX,"Résistant de 22 ans, tué ; circonstances non précisées",Maitron — notice LEROUX Jean-René
+Saint-Laurent-en-Royans,Village et environs (lieu précis non situé),1944-07-28,Paul REYMOND,"Commerçant et résistant de 23 ans, compagnie Brisac ; circonstances non précisées","Maitron — notice REYMOND Paul, René"
+Saint-Laurent-en-Royans,La Sapine (maison forestière),1944-07-30,Max VERT,"Policier et résistant de 19 ans, tué au combat","Maitron — notice VERT Max, Alexis, Louis"
+Saint-Laurent-en-Royans,Ferme Chaloin,1944-08-01,Henri LUGAN,"Résistant de 19 ans du 11e cuirassiers, tué au combat","Maitron — notice LUGAN Henri, Maurice, Jacques (la notice place la ferme à Saint-Jean-en-Royans, l'IGN à Saint-Laurent)"
+Saint-Thomas-en-Royans,Village et environs (lieu précis non situé),1944-07-21,Édouard VANOTTI,"Bûcheron savoyard et résistant, tué en rentrant du Vercors ; circonstances non précisées",Maitron — notice VANOTTI Édouard ou Léonard
+Saint-Thomas-en-Royans,Village et environs (lieu précis non situé),,Inconnu n° 1 (Saint-Thomas-en-Royans),"Victime non identifiée, un bûcheron tué pendant l'été 1944",Maitron — notice INCONNU tué à Saint-Thomas-en-Royans à l’été 1944
+Échevis,Village et environs (lieu précis non situé),1944-07-11,Laurent CHEVAL,"Victime civile — cultivateur de 30 ans, abattu",Maitron — notice CHEVAL Laurent
+Beauregard-Baret,Village et environs (lieu précis non situé),1944-03-09,Jean-Marie RUETTARD,"Officier, chef du camp C3, voiture arrêtée par les Allemands, abattu près de la nationale avec ses trois camarades","Maitron — notice RUETTARD Jean-Marie, Marcel"
+Beauregard-Baret,Village et environs (lieu précis non situé),1944-03-09,Marcel BILCKE (dit Jean-Pierre Dupuis),"Officier des réseaux et de l'Armée secrète, voiture arrêtée par les Allemands, abattu près de la nationale avec ses trois camarades","Maitron — notice BILCKE Marcel, Armand"
+Beauregard-Baret,Village et environs (lieu précis non situé),1944-03-09,Florentin PRIAN,"Chauffeur italien du camp C5, voiture arrêtée par les Allemands, abattu près de la nationale avec ses trois camarades",Maitron — notice PRIAN Florindo dit Florentin
+Beauregard-Baret,Village et environs (lieu précis non situé),1944-03-09,Marc BROYER,"Cheminot et résistant, voiture arrêtée par les Allemands, abattu près de la nationale avec ses trois camarades","Maitron — notice BROYER Marc, Jules"
+Hostun,Village et environs (lieu précis non situé),1944-07-22,Philomin GIRARD,Fusillé,"Maitron — notice GIRARD Philomin (notice très courte, qualité de résistant ou de civil inconnue)"
+Charpey,Village et environs (lieu précis non situé),1944-06-17,Julien DOUILLET,"Victime civile — homme de 39 ans tué par des soldats allemands, corps découvert le 21",Maitron — notice DOUILLET Julien (statut civil à vérifier)
+Peyrus,Village et environs (lieu précis non situé),1944-07-22,Justin GRIMAUD,"Victime civile — cultivateur de Combovin, arrêté pendant ses courses et fusillé","Maitron — notice GRIMAUD Justin, Casimir"
+Le Chaffal,Ferme du Chaffal,1944-08-09,Lionel GIRAUD (dit Léonce),"Résistant de 20 ans, surpris au cantonnement et fusillé",Maitron — notice GIRAUD Lionel
+Le Chaffal,Ferme du Chaffal,1944-08-09,Bernard GIRAUD,"Résistant de 21 ans, surpris au cantonnement et fusillé",Maitron — notice GIRAUD Bernard
+Combovin,Village et environs (lieu précis non situé),1944-01-21,Inconnu n° 1 (Combovin),"Victime non identifiée, jeune homme armé de deux revolvers, tué par la police allemande",Maitron — notice INCONNU tué à Combovin le 21 janvier 1944
+Combovin,Village et environs (lieu précis non situé),1944-06-22,Modeste DIDIER née EYNARD,Victime civile — tuée par le bombardement allemand à 73 ans,"Maitron — notice DIDIER Nancy, Léonie, Modeste née EYNARD"
+Combovin,Village et environs (lieu précis non situé),1944-06-22,Émilie DE GRENIER DE LATOUR née VIEUX,Victime civile — tuée par le bombardement allemand,"Maitron — notice DE GRENIER DE LATOUR Émilie, née VIEUX"
+Combovin,Village et environs (lieu précis non situé),1944-06-22,Germaine LAGRIFFE,Victime civile — tuée par le bombardement allemand à 29 ans,"Maitron — notice LAGRIFFE Germaine, Marie, Julie"
+Combovin,Village et environs (lieu précis non situé),1944-06-22,Pascal TESTA,"Victime civile — journalier italien de passage, tué par le bombardement allemand",Maitron — notice TESTA Pasquale ou Pascal
+Combovin,Village et environs (lieu précis non situé),1944-06-22,Inconnu n° 2 (Combovin),"Victime civile non identifiée, jeune homme tué lors de l'attaque",Maitron — notice INCONNU tué à Combovin le 22 juin 1944
+Combovin,Village et environs (lieu précis non situé),1944-06-22,Jean HOUTMANN,"Lieutenant, chef de compagnie, tué par une bombe allemande","Maitron — notice HOUTMANN Jean, Antoine, Émile"
+Combovin,Village et environs (lieu précis non situé),1944-06-22,André MOUNIER,"Receveur des postes et résistant, abattu devant le temple",Maitron — notice MOUNIER André
+Combovin,Ferme Mottet (Marquet),1944-06-22,Pierre CEREDA,"Résistant de 21 ans qui protégeait les radios, tué à l'attaque de la ferme ; circonstances non précisées","Maitron — notice CEREDA Pierre, Jean"
+Combovin,Ferme Mottet (Marquet),1944-06-22,André LYONNET (dit Dédé),"Résistant du corps franc qui protégeait les radios, tué à l'attaque de la ferme ; circonstances non précisées","Maitron — notice LYONNET André, Victor"
+Combovin,Ferme Mottet (Marquet),1944-06-22,Émile MOTTET,"Victime civile — cultivateur de 71 ans qui hébergeait les résistants, abattu avec les siens","Maitron — notice MOTTET Jean, Émile"
+Combovin,Ferme Mottet (Marquet),1944-06-22,Louise MOTTET née BLANC,"Victime civile — fermière, abattue avec son mari et sa fille",Maitron — notice MOTTET Marie-Louise
+Combovin,Ferme Mottet (Marquet),1944-06-22,Marie-Louise MOTTET,"Victime civile — fille des fermiers, abattue avec ses parents","Maitron — notice MOTTET Marie-Louise, Emma"
+Combovin,Ferme des Grioles,1944-06-22,Guy WUNDERER,"Officier radio de la France libre, mort au combat, munitions épuisées","Maitron — notice WUNDERER Guy, Daniel"
+Combovin,Ferme des Grioles,1944-06-22,Edward NASH,"Officier radio de la France libre, mort au combat, munitions épuisées","Maitron — notice NASH Edward, Joël"
+Combovin,Ferme des Grioles,1944-06-22,Claude ISACOVICI (dit Jean Ferrani),"Opérateur radio des FFI, mort au combat, munitions épuisées","Maitron — notice ISACOVICI Hirsch, Maurice, Georges, Claude"
+Combovin,Ferme des Grioles,1944-06-22,Lucien FAURE,"Opérateur radio pris après le combat, maltraité et jeté mourant dans la citerne","Maitron — notice FAURE Lucien, Georges, Eugène"
+Gigors-et-Lozeron,Montagne de la Raye,1944-03-07,Antoine LONGHINO,"Ouvrier forestier de 20 ans, pris la veille à La Baume-Cornillane, fusillé dans la neige",Maitron — notice LONGHINO Antoine ou Antonin
+Gigors-et-Lozeron,Montagne de la Raye,1944-03-07,René DOUZET,"Agent forestier et résistant, pris la veille à La Baume-Cornillane, fusillé dans la neige","Maitron — notice DOUZET René, André"
+Gigors-et-Lozeron,Montagne de la Raye,1944-03-07,Jacques BAUD,"Ouvrier et résistant, pris la veille à La Baume-Cornillane, fusillé dans la neige",Maitron — notice BAUD
+Gigors-et-Lozeron,La Rivière,1944-07-27,Gabriel RASPAIL,"Victime civile — fermier tué chez lui par les Allemands, corps retrouvé dans le ruisseau",Maitron — notice RASPAIL Gabriel (statut civil à vérifier)
+Beaufort-sur-Gervanne,Village et environs (lieu précis non situé),1944-07-27,Paul AUBANEL,"Étudiant de 21 ans et résistant, tué au combat par un obus",Maitron — notice AUBANEL Paul
+Beaufort-sur-Gervanne,Village et environs (lieu précis non situé),1944-07-27,Georges BUDELOT,"Résistant de 20 ans, blessé à son poste puis achevé","Maitron — notice BUDELOT Georges, Adolphe (blessé à Allex d'après la notice)"
+La Baume-Cornillane,Village et environs (lieu précis non situé),1944-03-06,Marc SAUNIER,Victime civile — abattu à 23 ans alors qu'il cherchait à se cacher,"Maitron — notice SAUNIER Marc, Étienne"
+Saint-Andéol-en-Quint,Ferme Bertrand (col des Tourettes),1944-07-27,Louis VIALLET,"Cheminot de 17 ans et résistant, pris puis fusillé à la ferme",Maitron — notice VIALLET Louis
+Saint-Andéol-en-Quint,Ferme Bertrand (col des Tourettes),1944-07-27,Paul BROZILLE,"Cheminot et résistant, pris puis fusillé à la ferme",Maitron — notice BROZILLE Paul
+Saint-Andéol-en-Quint,Village et environs (lieu précis non situé),1944-07-27,RUDOLPH (nom inconnu),"Allemand antinazi, a couvert le repli de sa compagnie, pris puis achevé",Maitron — notice RUDOLPH
+Saint-Andéol-en-Quint,Village et environs (lieu précis non situé),,Inconnu n° 1 (Saint-Andéol-en-Quint),"Victime non identifiée, tuée pendant l'été 1944",Maitron — notice INCONNU tué à Saint-Andéol-en-Quint à l’été 1944
+Sainte-Croix,Village et environs (lieu précis non situé),1944-02-29,Paul BÉRANGER,"Agriculteur et chef de groupe FTP, abattu sans sommation par les GMR devant sa ferme","Maitron — notice BÉRANGER Paul, Édouard"
+Chamaloc,Village et environs (lieu précis non situé),1944-07-29,Raymond LAY,"Résistant mosellan de 23 ans, arrêté par une colonne montant au col de Rousset et fusillé",Maitron — notice LAY Raymond
+Châtillon-en-Diois,Village et environs (lieu précis non situé),1944-07-22,Robert VINCENT,Victime civile — cultivateur abattu par une sentinelle en rentrant des champs,Maitron — notice VINCENT Robert
+Châtillon-en-Diois,Village et environs (lieu précis non situé),1944-07-21,Jean BONNET,"Victime civile — cultivateur de 16 ans, de Treschenu, fusillé par des Allemands en marche vers Châtillon","Maitron — notice BONNET Jean, Célestin"
+Châtillon-en-Diois,Mensac,1944-07-21,Paul LIOTIER,"Scieur et résistant, exécuté par des Allemands en marche vers Châtillon",Maitron — notice LIOTIER Paul
 `;
 </script>
 </body>
