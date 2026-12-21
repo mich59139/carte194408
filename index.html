@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <title>Dauphiné 1944</title>
-<meta name="description" content="Carte interactive du Dauphiné en 1944 (Grenoble, Oisans, Romanche, Matheysine, Vercors, Grésivaudan, Lautaret) — mémoire des victimes de la répression nazie." />
+<meta name="description" content="Carte interactive du Dauphiné en 1944 (Grenoble, Oisans, Romanche, Matheysine, Vercors, Grésivaudan, Lautaret, Drôme, Hautes-Alpes) — mémoire des victimes de la répression nazie." />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
@@ -558,6 +558,7 @@ const FAM={
   'Libération-Sud':{label:'Libération-Sud',court:'Libération-Sud',color:'#8a45b5'},
   'Franc-Tireur':{label:'Franc-Tireur',court:'Franc-Tireur',color:'#007d6e'},
   'Front national':{label:'Front national et Parti communiste clandestin',court:'Front national (PC)',color:'#d0508f'},
+  MUR:{label:'Mouvements unis (MUR) et réseaux',court:'MUR et réseaux',color:'#927600'},
   AS:{label:'Armée secrète (AS)',court:'AS',color:'#265896'},
   FTP:{label:'FTP',court:'FTP',color:'#ad3427'},
   ORA:{label:'ORA',court:'ORA',color:'#5b6a26'},
@@ -565,7 +566,7 @@ const FAM={
   'Répression':{label:'Répression allemande',court:'Répression allemande',color:'#1b1b1b'}
 };
 const FAM_GROUPES=[
-  {t:'Mouvements',f:['Premiers groupes','Combat','Libération-Sud','Franc-Tireur','Front national']},
+  {t:'Mouvements',f:['Premiers groupes','Combat','Libération-Sud','Franc-Tireur','Front national','MUR']},
   {t:'Groupes armés',f:['AS','FTP','ORA']}
 ];
 const FAM_ORDER=Object.keys(FAM);
@@ -581,7 +582,9 @@ const SECTEURS=[
   {l:'Matheysine',b:[[44.75,5.60],[45.03,6.05]]},
   {l:'Vercors',b:[[44.72,5.12],[45.25,5.70]]},
   {l:'Grésivaudan',b:[[45.13,5.74],[45.45,6.13]]},
-  {l:'Grenoble',b:[[45.115,5.66],[45.225,5.785]]}
+  {l:'Grenoble',b:[[45.115,5.66],[45.225,5.785]]},
+  {l:'Drôme',b:[[44.24,4.72],[45.34,5.62]]},
+  {l:'Hautes-Alpes',b:[[44.28,5.64],[45.06,6.66]]}
 ];
 const DEFENSE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l14 14"/><path d="M20 4L6 18"/><path d="M14 20l6-6"/><path d="M10 20l-6-6"/></svg>';
 const LORRAINE='<svg width="14" height="16" viewBox="0 0 24 24"><path d="M10.5 2h3v4h3v2.5h-3V10h5.5v2.5h-5.5V22h-3v-9.5H5V10h5.5V8.5h-3V6h3z" fill="#fff"/></svg>';
