@@ -39,6 +39,9 @@
   #autres{font:inherit;font-size:12px;color:var(--muted);background:none;border:none;text-decoration:underline;cursor:pointer;padding:0;margin:0 2px 12px}
   #autres.on{color:var(--ink);font-weight:600}
   #barre{display:none}
+  #sel{position:absolute;z-index:1000;top:12px;left:50%;transform:translateX(-50%);max-width:calc(100% - 130px);font:600 14px/1.2 "Source Sans 3",sans-serif;color:var(--ink);background:#fff;border:1px solid #b9ad9c;border-radius:18px;padding:8px 14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  #sel span{color:var(--muted);margin-left:5px}
+  #sel.cache{visibility:hidden}
   .rep{width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center;font:700 12.5px/1 "Source Sans 3",sans-serif}
   .rep.amas{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 28%,transparent),0 1px 5px rgba(0,0,0,.35);font-size:14px}
   .rep.carre{border-radius:7px}
@@ -62,19 +65,26 @@
   .side-foot{font-size:11px;color:var(--muted);line-height:1.5;padding:10px 18px 14px;border-top:1px solid var(--line)}
   #mapwrap{flex:1;position:relative}
   #map{position:absolute;inset:0;background:#e9e6e0}
-  #timeline{position:absolute;left:16px;right:16px;bottom:14px;z-index:1000;background:rgba(253,251,247,.96);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 12px rgba(43,38,34,.18);padding:8px 14px 9px;font-size:11px;color:var(--muted)}
-  #tl-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+  #timeline{position:absolute;left:16px;right:16px;bottom:14px;z-index:1000;background:#fdfbf7;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 12px rgba(43,38,34,.18);padding:8px 14px 9px;font-size:11px;color:var(--muted)}
+  #tl-top{display:flex;flex-wrap:wrap;gap:3px 14px;justify-content:space-between;align-items:center;margin-bottom:5px}
+  #tl-quoi{margin-left:4px}
+  #tl-vues{display:flex;gap:4px}
+  #tl-vues button{font:600 12px/1 "Source Sans 3",sans-serif;color:#473f38;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+  #tl-vues button.on{background:#8a6d3b;border-color:#8a6d3b;color:#fff}
   #tl-top b{font-family:"Crimson Pro",serif;color:var(--ink);font-size:12.5px;font-weight:600}
   #tl-cur{color:#473f38;font-weight:600}
   #tl-hist{position:relative;height:32px;margin:0 6px}
   .tl-bar{position:absolute;bottom:0;background:#bcae9b;border-radius:1px 1px 0 0}
+  .tl-bar.hors{opacity:.25!important}
+  .tl-g{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
   #tl-track{position:relative;height:18px;margin:3px 6px 0}
   #tl-rail{position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line);border-radius:2px}
   #tl-sel{position:absolute;top:8px;height:3px;background:#8a6d3b;border-radius:2px}
   .tl-h{position:absolute;top:1px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:2px solid #8a6d3b;cursor:ew-resize;box-shadow:0 1px 3px rgba(0,0,0,.3);touch-action:none;z-index:2}
+  .tl-h::after{content:"";position:absolute;inset:-9px}
   #tl-months{position:relative;height:13px;margin:1px 6px 0}
   .tl-m{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--muted)}
-  @media(max-width:760px){#timeline{left:10px;right:10px;bottom:10px;padding:6px 10px 8px}}
+  @media(max-width:760px){#timeline{left:10px;right:10px;bottom:10px;padding:6px 10px 8px}#tl-vues{order:3;flex:1 0 100%;gap:3px}#tl-vues button{flex:1 1 auto;padding:7px 2px;font-size:11px}}
   .leaflet-div-icon{background:transparent;border:none}
   .fond-clair{filter:grayscale(1) contrast(.8) brightness(1.1)}
   .leaflet-control-layers{font-family:"Source Sans 3",sans-serif;font-size:13px;border-radius:8px}
@@ -128,6 +138,7 @@
     .toggle{display:flex}
     #map{width:100%}
     .leaflet-top.leaflet-left,.leaflet-top.leaflet-right{top:56px}
+    #sel{top:64px}
     #barre{display:flex;gap:5px;position:absolute;z-index:1000;top:12px;left:62px;right:10px;height:42px}
     #barre button{--c:#555;flex:1 1 auto;min-width:0;font:600 12px/1.1 "Source Sans 3",sans-serif;color:var(--c);background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:9px;padding:0 3px;box-shadow:0 1px 5px rgba(0,0,0,.18)}
     #barre button.on{background:var(--c);border-color:var(--c);color:#fff}
@@ -150,7 +161,7 @@
       <p id="aide"></p>
       <div id="regles"></div>
       <div class="tools">
-        <select id="communeSelect" aria-label="Aller à un secteur ou à une commune"></select>
+        <select id="communeSelect" aria-label="N'afficher qu'un secteur ou une commune"></select>
         <button class="btn-all" id="seeAll">Tout voir</button>
       </div>
       <button id="autres"></button>
@@ -163,8 +174,9 @@
   <div id="mapwrap">
     <div id="map"></div>
     <div id="barre"></div>
+    <button id="sel" style="display:none" title="Tout réafficher"></button>
     <div id="timeline">
-      <div id="tl-top"><b>Chronologie</b><span id="tl-cur"></span></div>
+      <div id="tl-top"><div><b>Chronologie</b> <span id="tl-quoi"></span></div><div id="tl-vues"></div><span id="tl-cur"></span></div>
       <div id="tl-hist"></div>
       <div id="tl-track">
         <div id="tl-rail"></div>
@@ -184,7 +196,7 @@
 function nkey(s){return String(s==null?'':s).replace(/[‘’ʼ`]/g,"'").replace(/\s+/g,' ').trim();}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function gmaps(lat,lng){return 'https://www.google.com/maps/search/?api=1&query='+lat+','+lng;}
-function fmtDate(d){if(!d)return '';const dt=new Date(d);return isNaN(dt)?d:dt.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});}
+function fmtDate(d){if(!d)return '';const dt=new Date(d);return isNaN(dt)?d:dt.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}).replace(/^1 /,'1er ');}
 
 // Coordonnées des lieux (issues de carte.js), clés normalisées
 const COORDS_RAW={
@@ -571,40 +583,56 @@ const FAM_GROUPES=[
 ];
 const FAM_ORDER=Object.keys(FAM);
 const famOn=Object.fromEntries(FAM_ORDER.map(f=>[f,true]));
-const PERIODES=[
-  {k:'tout',l:'Toutes'},
-  ...[1940,1941,1942,1943,1944].map(y=>({k:'a'+y,l:String(y),a:y+'-01-01',b:y+'-12-31'})),
-  {k:'aout',l:'Août 1944',a:'1944-08-01',b:'1944-08-31'}
-];
-let PER=PERIODES[0];
+// Périodes de la chronologie : l'ensemble et les années par mois, 1944 et août 1944 par jour
+const VUES=[
+  {l:'1940–1944',a:'1940-06-01',b:'1944-08-31'},
+  {l:'1940',a:'1940-06-01',b:'1940-12-31'},
+  {l:'1941',a:'1941-01-01',b:'1941-12-31'},
+  {l:'1942',a:'1942-01-01',b:'1942-12-31'},
+  {l:'1943',a:'1943-01-01',b:'1943-12-31'},
+  {l:'1944',a:'1944-01-01',b:'1944-08-31',jours:true},
+  {l:'Août 1944',a:'1944-08-01',b:'1944-08-31',jours:true}];
+let VUE=VUES[0];
+// Contours des secteurs, faits de communes entières (limites IGN simplifiées) ; un secteur peut avoir plusieurs morceaux
 const SECTEURS=[
-  {l:'Oisans',b:[[45.00,5.75],[45.25,6.42]]},
-  {l:'Matheysine',b:[[44.75,5.60],[45.03,6.05]]},
-  {l:'Vercors',b:[[44.72,5.12],[45.25,5.70]]},
-  {l:'Grésivaudan',b:[[45.13,5.74],[45.45,6.13]]},
-  {l:'Grenoble',b:[[45.115,5.66],[45.225,5.785]]},
-  {l:'Drôme',b:[[44.24,4.72],[45.34,5.62]]},
-  {l:'Hautes-Alpes',b:[[44.28,5.64],[45.06,6.66]]}
+  {l:'Oisans et Romanche',p:[[[45.097,5.73],[45.114,5.74],[45.119,5.738],[45.119,5.727],[45.136,5.724],[45.137,5.741],[45.125,5.749],[45.124,5.766],[45.109,5.777],[45.1,5.768],[45.097,5.772],[45.1,5.786],[45.118,5.794],[45.14,5.822],[45.119,5.865],[45.122,5.876],[45.097,5.873],[45.094,5.884],[45.127,5.93],[45.141,5.938],[45.144,5.956],[45.156,5.956],[45.171,5.992],[45.188,5.988],[45.2,6.0],[45.206,5.998],[45.217,6.029],[45.239,6.04],[45.237,6.054],[45.229,6.061],[45.231,6.077],[45.22,6.091],[45.222,6.099],[45.234,6.099],[45.241,6.107],[45.244,6.126],[45.231,6.127],[45.223,6.142],[45.214,6.138],[45.201,6.16],[45.182,6.161],[45.169,6.154],[45.166,6.145],[45.155,6.144],[45.151,6.162],[45.165,6.181],[45.155,6.212],[45.141,6.223],[45.151,6.25],[45.14,6.266],[45.127,6.261],[45.11,6.286],[45.112,6.317],[45.123,6.334],[45.105,6.363],[45.083,6.375],[45.065,6.362],[45.034,6.407],[45.008,6.414],[44.995,6.403],[44.983,6.413],[44.957,6.412],[44.952,6.408],[44.955,6.384],[44.942,6.358],[44.925,6.353],[44.907,6.359],[44.897,6.354],[44.888,6.359],[44.88,6.351],[44.853,6.354],[44.848,6.336],[44.852,6.323],[44.874,6.304],[44.874,6.294],[44.87,6.269],[44.852,6.25],[44.854,6.214],[44.859,6.196],[44.876,6.201],[44.878,6.184],[44.895,6.174],[44.9,6.149],[44.91,6.146],[44.909,6.115],[44.931,6.106],[44.939,6.043],[44.98,6.031],[44.986,6.017],[45.0,6.011],[45.003,5.999],[45.016,5.995],[45.018,5.949],[45.041,5.939],[45.039,5.914],[45.023,5.882],[45.012,5.876],[45.0,5.845],[45.005,5.826],[45.042,5.8],[45.035,5.77],[45.061,5.703]],[[45.0,6.355],[45.0,6.43],[45.075,6.43],[45.075,6.355]],[[45.21,6.16],[45.21,6.215],[45.255,6.215],[45.255,6.16]]]},
+  {l:'Matheysine et Trièves',p:[[[44.983,5.64],[45.017,5.652],[45.005,5.691],[45.0,5.693],[44.999,5.716],[45.015,5.733],[45.022,5.728],[45.022,5.737],[45.038,5.748],[45.049,5.737],[45.035,5.77],[45.042,5.8],[45.013,5.823],[45.02,5.832],[45.038,5.839],[45.048,5.88],[45.054,5.877],[45.04,5.899],[45.041,5.939],[45.018,5.949],[45.016,5.995],[45.003,5.999],[45.0,6.011],[44.986,6.017],[44.98,6.031],[44.939,6.043],[44.931,6.106],[44.909,6.115],[44.91,6.146],[44.9,6.149],[44.895,6.174],[44.878,6.184],[44.876,6.201],[44.859,6.196],[44.854,6.188],[44.852,6.168],[44.864,6.133],[44.844,6.112],[44.843,6.101],[44.816,6.056],[44.838,6.03],[44.835,6.015],[44.821,6.005],[44.812,5.961],[44.804,5.95],[44.791,5.978],[44.781,5.98],[44.771,5.953],[44.76,5.951],[44.764,5.938],[44.751,5.92],[44.758,5.9],[44.747,5.882],[44.751,5.848],[44.76,5.827],[44.742,5.83],[44.712,5.811],[44.7,5.784],[44.696,5.756],[44.714,5.737],[44.713,5.721],[44.729,5.704],[44.722,5.699],[44.724,5.647],[44.74,5.631],[44.753,5.626],[44.762,5.588],[44.778,5.582],[44.795,5.55],[44.796,5.545],[44.789,5.544],[44.779,5.554],[44.767,5.555],[44.776,5.535],[44.786,5.482],[44.793,5.48],[44.792,5.464],[44.8,5.459],[44.807,5.476],[44.823,5.485],[44.826,5.464],[44.867,5.476],[44.879,5.47],[44.922,5.484],[44.967,5.478],[44.99,5.488],[44.973,5.49],[44.967,5.53],[44.974,5.527],[44.991,5.538],[45.002,5.554],[45.003,5.572],[44.984,5.603],[44.961,5.57],[44.956,5.575],[44.967,5.629]]]},
+  {l:'Vercors',p:[[[45.182,5.646],[45.166,5.653],[45.166,5.641],[45.086,5.614],[45.081,5.628],[45.093,5.66],[45.076,5.669],[45.055,5.652],[45.047,5.629],[45.032,5.633],[45.038,5.645],[45.037,5.656],[44.984,5.642],[44.967,5.629],[44.964,5.612],[44.938,5.622],[44.926,5.589],[44.893,5.593],[44.878,5.621],[44.88,5.636],[44.86,5.644],[44.859,5.616],[44.854,5.613],[44.85,5.593],[44.857,5.588],[44.861,5.573],[44.843,5.553],[44.832,5.575],[44.832,5.593],[44.823,5.583],[44.819,5.594],[44.796,5.611],[44.778,5.607],[44.783,5.595],[44.785,5.599],[44.778,5.582],[44.796,5.545],[44.767,5.555],[44.776,5.535],[44.786,5.477],[44.772,5.458],[44.749,5.461],[44.744,5.451],[44.735,5.455],[44.727,5.431],[44.736,5.42],[44.731,5.423],[44.728,5.393],[44.717,5.395],[44.712,5.387],[44.711,5.357],[44.727,5.319],[44.745,5.319],[44.754,5.33],[44.768,5.314],[44.767,5.33],[44.785,5.339],[44.802,5.311],[44.807,5.292],[44.804,5.287],[44.767,5.31],[44.761,5.302],[44.748,5.309],[44.745,5.301],[44.758,5.281],[44.767,5.277],[44.778,5.252],[44.779,5.232],[44.786,5.227],[44.793,5.237],[44.818,5.243],[44.838,5.238],[44.831,5.219],[44.812,5.205],[44.81,5.187],[44.796,5.161],[44.786,5.17],[44.782,5.183],[44.767,5.148],[44.755,5.135],[44.762,5.127],[44.782,5.127],[44.783,5.096],[44.775,5.096],[44.774,5.08],[44.782,5.07],[44.814,5.074],[44.812,5.054],[44.821,5.012],[44.829,5.01],[44.825,5.016],[44.833,5.028],[44.842,5.022],[44.852,5.04],[44.842,5.069],[44.858,5.066],[44.881,5.073],[44.891,5.067],[44.891,5.057],[44.903,5.058],[44.906,5.064],[44.909,5.057],[44.929,5.07],[44.943,5.054],[44.954,5.055],[44.958,5.042],[44.968,5.047],[44.955,5.108],[44.947,5.109],[44.94,5.101],[44.923,5.111],[44.909,5.149],[44.918,5.16],[44.948,5.14],[44.954,5.126],[44.966,5.141],[45.001,5.126],[45.008,5.141],[45.037,5.123],[45.051,5.142],[45.054,5.161],[45.065,5.162],[45.085,5.183],[45.08,5.225],[45.068,5.24],[45.069,5.263],[45.084,5.273],[45.108,5.274],[45.13,5.349],[45.162,5.372],[45.181,5.417],[45.198,5.428],[45.209,5.485],[45.216,5.479],[45.232,5.486],[45.252,5.509],[45.262,5.498],[45.258,5.514],[45.276,5.518],[45.277,5.525],[45.297,5.538],[45.296,5.579],[45.303,5.598],[45.297,5.614],[45.3,5.603],[45.285,5.593],[45.284,5.572],[45.273,5.549],[45.244,5.531],[45.235,5.547],[45.244,5.584],[45.221,5.61],[45.221,5.624],[45.208,5.622],[45.203,5.636],[45.198,5.629],[45.194,5.637],[45.201,5.651]]]},
+  {l:'Grésivaudan',p:[[[45.188,5.776],[45.208,5.748],[45.221,5.753],[45.246,5.744],[45.245,5.763],[45.234,5.763],[45.238,5.773],[45.275,5.816],[45.292,5.823],[45.301,5.837],[45.312,5.835],[45.308,5.855],[45.317,5.865],[45.341,5.88],[45.346,5.873],[45.383,5.879],[45.392,5.9],[45.39,5.91],[45.416,5.928],[45.407,5.904],[45.418,5.901],[45.432,5.904],[45.444,5.921],[45.464,5.926],[45.477,5.915],[45.492,5.974],[45.476,5.99],[45.473,6.01],[45.454,6.008],[45.438,6.05],[45.444,6.063],[45.444,6.093],[45.432,6.095],[45.439,6.124],[45.414,6.145],[45.393,6.178],[45.37,6.192],[45.36,6.17],[45.352,6.195],[45.32,6.187],[45.311,6.154],[45.304,6.154],[45.288,6.132],[45.272,6.133],[45.262,6.141],[45.245,6.129],[45.241,6.107],[45.234,6.099],[45.222,6.099],[45.22,6.091],[45.231,6.077],[45.229,6.061],[45.237,6.054],[45.239,6.04],[45.217,6.029],[45.206,5.998],[45.2,6.0],[45.188,5.988],[45.171,5.992],[45.156,5.956],[45.144,5.956],[45.141,5.938],[45.127,5.93],[45.094,5.884],[45.097,5.873],[45.122,5.876],[45.119,5.865],[45.14,5.822],[45.137,5.815],[45.161,5.801],[45.159,5.786]]]},
+  {l:'Grenoble et environs',p:[[[44.967,5.627],[44.959,5.594],[44.96,5.586],[44.956,5.578],[44.956,5.572],[44.961,5.57],[44.961,5.575],[44.984,5.603],[44.991,5.595],[45.0,5.576],[45.032,5.592],[45.063,5.601],[45.086,5.614],[45.09,5.62],[45.101,5.619],[45.129,5.628],[45.142,5.638],[45.152,5.638],[45.161,5.643],[45.166,5.641],[45.165,5.651],[45.166,5.653],[45.174,5.646],[45.176,5.649],[45.187,5.647],[45.188,5.652],[45.201,5.651],[45.194,5.637],[45.199,5.633],[45.198,5.629],[45.203,5.636],[45.208,5.63],[45.206,5.629],[45.208,5.622],[45.221,5.624],[45.219,5.622],[45.223,5.614],[45.221,5.61],[45.235,5.598],[45.237,5.59],[45.244,5.584],[45.244,5.575],[45.25,5.57],[45.26,5.575],[45.263,5.571],[45.27,5.586],[45.283,5.598],[45.285,5.6],[45.288,5.596],[45.3,5.603],[45.294,5.616],[45.299,5.612],[45.302,5.6],[45.31,5.588],[45.313,5.588],[45.317,5.609],[45.314,5.614],[45.317,5.642],[45.307,5.645],[45.309,5.655],[45.304,5.666],[45.303,5.688],[45.299,5.699],[45.304,5.701],[45.313,5.719],[45.322,5.726],[45.319,5.729],[45.322,5.74],[45.312,5.747],[45.31,5.752],[45.298,5.742],[45.299,5.763],[45.288,5.788],[45.289,5.795],[45.285,5.815],[45.275,5.816],[45.242,5.779],[45.223,5.796],[45.22,5.803],[45.215,5.803],[45.212,5.81],[45.209,5.81],[45.211,5.813],[45.203,5.82],[45.22,5.842],[45.214,5.846],[45.213,5.852],[45.21,5.849],[45.204,5.86],[45.203,5.853],[45.198,5.848],[45.176,5.841],[45.163,5.813],[45.165,5.804],[45.163,5.802],[45.156,5.803],[45.146,5.815],[45.139,5.814],[45.136,5.818],[45.118,5.794],[45.116,5.797],[45.103,5.789],[45.097,5.777],[45.097,5.772],[45.1,5.768],[45.1,5.757],[45.089,5.753],[45.083,5.743],[45.082,5.745],[45.074,5.742],[45.062,5.743],[45.052,5.736],[45.038,5.748],[45.034,5.742],[45.022,5.737],[45.02,5.734],[45.022,5.728],[45.015,5.733],[45.01,5.729],[45.009,5.725],[45.007,5.725],[45.006,5.719],[44.999,5.716],[44.996,5.711],[45.0,5.693],[45.005,5.691],[45.006,5.677],[45.01,5.674],[45.01,5.667],[45.017,5.659],[45.017,5.652],[44.993,5.64],[44.984,5.642],[44.967,5.629]]]},
+  {l:'Drôme',p:[[[45.054,5.423],[45.055,5.436],[45.062,5.437],[45.089,5.469],[45.084,5.483],[45.072,5.494],[45.072,5.477],[45.05,5.465],[44.996,5.494],[44.967,5.478],[44.922,5.484],[44.879,5.47],[44.867,5.476],[44.826,5.464],[44.823,5.485],[44.807,5.476],[44.8,5.459],[44.792,5.464],[44.793,5.48],[44.786,5.482],[44.776,5.535],[44.767,5.555],[44.779,5.554],[44.789,5.544],[44.796,5.545],[44.795,5.55],[44.778,5.582],[44.762,5.588],[44.753,5.626],[44.74,5.631],[44.724,5.647],[44.722,5.699],[44.729,5.704],[44.713,5.721],[44.714,5.737],[44.696,5.756],[44.707,5.802],[44.702,5.826],[44.691,5.83],[44.674,5.799],[44.653,5.79],[44.656,5.764],[44.663,5.754],[44.655,5.747],[44.649,5.753],[44.65,5.736],[44.641,5.739],[44.642,5.707],[44.652,5.68],[44.648,5.668],[44.656,5.654],[44.651,5.642],[44.635,5.639],[44.619,5.649],[44.612,5.647],[44.609,5.635],[44.543,5.597],[44.533,5.615],[44.535,5.627],[44.502,5.665],[44.501,5.629],[44.474,5.617],[44.465,5.604],[44.477,5.57],[44.473,5.559],[44.492,5.516],[44.491,5.48],[44.5,5.471],[44.499,5.458],[44.473,5.468],[44.469,5.459],[44.448,5.464],[44.437,5.498],[44.42,5.477],[44.434,5.438],[44.425,5.418],[44.412,5.433],[44.392,5.443],[44.38,5.444],[44.377,5.43],[44.371,5.432],[44.368,5.462],[44.352,5.468],[44.35,5.483],[44.337,5.493],[44.351,5.522],[44.343,5.529],[44.343,5.54],[44.334,5.537],[44.33,5.548],[44.336,5.561],[44.331,5.595],[44.334,5.63],[44.329,5.633],[44.316,5.611],[44.306,5.608],[44.309,5.617],[44.3,5.637],[44.294,5.643],[44.291,5.633],[44.284,5.632],[44.273,5.648],[44.267,5.647],[44.276,5.676],[44.267,5.687],[44.257,5.674],[44.246,5.673],[44.235,5.683],[44.212,5.676],[44.195,5.686],[44.189,5.675],[44.19,5.652],[44.171,5.643],[44.166,5.647],[44.164,5.683],[44.146,5.679],[44.15,5.631],[44.168,5.64],[44.178,5.616],[44.191,5.609],[44.192,5.602],[44.187,5.575],[44.171,5.565],[44.158,5.583],[44.148,5.569],[44.15,5.551],[44.133,5.541],[44.125,5.512],[44.116,5.502],[44.119,5.455],[44.137,5.448],[44.14,5.437],[44.153,5.436],[44.149,5.428],[44.155,5.415],[44.152,5.397],[44.155,5.383],[44.201,5.385],[44.215,5.355],[44.203,5.337],[44.21,5.319],[44.21,5.303],[44.206,5.303],[44.231,5.253],[44.231,5.241],[44.213,5.238],[44.212,5.23],[44.219,5.181],[44.23,5.155],[44.236,5.149],[44.246,5.162],[44.267,5.161],[44.272,5.146],[44.282,5.15],[44.29,5.168],[44.308,5.174],[44.315,5.168],[44.31,5.151],[44.302,5.155],[44.277,5.108],[44.284,5.077],[44.308,5.061],[44.286,5.005],[44.285,4.981],[44.262,4.933],[44.257,4.9],[44.264,4.901],[44.26,4.874],[44.249,4.866],[44.242,4.844],[44.228,4.827],[44.232,4.814],[44.257,4.813],[44.269,4.804],[44.304,4.805],[44.308,4.791],[44.319,4.78],[44.318,4.772],[44.326,4.763],[44.327,4.718],[44.321,4.713],[44.321,4.679],[44.33,4.651],[44.374,4.649],[44.396,4.663],[44.431,4.667],[44.443,4.693],[44.459,4.7],[44.482,4.699],[44.501,4.688],[44.534,4.708],[44.542,4.694],[44.56,4.693],[44.564,4.698],[44.56,4.703],[44.582,4.711],[44.589,4.742],[44.603,4.741],[44.654,4.779],[44.682,4.781],[44.717,4.763],[44.748,4.759],[44.76,4.769],[44.772,4.761],[44.793,4.795],[44.813,4.8],[44.817,4.822],[44.837,4.821],[44.846,4.844],[44.858,4.845],[44.875,4.861],[44.9,4.855],[44.935,4.886],[44.955,4.876],[44.973,4.855],[44.994,4.852],[45.008,4.836],[45.019,4.845],[45.034,4.84],[45.058,4.86],[45.073,4.829],[45.101,4.829],[45.125,4.803],[45.135,4.805],[45.156,4.829],[45.17,4.809],[45.183,4.812],[45.195,4.805],[45.204,4.813],[45.242,4.801],[45.264,4.811],[45.288,4.81],[45.298,4.8],[45.309,4.859],[45.298,4.859],[45.297,4.88],[45.324,4.929],[45.329,4.96],[45.335,4.965],[45.344,4.995],[45.342,5.009],[45.318,5.023],[45.319,5.054],[45.282,5.075],[45.291,5.119],[45.299,5.122],[45.298,5.137],[45.246,5.122],[45.243,5.141],[45.255,5.152],[45.255,5.16],[45.247,5.157],[45.249,5.177],[45.231,5.185],[45.217,5.202],[45.217,5.179],[45.21,5.167],[45.201,5.164],[45.17,5.19],[45.154,5.192],[45.148,5.181],[45.14,5.191],[45.12,5.187],[45.099,5.163],[45.079,5.154],[45.082,5.145],[45.076,5.141],[45.081,5.138],[45.075,5.134],[45.077,5.148],[45.066,5.163],[45.084,5.181],[45.084,5.209],[45.079,5.226],[45.07,5.233],[45.067,5.245],[45.061,5.244],[45.06,5.266],[45.055,5.269],[45.064,5.293],[45.061,5.305],[45.053,5.306],[45.051,5.319],[45.057,5.32],[45.055,5.325],[45.062,5.341],[45.048,5.346],[45.044,5.373],[45.035,5.386],[45.038,5.397],[45.051,5.381],[45.059,5.387],[45.047,5.391],[45.043,5.4],[45.045,5.414]]]},
+  {l:'Hautes-Alpes',p:[[[44.636,6.889],[44.63,6.881],[44.629,6.858],[44.615,6.854],[44.609,6.843],[44.608,6.818],[44.601,6.809],[44.604,6.8],[44.592,6.792],[44.595,6.782],[44.588,6.768],[44.575,6.771],[44.57,6.752],[44.553,6.737],[44.553,6.729],[44.539,6.704],[44.542,6.68],[44.531,6.683],[44.506,6.673],[44.486,6.642],[44.447,6.632],[44.446,6.561],[44.452,6.536],[44.448,6.52],[44.454,6.482],[44.452,6.468],[44.466,6.458],[44.466,6.445],[44.475,6.435],[44.468,6.424],[44.471,6.412],[44.494,6.399],[44.523,6.358],[44.51,6.332],[44.498,6.348],[44.471,6.339],[44.468,6.327],[44.464,6.327],[44.468,6.311],[44.481,6.293],[44.466,6.265],[44.464,6.234],[44.413,6.263],[44.389,6.249],[44.382,6.227],[44.439,6.175],[44.435,6.16],[44.462,6.156],[44.469,6.125],[44.476,6.115],[44.472,6.102],[44.477,6.082],[44.469,6.077],[44.463,6.083],[44.451,6.071],[44.439,6.076],[44.452,6.057],[44.434,6.026],[44.419,6.018],[44.409,5.979],[44.397,5.955],[44.359,5.937],[44.339,5.918],[44.338,5.903],[44.316,5.898],[44.311,5.912],[44.314,5.925],[44.294,5.927],[44.288,5.913],[44.269,5.913],[44.266,5.925],[44.248,5.921],[44.249,5.913],[44.271,5.881],[44.277,5.875],[44.29,5.877],[44.295,5.869],[44.301,5.848],[44.298,5.836],[44.279,5.824],[44.263,5.827],[44.245,5.86],[44.214,5.876],[44.203,5.915],[44.191,5.909],[44.2,5.832],[44.211,5.814],[44.214,5.795],[44.206,5.777],[44.209,5.751],[44.201,5.737],[44.199,5.714],[44.186,5.692],[44.191,5.676],[44.196,5.687],[44.212,5.676],[44.235,5.683],[44.24,5.673],[44.256,5.674],[44.267,5.687],[44.276,5.676],[44.267,5.647],[44.273,5.648],[44.284,5.632],[44.291,5.633],[44.294,5.643],[44.3,5.637],[44.309,5.617],[44.306,5.608],[44.316,5.611],[44.329,5.633],[44.334,5.63],[44.331,5.595],[44.336,5.561],[44.33,5.548],[44.334,5.537],[44.343,5.54],[44.343,5.529],[44.351,5.522],[44.337,5.493],[44.35,5.483],[44.352,5.468],[44.368,5.462],[44.371,5.432],[44.377,5.43],[44.38,5.444],[44.392,5.443],[44.412,5.433],[44.425,5.418],[44.434,5.438],[44.42,5.477],[44.437,5.498],[44.448,5.464],[44.469,5.459],[44.473,5.468],[44.499,5.458],[44.5,5.471],[44.491,5.48],[44.492,5.516],[44.473,5.559],[44.477,5.57],[44.465,5.604],[44.474,5.617],[44.501,5.629],[44.502,5.665],[44.535,5.627],[44.533,5.615],[44.543,5.597],[44.609,5.635],[44.612,5.647],[44.619,5.649],[44.635,5.639],[44.651,5.642],[44.656,5.654],[44.648,5.668],[44.652,5.68],[44.639,5.728],[44.641,5.739],[44.65,5.736],[44.649,5.753],[44.655,5.747],[44.663,5.754],[44.656,5.764],[44.653,5.79],[44.674,5.799],[44.69,5.83],[44.702,5.826],[44.707,5.801],[44.713,5.811],[44.742,5.829],[44.76,5.827],[44.751,5.848],[44.747,5.882],[44.758,5.9],[44.751,5.92],[44.764,5.938],[44.76,5.951],[44.771,5.953],[44.781,5.98],[44.791,5.978],[44.804,5.95],[44.812,5.961],[44.821,6.005],[44.835,6.015],[44.838,6.03],[44.816,6.056],[44.843,6.101],[44.844,6.112],[44.864,6.133],[44.852,6.168],[44.859,6.196],[44.852,6.247],[44.87,6.269],[44.874,6.295],[44.874,6.304],[44.852,6.323],[44.848,6.336],[44.853,6.354],[44.88,6.351],[44.888,6.359],[44.897,6.354],[44.907,6.359],[44.925,6.353],[44.941,6.359],[44.946,6.331],[44.953,6.323],[44.969,6.33],[44.98,6.315],[44.999,6.324],[45.005,6.306],[44.995,6.253],[45.012,6.204],[45.065,6.219],[45.071,6.244],[45.108,6.229],[45.127,6.261],[45.109,6.294],[45.112,6.317],[45.123,6.334],[45.102,6.365],[45.083,6.375],[45.07,6.365],[45.061,6.396],[45.065,6.404],[45.06,6.423],[45.064,6.434],[45.052,6.453],[45.056,6.487],[45.094,6.48],[45.109,6.51],[45.099,6.53],[45.099,6.539],[45.105,6.561],[45.123,6.576],[45.119,6.591],[45.122,6.615],[45.109,6.63],[45.095,6.631],[45.085,6.648],[45.076,6.645],[45.072,6.662],[45.052,6.659],[45.044,6.67],[45.034,6.664],[45.02,6.673],[45.022,6.723],[45.015,6.744],[44.997,6.752],[44.994,6.737],[44.99,6.738],[44.972,6.763],[44.962,6.765],[44.937,6.744],[44.934,6.761],[44.922,6.748],[44.906,6.751],[44.903,6.772],[44.889,6.785],[44.891,6.802],[44.877,6.805],[44.851,6.863],[44.845,6.912],[44.864,6.931],[44.847,6.968],[44.84,7.007],[44.826,7.01],[44.823,7.024],[44.79,7.0],[44.771,7.022],[44.73,7.029],[44.719,7.042],[44.713,7.066],[44.681,7.077],[44.68,7.06],[44.692,7.029],[44.687,7.004],[44.69,6.987],[44.677,6.971],[44.678,6.963],[44.663,6.96],[44.655,6.948],[44.652,6.94],[44.66,6.916]]]}
 ];
 const DEFENSE='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l14 14"/><path d="M20 4L6 18"/><path d="M14 20l6-6"/><path d="M10 20l-6-6"/></svg>';
 const LORRAINE='<svg width="14" height="16" viewBox="0 0 24 24"><path d="M10.5 2h3v4h3v2.5h-3V10h5.5v2.5h-5.5V22h-3v-9.5H5V10h5.5V8.5h-3V6h3z" fill="#fff"/></svg>';
 
 const ITEMS=[];            // un repère possible = un lieu dans un thème
 let noCoords=0;
-let DMIN,DMAX,NDAYS,selStart,selEnd,VICTIMES=[];
+let DMIN,NDAYS,BORNES=[],iA=0,iB=0,selStart,selEnd,VICTIMES=[];   // BORNES : débuts des mois (ou des jours) affichés ; iA et iB : les deux curseurs
 function d2i(ds){return Math.round((Date.parse(ds)-Date.parse(DMIN))/86400000);}
 function i2d(i){return new Date(Date.parse(DMIN)+i*86400000).toISOString().slice(0,10);}
 function km(a,b){return Math.hypot((a[0]-b[0])*111.2,(a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180));}
 function pl(n,s,p){return n+' '+(n>1?p:s);}
 
+// ---- Sélection du menu « Aller à… » : un secteur ou une commune, et rien d'autre ----
+let SEL='';                // '' = toute la carte, 's:numéro' = un secteur, 'c:commune' = une commune
+const NOMS=new Map();      // commune → nom affiché dans le menu
+function cleCom(n){const k=nkey(n).replace(/ \(.*\)$/,''), c=k.toLowerCase().replace(/^allemond$/,'allemont');
+  if(!NOMS.has(c)||k.length<NOMS.get(c).length)NOMS.set(c,k);return c;}
+function dansContour(lat,lng,a){let r=false;
+  for(let i=0,j=a.length-1;i<a.length;j=i++)if((a[i][0]>lat)!==(a[j][0]>lat)&&lng<(a[j][1]-a[i][1])*(lat-a[i][0])/(a[j][0]-a[i][0])+a[i][1])r=!r;
+  return r;}
+function choisi(it){return !SEL||(SEL[0]==='s'?it.secteurs.includes(+SEL.slice(2)):it.communes.includes(SEL.slice(2)));}
+function nomSel(){return !SEL?'':SEL[0]==='s'?SECTEURS[+SEL.slice(2)].l:NOMS.get(SEL.slice(2));}
+
 // ---- Ce que montre un lieu selon les réglages ----
-function anneeOK(min,max){return !PER.a||!ACTIFS.has('mouvements')||((max||'1944-08-31')>=PER.a&&(min||'1944-08-01')<=PER.b);}
-function frise(min,max){return !min||((max||min)>=selStart&&min<=selEnd);}
+function frise(min,max){   // présent à un moment de la période choisie ? Les victimes sans date sont toutes de l'été 1944
+  if(VUE===VUES[0]&&iA===0&&iB===BORNES.length-1)return true;
+  return ((max||min)||'1944-08-31')>=selStart&&(min||'1944-07-01')<=selEnd;}
+function present(e){return frise(e.date_debut,e.date_fin||e.date_debut);}
 function filtrer(it){
-  it.vv=it.vict.filter(v=>frise(v.date,v.date)&&anneeOK(v.date,v.date));
-  it.ve=it.evts.filter(e=>it.t==='mouvements'
-    ?(e.memo||famOn[e.famille])&&anneeOK(e.date_debut,e.date_fin||e.date_debut)
-    :frise(e.date_debut,e.date_fin||e.date_debut)&&anneeOK(e.date_debut,e.date_fin||e.date_debut));
+  it.vv=it.vict.filter(v=>frise(v.date,v.date));
+  it.ve=it.evts.filter(e=>(it.t!=='mouvements'||e.memo||famOn[e.famille])&&present(e));
   it.n=it.t==='mouvements'?it.ve.length:it.t==='combats'?(it.vv.length||it.ve.length?1:0):it.vv.length;
   return it.vv.length+it.ve.length>0;
 }
@@ -702,6 +730,8 @@ function fenetre(it){
   return el;
 }
 function ajouter(it){
+  it.communes=it.commune.split(' / ').map(cleCom);
+  it.secteurs=SECTEURS.map((x,i)=>x.p.some(a=>dansContour(it.lat,it.lng,a))?i:-1).filter(i=>i>=0);
   it.vict=it.vict||[];it.evts=it.evts||[];it.ve=it.evts;it.vv=it.vict;
   it.marker=L.marker([it.lat,it.lng],{it}).bindPopup(()=>fenetre(it),{maxWidth:320,minWidth:210,autoPanPaddingTopLeft:[10,window.innerWidth<=760?66:10],autoPanPaddingBottomRight:[10,10]})
     .bindTooltip(()=>esc(it.titre)+(it.memo?'':' — '+(it.vv.length||it.t==='mouvements'?resume([it]):esc((it.ve[0]||{}).role||''))),{direction:'top'});
@@ -732,7 +762,7 @@ function construire(victimes,resist){
   // Combats et faits de répression : rejoignent le lieu déjà connu à moins de 800 m, sinon ont leur propre repère
   ['combats','civils','resistants'].forEach(t=>ok.filter(r=>a(r,t)).forEach(r=>{
     const p=pos(r), pres=ITEMS.filter(i=>i.t===t).map(i=>({i,d:km(p,[i.lat,i.lng])})).sort((x,y)=>x.d-y.d)[0];
-    if(pres&&pres.d<0.8)pres.i.evts.push(r);
+    if(pres&&pres.d<0.8){pres.i.evts.push(r);pres.i.communes.push(...r.commune.split(' / ').map(cleCom));}
     else ajouter({t,commune:r.commune,lieu:r.lieu_dit,...nommer(r.commune,r.lieu_dit||''),lat:p[0],lng:p[1],evts:[r]});
   }));
   // Mouvements : un seul repère par lieu, les lignes à moins de 600 m l'une de l'autre sont réunies
@@ -747,19 +777,17 @@ function construire(victimes,resist){
   });
   LIEUX_MEMOIRE.forEach(m=>ajouter({t:'mouvements',memo:m,commune:m.commune,titre:m.titre,sous:m.commune+' — '+m.lieu,lat:m.lat,lng:m.lng,
     evts:[{memo:true,organisation:m.titre,lieu_dit:m.court,periode:m.periode,date_debut:m.debut,date_fin:m.fin}]}));
-  const ds=VICTIMES.map(v=>v.date).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
-  DMIN=ds[0];DMAX=ds[ds.length-1];NDAYS=d2i(DMAX)+1;selStart=DMIN;selEnd=DMAX;
   if(!ok.length)ACTIFS=new Set(['resistants']);
-  reglesMouvements();poignees();choixCommune();changer();toutVoir();
+  reglesMouvements();poignees();periode(VUE);changer();toutVoir();
   setTimeout(()=>map.invalidateSize(),200);
   if(noCoords)console.warn(noCoords+' lieu(x) sans coordonnées (ignorés)');
 }
 
 // ---- Choix du thème ----
-function total(t){const l=ITEMS.filter(i=>i.t===t);return THEMES[t].unite==='lieux'?l.length:l.reduce((a,i)=>a+i.vict.length,0);}
+function total(t){const l=ITEMS.filter(i=>i.t===t&&choisi(i));return THEMES[t].unite==='lieux'?l.length:l.reduce((a,i)=>a+i.vict.length,0);}
 function choisir(t){
   if(MULTI){ACTIFS.has(t)&&ACTIFS.size>1?ACTIFS.delete(t):ACTIFS.add(t);}else ACTIFS=new Set([t]);
-  map.closePopup();changer();if(map.getZoom()<11)toutVoir();   // en vue d'ensemble, recadrer sur le thème choisi
+  map.closePopup();changer();if(SEL||map.getZoom()<11)toutVoir();   // en vue d'ensemble ou dans une sélection, recadrer sur le thème choisi
 }
 function changer(){
   const g=document.getElementById('themes'), b=document.getElementById('barre');g.innerHTML='';b.innerHTML='';
@@ -772,34 +800,34 @@ function changer(){
   const q=document.getElementById('autres');q.style.display=v?'':'none';q.classList.toggle('on',ACTIFS.has('autres'));
   q.textContent=`${THEMES.autres.label} : ${total('autres')} noms`;q.onclick=()=>choisir('autres');
   document.getElementById('regles').style.display=ACTIFS.has('mouvements')?'':'none';
-  document.getElementById('timeline').style.display=v||ACTIFS.has('combats')?'':'none';
-  dessinerFrise();refresh();choixCommune();
+  dessinerFrise();choixCommune();refresh();
 }
 function reglesMouvements(){
   const el=document.getElementById('regles');el.innerHTML='';
   const ligne=t=>{el.insertAdjacentHTML('beforeend',`<div class="rb-t">${t}</div><div class="chips"></div>`);return el.lastElementChild;};
   FAM_GROUPES.forEach(g=>{const l=ligne(g.t);g.f.forEach(f=>{const c=document.createElement('button');c.className='chip';c.dataset.fam=f;c.title=FAM[f].label;
     c.innerHTML=`<span class="lz" style="background:${FAM[f].color}"></span>${esc(FAM[f].court)} <span class="ct"></span>`;
-    c.onclick=()=>{famOn[f]=!famOn[f];c.classList.toggle('off',!famOn[f]);refresh();};l.appendChild(c);});});
-  const l=ligne('Année');
-  PERIODES.forEach(p=>{const c=document.createElement('button');c.className='chip'+(p===PER?' sel':'');c.textContent=p.l;
-    c.onclick=()=>{PER=p;l.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===c));refresh();};l.appendChild(c);});
+    c.onclick=()=>{famOn[f]=!famOn[f];c.classList.toggle('off',!famOn[f]);dessinerFrise();refresh();};l.appendChild(c);});});
 }
 
 // ---- Affichage ----
 let VISIBLES=[];
 function refresh(){
-  VISIBLES=ITEMS.filter(i=>ACTIFS.has(i.t)&&filtrer(i));
+  VISIBLES=ITEMS.filter(i=>ACTIFS.has(i.t)&&choisi(i)&&filtrer(i));
   // Repères au même endroit (moins de 60 m) : écartés pour qu'aucun ne cache l'autre
   const paquets=[];VISIBLES.forEach(i=>{const p=paquets.find(q=>km([q[0].lat,q[0].lng],[i.lat,i.lng])<0.06);p?p.push(i):paquets.push([i]);});
   paquets.forEach(p=>p.forEach((i,k)=>i.marker.setIcon(icone(i,p.length>1?[Math.round((k-(p.length-1)/2)*42),-32]:null))));
   amas.clearLayers();amas.addLayers(VISIBLES.map(i=>i.marker));
-  document.querySelectorAll('#regles [data-fam]').forEach(c=>{c.querySelector('.ct').textContent=ITEMS.filter(i=>i.t==='mouvements').reduce((a,i)=>a+i.evts.filter(e=>e.famille===c.dataset.fam&&anneeOK(e.date_debut,e.date_fin||e.date_debut)).length,0);});
+  document.querySelectorAll('#regles [data-fam]').forEach(c=>{c.querySelector('.ct').textContent=ITEMS.filter(i=>i.t==='mouvements'&&choisi(i)).reduce((a,i)=>a+i.evts.filter(e=>e.famille===c.dataset.fam&&present(e)).length,0);});
+  const b=document.getElementById('sel');b.style.display=SEL||!VISIBLES.length?'':'none';   // rappel de la sélection, sur la carte
+  b.innerHTML=(SEL?esc(nomSel())+(VISIBLES.length?'':' : aucun lieu sur cette période'):'Aucun lieu sur cette période')+' <span aria-hidden="true">✕</span>';
+  const mv=ACTIFS.has('mouvements'), au=ACTIFS.size>(mv?1:0), p=VUE.jours?'par jour':'par mois';
+  document.getElementById('tl-quoi').textContent=au?(ACTIFS.size===1&&ACTIFS.has('combats')?'tués ':'victimes ')+p+(mv?', organisations en fond':''):'organisations présentes, '+p;
   liste();
 }
 function liste(){
-  const el=document.getElementById('list'), com=document.getElementById('communeSelect').value;el.innerHTML='';
-  const par=new Map();VISIBLES.forEach(i=>{if(com.startsWith('c:')&&i.commune!==com.slice(2))return;if(!par.has(i.commune))par.set(i.commune,[]);par.get(i.commune).push(i);});
+  const el=document.getElementById('list');el.innerHTML=VISIBLES.length?'':'<p class="sub">Aucun lieu sur cette période.</p>';
+  const par=new Map();VISIBLES.forEach(i=>{if(!par.has(i.commune))par.set(i.commune,[]);par.get(i.commune).push(i);});
   [...par.keys()].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'})).forEach(n=>{
     const g=document.createElement('div');g.className='commune-group';g.innerHTML=`<div class="commune-title">${esc(n)}</div>`;
     par.get(n).forEach(i=>{
@@ -814,59 +842,92 @@ function liste(){
 }
 function aller(it){   // se rendre sur un lieu, en changeant de thème s'il le faut
   document.getElementById('sidebar').classList.remove('open');map.closePopup();
-  if(!ACTIFS.has(it.t)){if(MULTI)ACTIFS.add(it.t);else ACTIFS=new Set([it.t]);changer();}
-  if(!VISIBLES.includes(it)){selStart=DMIN;selEnd=DMAX;majFrise();refresh();}
+  const hors=!choisi(it);if(hors)SEL='';
+  if(!ACTIFS.has(it.t)){if(MULTI)ACTIFS.add(it.t);else ACTIFS=new Set([it.t]);changer();}else if(hors)changer();
+  if(!VISIBLES.includes(it)){periode(VUES[0]);refresh();}
   map.setView([it.lat,it.lng],15,{animate:false});
   setTimeout(()=>it.marker.openPopup(),250);
 }
 function cadrer(l){
-  if(!l.length)return;const f=document.getElementById('timeline').style.display!=='none', tel=window.innerWidth<=760, x=tel?12:36;
-  map.fitBounds(L.latLngBounds(l.map(i=>[i.lat,i.lng])),{paddingTopLeft:[x,tel?70:40],paddingBottomRight:[x,f?140:40],maxZoom:15});
+  if(!l.length)return;const f=document.getElementById('timeline').offsetHeight, tel=window.innerWidth<=760, x=tel?12:36;
+  map.fitBounds(L.latLngBounds(l.map(i=>[i.lat,i.lng])),{paddingTopLeft:[x,tel?70:40],paddingBottomRight:[x,f+34],maxZoom:15});
 }
 function toutVoir(){cadrer(VISIBLES);}
 function choixCommune(){
-  const s=document.getElementById('communeSelect'), av=s.value;
-  const noms=[...new Set(ITEMS.filter(i=>ACTIFS.has(i.t)).map(i=>i.commune))].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
+  const s=document.getElementById('communeSelect'), l=new Set(ITEMS.filter(i=>ACTIFS.has(i.t)).flatMap(i=>i.communes));
+  if(SEL[0]==='c')l.add(SEL.slice(2));
+  const noms=[...l].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
   s.innerHTML='<option value="">— Aller à… —</option><optgroup label="Secteurs">'+SECTEURS.map((x,i)=>`<option value="s:${i}">${x.l}</option>`).join('')+
-    '</optgroup><optgroup label="Communes">'+noms.map(n=>`<option value="c:${esc(n)}">${esc(n)}</option>`).join('')+'</optgroup>';
-  s.value=av;if(s.selectedIndex<0)s.value='';liste();
-  s.onchange=()=>{const v=s.value;liste();
-    if(v.startsWith('s:'))map.fitBounds(SECTEURS[+v.slice(2)].b);else if(v)cadrer(VISIBLES.filter(i=>i.commune===v.slice(2)));else toutVoir();};
+    '</optgroup><optgroup label="Communes">'+noms.map(n=>`<option value="c:${esc(n)}">${esc(NOMS.get(n))}</option>`).join('')+'</optgroup>';
+  s.value=SEL;s.onchange=()=>selectionner(s.value);
+}
+function selectionner(v){   // n'afficher que ce secteur ou cette commune ('' = tout)
+  SEL=v;map.closePopup();changer();
+  if(v)document.getElementById('sidebar').classList.remove('open');
+  if(VISIBLES.length||!v)toutVoir();else if(v[0]==='s')map.fitBounds(SECTEURS[+v.slice(2)].p[0]);else cadrer(ITEMS.filter(choisi));
 }
 
-// ---- Frise chronologique des combats et des victimes ----
+// ---- Chronologie, de juin 1940 à août 1944 ----
+function periode(v){   // choisir l'ensemble, une année ou août 1944 : l'axe et la sélection couvrent cette période
+  VUE=v;DMIN=v.a;NDAYS=d2i(v.b)+1;BORNES=[];
+  for(let i=0;i<NDAYS;i++)if(v.jours||i2d(i).endsWith('-01'))BORNES.push(i);
+  BORNES.push(NDAYS);iA=0;iB=BORNES.length-1;
+  const c=document.getElementById('tl-vues');c.innerHTML='';
+  VUES.forEach(x=>{const b=document.createElement('button');b.textContent=x.l;b.className=x===v?'on':'';b.setAttribute('aria-pressed',x===v);
+    b.onclick=()=>{map.closePopup();periode(x);refresh();};c.appendChild(b);});
+  dessinerFrise();
+}
+function mois(d){return new Date(d).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});}
 function dessinerFrise(){
-  const j=new Array(NDAYS).fill(0);
-  VICTIMES.forEach(v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v.date)||!(ACTIFS.has(v.t)||(v.combat&&ACTIFS.has('combats'))))return;j[d2i(v.date)]++;});
-  const maxc=Math.max(1,...j), w=100/NDAYS, h=document.getElementById('tl-hist'), seul=[...ACTIFS].filter(t=>t!=='mouvements');h.innerHTML='';
-  j.forEach((c,i)=>{if(!c)return;const b=document.createElement('div');b.className='tl-bar';b.style.cssText=`left:${i*w}%;width:${Math.max(w,.6)}%;height:${Math.max(10,Math.sqrt(c/maxc)*100)}%`+(seul.length===1?`;background:${THEMES[seul[0]].color}`:'');
-    b.title=fmtDate(i2d(i))+' : '+pl(c,'victime','victimes');h.appendChild(b);});
-  const lab=document.getElementById('tl-months');lab.innerHTML='';
-  const M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-  for(let i=0;i<NDAYS;i++){const dt=new Date(Date.parse(i2d(i)));if(dt.getUTCDate()===1){const s=document.createElement('span');s.className='tl-m';s.style.left=(i*w+w/2)+'%';s.textContent=M[dt.getUTCMonth()];lab.appendChild(s);}}
+  const h=document.getElementById('tl-hist'), lab=document.getElementById('tl-months'), N=BORNES.length-1, pc=i=>i*100/NDAYS;h.innerHTML='';lab.innerHTML='';
+  const autres=[...ACTIFS].filter(t=>t!=='mouvements'), dates=BORNES.slice(0,-1).map(i2d), fins=BORNES.slice(1).map(i=>i2d(i-1));
+  const barres=(n,haut,style,dire)=>n.forEach((c,k)=>{if(!c)return;const b=document.createElement('div');b.className='tl-bar';b.dataset.k=k;
+    b.style.cssText=`left:${pc(BORNES[k])}%;width:max(2px,calc(${pc(BORNES[k+1]-BORNES[k])}% - ${VUE.jours&&N>60?0:1}px));height:${haut(c)}%;`+style;
+    b.title=(VUE.jours?fmtDate(dates[k]):mois(dates[k]))+' : '+dire(c);h.appendChild(b);});
+  if(ACTIFS.has('mouvements')){   // organisations présentes à ce moment-là ; en fond quand d'autres thèmes sont superposés
+    const l=ITEMS.filter(i=>i.t==='mouvements'&&!i.memo&&choisi(i)).flatMap(i=>i.evts).filter(e=>famOn[e.famille]);
+    const n=dates.map((d,k)=>l.filter(e=>e.date_debut<=fins[k]&&(e.date_fin||e.date_debut)>=d).length), m=Math.max(1,...n);
+    barres(n,c=>Math.max(6,c/m*100),`background:${THEMES.mouvements.color}`+(autres.length?';opacity:.2':''),c=>pl(c,'organisation présente','organisations présentes'));
+  }
+  if(autres.length){
+    const n=new Array(N).fill(0), vus=new Set(ITEMS.filter(i=>autres.includes(i.t)&&choisi(i)).flatMap(i=>i.vict));
+    vus.forEach(v=>{const k=v.date?fins.findIndex((f,k)=>v.date<=f&&v.date>=dates[k]):-1;if(k>=0)n[k]++;});const m=Math.max(1,...n);
+    barres(n,c=>Math.max(10,Math.sqrt(c/m)*100),autres.length===1?`background:${THEMES[autres[0]].color}`:'',c=>pl(c,'victime','victimes'));
+  }
+  // Repères de l'axe : les années, les mois, ou les jours d'août 1944
+  const M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'], ens=VUE===VUES[0], cle=d=>ens?d.slice(0,4):d.slice(0,7);
+  const pose=(a,b,t)=>{const s=document.createElement('span');s.className='tl-m';s.style.left=pc((a+b)/2)+'%';s.textContent=t;lab.appendChild(s);
+    if(a){const g=document.createElement('div');g.className='tl-g';g.style.left=pc(a)+'%';h.prepend(g);}};
+  if(NDAYS<32)for(let i=0;i<NDAYS;i++){if(i===0||(i+1)%5===0)pose(i,i+1,i?i+1:'1er');}
+  else for(let i=0,a=0;i<NDAYS;i++)if(i===NDAYS-1||cle(i2d(i+1))!==cle(i2d(i))){const d=i2d(i);pose(a,i+1,ens?d.slice(0,4):M[+d.slice(5,7)-1]);a=i+1;}
   majFrise();
 }
-function majFrise(){
-  const span=Math.max(1,NDAYS-1), a=d2i(selStart)/span*100, b=d2i(selEnd)/span*100;
+function majFrise(){   // place les curseurs et estompe ce qui est hors de la période choisie
+  selStart=i2d(BORNES[iA]);selEnd=i2d(BORNES[iB]-1);
+  const a=BORNES[iA]/NDAYS*100, b=BORNES[iB]/NDAYS*100, dit=VUE.jours?fmtDate:mois, x=dit(selStart), y=dit(selEnd), s=document.getElementById('tl-sel');
   document.getElementById('tl-h-start').style.left=a+'%';document.getElementById('tl-h-end').style.left=b+'%';
-  const s=document.getElementById('tl-sel');s.style.left=a+'%';s.style.width=(b-a)+'%';
-  document.getElementById('tl-cur').textContent=fmtDate(selStart)+' → '+fmtDate(selEnd);
+  s.style.left=a+'%';s.style.width=(b-a)+'%';
+  document.getElementById('tl-cur').textContent=x===y?x:x+' → '+y;
+  document.querySelectorAll('.tl-bar').forEach(e=>e.classList.toggle('hors',+e.dataset.k<iA||+e.dataset.k>=iB));
 }
 function poignees(){
-  const track=document.getElementById('tl-track'), span=Math.max(1,NDAYS-1);let attente=0;
-  const idx=x=>{const r=track.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(x-r.left)/r.width))*span);};
-  [['tl-h-start',true],['tl-h-end',false]].forEach(([id,deb])=>{
-    const h=document.getElementById(id);
-    h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);
-      const bouge=ev=>{const i=idx(ev.clientX);if(deb)selStart=i2d(Math.min(i,d2i(selEnd)));else selEnd=i2d(Math.max(i,d2i(selStart)));
-        majFrise();if(!attente)attente=requestAnimationFrame(()=>{attente=0;refresh();});};
-      const fin=()=>{h.removeEventListener('pointermove',bouge);h.removeEventListener('pointerup',fin);h.removeEventListener('pointercancel',fin);};
-      h.addEventListener('pointermove',bouge);h.addEventListener('pointerup',fin);h.addEventListener('pointercancel',fin);});
-  });
+  const piste=document.getElementById('tl-track'), A=document.getElementById('tl-h-start'), B=document.getElementById('tl-h-end');let attente=0;
+  const borne=x=>{const r=piste.getBoundingClientRect(), j=(x-r.left)/r.width*NDAYS;let k=0;BORNES.forEach((b,i)=>{if(Math.abs(b-j)<Math.abs(BORNES[k]-j))k=i;});return k;};
+  [A,B].forEach(h=>h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);
+    // Curseurs l'un sur l'autre : c'est le sens du mouvement qui dit lequel on tire
+    const x0=e.clientX;let deb=Math.abs(A.getBoundingClientRect().left-B.getBoundingClientRect().left)<18?null:h===A;
+    const bouge=ev=>{if(deb===null){if(Math.abs(ev.clientX-x0)<4)return;deb=ev.clientX<x0;}
+      const k=borne(ev.clientX);if(deb)iA=Math.min(k,iB-1);else iB=Math.max(k,iA+1);
+      majFrise();if(!attente)attente=requestAnimationFrame(()=>{attente=0;refresh();});};
+    const fin=()=>{h.removeEventListener('pointermove',bouge);h.removeEventListener('pointerup',fin);h.removeEventListener('pointercancel',fin);};
+    h.addEventListener('pointermove',bouge);h.addEventListener('pointerup',fin);h.addEventListener('pointercancel',fin);}));
 }
 
 document.getElementById('toggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
-document.getElementById('seeAll').onclick=()=>{document.getElementById('communeSelect').value='';liste();toutVoir();};
+// « Tout voir » : toute la carte et toute la période ; le rappel posé sur la carte retire d'abord la zone, puis la période
+document.getElementById('seeAll').onclick=()=>{periode(VUES[0]);selectionner('');};
+document.getElementById('sel').onclick=()=>{if(!SEL)periode(VUES[0]);selectionner('');};
+map.on('popupopen popupclose',e=>document.getElementById('sel').classList.toggle('cache',e.type==='popupopen'));   // la fiche passe avant le rappel
 document.getElementById('multi').onchange=e=>{MULTI=e.target.checked;if(!MULTI&&ACTIFS.size>1){ACTIFS=new Set([[...ACTIFS][0]]);changer();}};
 
 const secours=()=>Papa.parse(EMBEDDED_CSV.trim(),{header:true,skipEmptyLines:true}).data;
