@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
-<title>Romanche &amp; Oisans — Août 1944</title>
-<meta name="description" content="Carte interactive historique de la Romanche et l'Oisans en août 1944 (Isère) — mémoire des victimes de la répression nazie." />
+<title>Dauphiné 1944</title>
+<meta name="description" content="Carte interactive du Dauphiné en 1944 (Oisans, Romanche, Matheysine, Vercors, Lautaret) — mémoire des victimes de la répression nazie." />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
@@ -81,6 +81,12 @@
   .pp-victims{margin-top:6px;font-size:12.5px;color:#403a34;max-height:200px;overflow:auto}
   .pp-victims ul{margin:3px 0 0;padding-left:16px}
   .pp-victims li{margin:1px 0}
+  .pp-victims.longue{max-height:min(340px,45vh)}
+  .pp-d{color:#6b645c;white-space:nowrap}
+  .pp-g{border-top:1px solid #e4ddd3}
+  .pp-g summary{cursor:pointer;padding:7px 0;font-weight:600}
+  .pp-g summary .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 6px 0 4px}
+  .pp-g ul{padding-bottom:6px}
   .pp-src{font-size:11px;color:var(--muted);margin-top:6px}
   .pp-gm{display:inline-block;margin-top:9px;font-size:12px;background:#3a3531;color:#fff;text-decoration:none;padding:5px 11px;border-radius:6px}
   .pp-gm:hover{background:#2b2622}
@@ -124,7 +130,7 @@
   </button>
   <aside id="sidebar">
     <div class="side-head">
-      <h1>Romanche &amp; Oisans — Août 1944</h1>
+      <h1>Dauphiné 1944</h1>
       <p class="sub">Mémoire des victimes de la répression nazie</p>
     </div>
     <div class="side-scroll">
@@ -179,6 +185,39 @@ function fmtDate(d){if(!d)return '';const dt=new Date(d);return isNaN(dt)?d:dt.t
 
 // Coordonnées des lieux (issues de carte.js), clés normalisées
 const COORDS_RAW={
+  "Malleval-en-Vercors_Village et environs (lieu précis non situé)":[45.14559,5.4378],
+  "Malleval-en-Vercors_Pas de Pré-Coquet":[45.13463,5.4313],
+  "Malleval-en-Vercors_Les Belles":[45.16854,5.44151],
+  "Malleval-en-Vercors_Le Moulin":[45.15578,5.43963],
+  "Malleval-en-Vercors_Le Fangeat (grange Guichard)":[45.1475,5.43765],
+  "Malleval-en-Vercors_Patente":[45.13261,5.43153],
+  "Saint-Nizier-du-Moucherotte_Village (hôtel Pollicand)":[45.16958,5.63152],
+  "Saint-Nizier-du-Moucherotte_Les Guillets":[45.1748,5.64018],
+  "Saint-Nizier-du-Moucherotte_Charvet (secteur de la nécropole)":[45.17495,5.64288],
+  "Saint-Nizier-du-Moucherotte_Rochetière":[45.18205,5.6345],
+  "Villard-de-Lans_Village":[45.06697,5.55464],
+  "Villard-de-Lans_Valchevrière":[45.06498,5.48966],
+  "Villard-de-Lans_Fenat":[45.08012,5.53509],
+  "Villard-de-Lans_Croix des Glovettes":[45.05256,5.56205],
+  "Villard-de-Lans_La Bessia":[45.06551,5.54695],
+  "Chichilianne_Pas de l'Aiguille":[44.80958,5.51248],
+  "La Chapelle-en-Vercors_Cour de la ferme Albert (mur des Fusillés)":[44.96666,5.41704],
+  "La Chapelle-en-Vercors_Village et environs (lieu précis non situé)":[44.96724,5.41427],
+  "La Chapelle-en-Vercors_Les Bernards (route du village)":[44.96784,5.40774],
+  "La Chapelle-en-Vercors_La Franconnière (route du village)":[44.95539,5.40227],
+  "La Chapelle-en-Vercors_Hameau du Canard":[44.9947,5.44043],
+  "La Chapelle-en-Vercors_Ferme des Griffes":[44.95368,5.3921],
+  "Saint-Agnan-en-Vercors_Grotte de la Luire":[44.89118,5.43129],
+  "Saint-Agnan-en-Vercors_Route de Rousset":[44.8696,5.41609],
+  "Saint-Agnan-en-Vercors_Pont des Oules (Rousset)":[44.86709,5.41577],
+  "Vassieux-en-Vercors_Village et environs (lieu précis non situé)":[44.89485,5.36938],
+  "Vassieux-en-Vercors_Hameau de La Mure":[44.91441,5.37893],
+  "Vassieux-en-Vercors_Col de Lachau":[44.90741,5.3567],
+  "Vassieux-en-Vercors_Les Chaux":[44.89059,5.38878],
+  "Vassieux-en-Vercors_Le Château":[44.90619,5.3853],
+  "Vassieux-en-Vercors_Les Granges":[44.87789,5.37521],
+  "Vassieux-en-Vercors_Les Chapotiers":[44.87648,5.3911],
+  "Saint-Nizier-du-Moucherotte_Village et environs (lieu précis non situé)":[45.17082,5.62862],
  "Ornon_Pont des Oulles":[45.03945,5.97792],
  "Oulles_Route d'Oulles (RD 221), stèle":[45.0742,5.99279],
  "Villard-Reculas_Combe Croze":[45.10407,6.03568],
@@ -298,6 +337,41 @@ function d2i(ds){return Math.round((Date.parse(ds)-Date.parse(DMIN))/86400000);}
 function i2d(i){return new Date(Date.parse(DMIN)+i*86400000).toISOString().slice(0,10);}
 function dateOK(min,max){if(!min||!max)return true;return max>=selStart&&min<=selEnd;}
 
+// Longues listes de victimes : rangées par circonstances, puis par date, dans des volets à ouvrir
+const LISTE_LONGUE=12;
+const VOLETS=[
+  {l:'Tués au combat',cat:'combats'},{l:'Exécutés',cat:'executions'},{l:'Victimes civiles',cat:'civils'},
+  {l:'Circonstances non précisées',color:'#6b645c'},{l:'Victimes non identifiées',color:'#6b645c'}
+];
+function volet(statut){
+  const s=(statut||'').toLowerCase();
+  if(s.includes('non identifiée'))return 4;
+  if(s.includes('non précisé')||s.includes('circonstances inconnues'))return 3;
+  return s.includes('combat')?0:s.includes('civil')?2:1;
+}
+function victimesHTML(victims,plusieursDates){
+  const li=(v,d)=>`<li>${esc(v.nom)}${v.statut?' — '+esc(v.statut):''}${d&&v.date?` <span class="pp-d">(${esc(fmtDate(v.date).replace(/ 1944$/,''))})</span>`:''}</li>`;
+  if(victims.length<LISTE_LONGUE)return `<ul>${victims.map(v=>li(v,false)).join('')}</ul>`;
+  const parVolet=VOLETS.map(()=>[]);
+  victims.forEach(v=>parVolet[volet(v.statut)].push(v));
+  return VOLETS.map((o,i)=>{
+    const l=parVolet[i];if(!l.length)return '';
+    l.sort((a,b)=>a.date.localeCompare(b.date));
+    return `<details class="pp-g"><summary><span class="dot" style="background:${o.color||CATS[o.cat].color}"></span>${o.l} <b>${l.length}</b></summary><ul>${l.map(v=>li(i===2?{...v,statut:v.statut.replace(/^Victime civile — /,'')}:v,plusieursDates)).join('')}</ul></details>`;
+  }).join('');
+}
+// Un seul volet ouvert à la fois ; la fenêtre se replace pour rester dans la carte
+function popupVolets(html,rec){
+  const el=document.createElement('div');el.innerHTML=html;
+  const zone=el.querySelector('.pp-victims'), volets=Array.from(el.querySelectorAll('details'));
+  volets.forEach(d=>d.addEventListener('toggle',()=>{
+    if(d.open)volets.forEach(o=>{if(o!==d)o.open=false;});
+    rec.marker.getPopup().update();
+    if(d.open)zone.scrollTop=d.offsetTop-zone.offsetTop;
+  }));
+  return el;
+}
+
 function processRows(data){
   const groups=new Map();
   data.forEach(r=>{
@@ -307,7 +381,7 @@ function processRows(data){
     if(!groups.has(k)) groups.set(k,{commune,lieu,dates:new Set(),victims:[]});
     const g=groups.get(k);
     if(r.date) g.dates.add(r.date);
-    g.victims.push({nom:r.nom||'', statut:r.statut||''});
+    g.victims.push({nom:r.nom||'', statut:r.statut||'', date:r.date||''});
   });
   // Lieux qui partagent exactement la même position : on les écarte pour qu'aucun ne cache l'autre
   const SAME=new Map();
@@ -321,14 +395,14 @@ function processRows(data){
     const dates=Array.from(g.dates).sort();
     const dateStr=dates.length<=1?fmtDate(dates[0]):fmtDate(dates[0])+' – '+fmtDate(dates[dates.length-1]);
     const rec={commune:g.commune,lieu:g.lieu,cat,dates,dateStr,minDate:dates[0]||'',maxDate:dates[dates.length-1]||'',victims:g.victims,lat:coords[0],lng:coords[1]};
-    const vlist=g.victims.map(v=>`<li>${esc(v.nom)}${v.statut?' — '+esc(v.statut):''}</li>`).join('');
+    const vlist=victimesHTML(g.victims,dates.length>1);
     const popup=`<div class="pp-c">${esc(g.lieu||g.commune)}</div>`+
       `<div class="pp-l">${esc(g.commune)}</div>`+
       `<span class="pp-badge" style="background:${CATS[cat].color}">${CATS[cat].label}</span>`+
       (dateStr?`<div class="pp-row">📅 ${esc(dateStr)}</div>`:'')+
-      `<div class="pp-victims"><b>Victimes (${g.victims.length}) :</b><ul>${vlist}</ul></div>`+
+      `<div class="pp-victims${g.victims.length<LISTE_LONGUE?'':' longue'}"><b>Victimes (${g.victims.length}) :</b>${vlist}</div>`+
       `<a class="pp-gm" href="${gmaps(coords[0],coords[1])}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>`;
-    rec.marker=L.marker([coords[0],coords[1]],{icon:pinIcon(cat,off)}).bindPopup(popup,{maxWidth:300})
+    rec.marker=L.marker([coords[0],coords[1]],{icon:pinIcon(cat,off)}).bindPopup(g.victims.length<LISTE_LONGUE?popup:popupVolets(popup,rec),{maxWidth:300})
       .bindTooltip(esc(g.lieu||g.commune),{direction:'top'});
     records.push(rec);
     if(!communeIndex.has(rec.commune)) communeIndex.set(rec.commune,[]);
@@ -366,7 +440,7 @@ function processRows(data){
 function buildTimeline(dayCounts){
   const maxc=Math.max(1,...dayCounts), w=100/NDAYS;
   const hist=document.getElementById('tl-hist');hist.innerHTML='';
-  dayCounts.forEach((c,i)=>{if(!c)return;const b=document.createElement('div');b.className='tl-bar';b.style.left=(i*w)+'%';b.style.width=Math.max(w,0.6)+'%';b.style.height=Math.max(10,c/maxc*100)+'%';b.title=fmtDate(i2d(i))+' : '+c+' victime(s)';hist.appendChild(b);});
+  dayCounts.forEach((c,i)=>{if(!c)return;const b=document.createElement('div');b.className='tl-bar';b.style.left=(i*w)+'%';b.style.width=Math.max(w,0.6)+'%';b.style.height=Math.max(10,Math.sqrt(c/maxc)*100)+'%';b.title=fmtDate(i2d(i))+' : '+c+' victime(s)';hist.appendChild(b);});
   const lab=document.getElementById('tl-months');lab.innerHTML='';
   const M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   for(let i=0;i<NDAYS;i++){const dt=new Date(Date.parse(i2d(i)));if(dt.getUTCDate()===1){const s=document.createElement('span');s.className='tl-m';s.style.left=(i*w+w/2)+'%';s.textContent=M[dt.getUTCMonth()];lab.appendChild(s);}}
@@ -752,12 +826,345 @@ Les Côtes-de-Corps,Pont de Grais (embuscade),1944-06-24,Dominique MOUNIER,"Mort
 Corps,La Traverse,1944-06-30,Louis MOUSSIER,"Victime civile — tué par des soldats d'un convoi allemand, jour de foire",Maitron — notice MOUSSIER Louis
 Corps,La Fontane,1944-08-21,Jules PERPÉCHON,Victime civile — tué lors de la libération de Corps,Maitron — notice PERPÉCHON Jules
 Chantepérier (Le Périer),Les Grisards,1944-08-11,Mohamed OUSSAS,Tué au combat (groupe du lieutenant Villard),Maitron — notice OUSSAS Mohamed
-Ornon,Pont des Oulles,1944-08-14,Anselmo PASSERA,Probablement exécuté après avoir été fait prisonnier au Pont des Oulles, où maquisards et Allemands s'affrontaient (résistant) ; corps retrouvé le 29 août,Maitron — notice PASSERA Anselmo (date donnée « aux alentours du 15 août » dans le récit)
+Ornon,Pont des Oulles,1944-08-14,Anselmo PASSERA,"Probablement exécuté après avoir été fait prisonnier au Pont des Oulles, où maquisards et Allemands s'affrontaient (résistant) ; corps retrouvé le 29 août",Maitron — notice PASSERA Anselmo (date donnée « aux alentours du 15 août » dans le récit)
 Oulles,"Route d'Oulles (RD 221), stèle",1944-08-13,Paolo (Paul) BERNARDINI,"Sommairement exécuté au bord de la route, prisonnier des Allemands (FTPF)",Maitron — notice BERNARDINI Paolo ou Paul
 Oulles,"Route d'Oulles (RD 221), stèle",1944-08-13,Inconnu,"Sommairement exécuté avec Paolo Bernardini, probablement résistant ; jamais identifié","Maitron — notice INCONNU, Oulles (Isère), 13 août 1944"
 Oulles,"Route d'Oulles (RD 221), stèle",1944-08-13,Michel NAKONIECZNY (ou NAKONICKI),Exécuté sommairement (FTPF) ; corps retrouvé le 29 août près d'un sentier en limite d'Ornon,Maitron — notice NAKONIECZNY ou NAKONICKI Michel (emplacement exact non précisé)
 Villard-Reculas,Combe Croze,1944-08-14,Gaston ARNOUX,"Abattu par une patrouille allemande en allant chercher de l'eau (FTPF, groupe évacué de l'hôpital FFI de l'Alpe-d'Huez)",Maitron — notice ARNOUX Gaston
-Villard-Reculas,Combe Croze,1944-08-14,Jean BERLIOUX,"Abattu par une patrouille allemande en allant chercher de l'eau (lycéen de 18 ans, FFI, au service de l'hôpital FFI de l'Alpe-d'Huez)",Maitron — notice BERLIOUX Jean`;
+Villard-Reculas,Combe Croze,1944-08-14,Jean BERLIOUX,"Abattu par une patrouille allemande en allant chercher de l'eau (lycéen de 18 ans, FFI, au service de l'hôpital FFI de l'Alpe-d'Huez)",Maitron — notice BERLIOUX Jean
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Émile LECOQ,Tué au combat lors de l'assaut allemand contre les maquis de Malleval,Maitron — notice LECOQ Émile
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Jacques FITON,Tué au combat lors de l'assaut allemand contre les maquis de Malleval,Maitron — notice FITON Jacques
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,André VERRON,Tué au combat lors de l'assaut allemand contre les maquis de Malleval,Maitron — notice VERRON André
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Aimé FASSINO,Tué au combat lors de l'assaut allemand contre les maquis de Malleval,Maitron — notice FASSINO Aimé
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Maurice GAU,Tué au combat lors de l'assaut allemand contre les maquis de Malleval,Maitron — notice GAU Maurice
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Frédéric BINDEFELD,Tué au combat lors de l'assaut allemand contre les maquis de Malleval,Maitron — notice BINDEFELD Frédéric
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Pierre ARTAUD,Tué au combat lors de l'assaut allemand contre les maquis de Malleval,Maitron — notice ARTAUD Pierre
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Pierre TABOUY,Tué au combat au-dessus de la ferme Veyret,Maitron — notice TABOUY Pierre (ferme Veyret à situer)
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Pierre FAVORITI,Tué au combat au-dessus de la ferme Veyret,Maitron — notice FAVORITI Pierre (ferme Veyret à situer)
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Claude BÉRARD,"Grièvement blessé au combat, peut-être achevé ensuite",Maitron — notice BÉRARD Claude (circonstances à vérifier)
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Émile GARDET,"Pris dans sa ferme et exécuté au village, devant sa femme","Maitron — notice GARDET Henri, Émile"
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Roger BARBE,Fait prisonnier puis exécuté,Maitron — notice BARBE Roger
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,Auguste PLANE,"Résistant, probablement exécuté",Maitron — notice PLANE Augustin (circonstances à vérifier)
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,René LAHAYE,Exécuté avec son frère André au-dessus de la ferme Veyret,Maitron — notice LAHAYE René (ferme Veyret à situer)
+Malleval-en-Vercors,Village et environs (lieu précis non situé),1944-01-29,André LAHAYE,Exécuté avec son frère René au-dessus de la ferme Veyret,Maitron — notice LAHAYE André (ferme Veyret à situer)
+Malleval-en-Vercors,Pas de Pré-Coquet,1944-01-29,Ludvik OBLAKLIN,Tué au combat au pas de Pré-Coquet,Maitron — notice OBLAKLIN Ludvik (prénommé Gladez sur la page du lieu)
+Malleval-en-Vercors,Pas de Pré-Coquet,1944-01-29,Rudolf KLEINDIENTZ,Tué au combat au pas de Pré-Coquet,Maitron — notice KLEINDIENTZ Rudolf
+Malleval-en-Vercors,Pas de Pré-Coquet,1944-01-29,Jean JACQUIGNON,Tué au combat au pas de Pré-Coquet,Maitron — notice JACQUIGNON Jean
+Malleval-en-Vercors,Pas de Pré-Coquet,1944-01-29,Gustave EYSSERIC,Tué au combat au pas de Pré-Coquet,Maitron — notice EYSSERIC Gustave
+Malleval-en-Vercors,Les Belles,1944-01-29,Louis VERCHERE,Tué au combat aux Belles,Maitron — notice VERCHERE Louis
+Malleval-en-Vercors,Les Belles,1944-01-29,Léon ROUX,"Fermier, soutien du maquis, exécuté aux Belles",Maitron — notice ROUX Léon
+Malleval-en-Vercors,Le Moulin,1944-01-29,Jacques CARTON,Tué au combat au Moulin,Maitron — notice CARTON Jacques
+Malleval-en-Vercors,Le Moulin,1944-01-29,Louis REVOLLE,"Blessé en donnant l'alerte, puis achevé ; corps jeté dans les gorges du Nan",Maitron — notice REVOLLE Louis
+Malleval-en-Vercors,Le Moulin,1944-01-29,Louise CUCUEL née URIOT,"Aubergiste, soutien du maquis, tuée avec son mari ; maison incendiée",Maitron — notice URIOT Louise
+Malleval-en-Vercors,Le Moulin,1944-01-29,Maurice CUCUEL,"Aubergiste, soutien du maquis, tué avec sa femme ; maison incendiée",Maitron — notice CUCUEL Maurice
+Malleval-en-Vercors,Le Fangeat (grange Guichard),1944-01-29,Claude KATZ,"Blessé, pris, puis exécuté dans la grange incendiée",Maitron — notice KATZ Claude
+Malleval-en-Vercors,Le Fangeat (grange Guichard),1944-01-29,Résistant inconnu n° 1 (Malleval),Pris puis exécuté dans la grange incendiée,Maitron — notice Résistant inconnu Malleval 1
+Malleval-en-Vercors,Le Fangeat (grange Guichard),1944-01-29,Résistant inconnu n° 2 (Malleval),Pris puis exécuté dans la grange incendiée,Maitron — notice Résistant inconnu Malleval 2
+Malleval-en-Vercors,Le Fangeat (grange Guichard),1944-01-29,Albert GLENAT,Victime civile — torturé puis exécuté dans la grange incendiée,Maitron — notice GLENAT Albert
+Malleval-en-Vercors,Le Fangeat (grange Guichard),1944-01-29,Victor DHERBEY,"Victime civile — dénoncé, torturé puis exécuté dans la grange incendiée",Maitron — notice DHERBEY Victor
+Malleval-en-Vercors,Le Fangeat (grange Guichard),1944-01-29,Gertrude BLUMENSZTOK née LÉVY,Victime civile — arrêtée puis exécutée dans la grange incendiée,Maitron — notice LÉVY Gertrude
+Malleval-en-Vercors,Les Belles,1944-07-29,Camille LACOUR,Tué dans l'embuscade des Belles (combat),Maitron — notice LACOUR Camille
+Malleval-en-Vercors,Les Belles,1944-07-29,Félix TONNEAU,Tué dans l'embuscade des Belles (combat),Maitron — notice TONNEAU Félix
+Malleval-en-Vercors,Les Belles,1944-07-29,Maxime MAYET,"Tué dans l'embuscade des Belles (combat), ou exécuté",Maitron — notice MAYET Maxime (circonstances à vérifier)
+Malleval-en-Vercors,Les Belles,1944-07-29,Jean CHEVAL,Exécuté après l'embuscade des Belles,Maitron — notice CHEVAL Jean
+Malleval-en-Vercors,Patente,1944-07-29,Joseph GERVASONI,"Blessé aux Belles, repris sur les hauteurs et fusillé",Maitron — notice GERVASONI Joseph
+Malleval-en-Vercors,Patente,1944-07-29,Antoine SANLAVILLE,"Blessé aux Belles, repris sur les hauteurs et fusillé",Maitron — notice SANLAVILLE Antoine
+Saint-Nizier-du-Moucherotte,Village (hôtel Pollicand),1944-03-26,Jean BOCQ,"Tué au combat, sous les tirs partis de l'hôtel Pollicand",Maitron — notice BOCQ Jean
+Saint-Nizier-du-Moucherotte,Village (hôtel Pollicand),1944-03-26,Henri TARZE,"Tué au combat, sous les tirs partis de l'hôtel Pollicand",Maitron — notice TARZE Henri
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-13,Ambroise ARNAUD,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice ARNAUD Ambroise
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-13,Paul ARNAUD,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice ARNAUD Paul
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-13,Fortuné FERRINI,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice FERRINI Fortuné
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-13,Gabriel GARAND,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice GARAND Gabriel
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-13,Henri PERRET,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice PERRET Henri
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-13,Ernest POULET,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice POULET Ernest
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-13,Léon ROGNIN,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice ROGNIN Léon
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-13,Antoine ROMIER,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice ROMIER Antoine
+Saint-Nizier-du-Moucherotte,Charvet (secteur de la nécropole),1944-06-13,Israël BRZEZINSKI,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice BRZEZINSKI Israël
+Saint-Nizier-du-Moucherotte,Charvet (secteur de la nécropole),1944-06-13,Joseph GASTON,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice GASTON Joseph
+Saint-Nizier-du-Moucherotte,Charvet (secteur de la nécropole),1944-06-13,Robert REPELLIN,"Tué au combat, première bataille de Saint-Nizier",Maitron — notice REPELLIN Robert
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-15,Pierre BOREL,"Tué au combat, seconde bataille de Saint-Nizier",Maitron — notice BOREL Pierre
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-15,Albert DECOMBAZ,"Tué au combat, seconde bataille de Saint-Nizier",Maitron — notice DECOMBAZ Albert
+Saint-Nizier-du-Moucherotte,Les Guillets,1944-06-15,Paul ITIER (dit ITIER DE SAINT-LÉON),"Tué au combat, seconde bataille de Saint-Nizier","Maitron — notice ITIER Paul (lieu déduit de la position de sa section, au tournant des Guillets)"
+Saint-Nizier-du-Moucherotte,Charvet (secteur de la nécropole),1944-06-15,Georges KOHN,"Tué au combat, seconde bataille de Saint-Nizier",Maitron — notice KOHN Georges
+Saint-Nizier-du-Moucherotte,Charvet (secteur de la nécropole),1944-06-15,Armand ISRAEL,"Tué au combat, seconde bataille de Saint-Nizier",Maitron — notice ISRAEL Armand
+Saint-Nizier-du-Moucherotte,Charvet (secteur de la nécropole),1944-06-15,Charles RICHARD,"Tué au combat, seconde bataille de Saint-Nizier",Maitron — notice RICHARD Charles
+Saint-Nizier-du-Moucherotte,Charvet (secteur de la nécropole),1944-06-15,Alphonse THOMAS,"Tué au combat, seconde bataille de Saint-Nizier",Maitron — notice THOMAS Alphonse
+Saint-Nizier-du-Moucherotte,Charvet (secteur de la nécropole),1944-06-15,Jacques BONNORONT,"Tué au combat par un obus de mortier, seconde bataille de Saint-Nizier",Maitron — notice BONNORONT Jacques
+Saint-Nizier-du-Moucherotte,Rochetière,1944-06-15,Jean MASSELOT,"Tué au combat, seconde bataille de Saint-Nizier",Maitron — notice MASSELOT Jean
+Saint-Nizier-du-Moucherotte,Village et environs (lieu précis non situé),1944-06-16,Auguste CALLIN,Victime civile — cultivateur tué après la prise du village,Maitron — notice CALLIN Auguste (décès enregistré à Villard-de-Lans le 17 juin ; absent de la page du lieu)
+Villard-de-Lans,Village,1944-06-10,Noël ALLÉGRET,Tué en action (combat) en arrêtant un agent de la Gestapo,Maitron — notice ALLÉGRET Noël (lieu exact à préciser)
+Villard-de-Lans,Village,1944-07-26,Raymond BONJEAN,"Mort de ses blessures ; blessé la veille ou le jour même à La Chapelle-en-Vercors, combat non précisé",Maitron — notice BONJEAN Raymond (lieu et date de la blessure à vérifier)
+Villard-de-Lans,Valchevrière,1944-07-23,Abel CHABAL,Tué au combat de Valchevrière,Maitron — notice CHABAL Abel
+Villard-de-Lans,Valchevrière,1944-07-23,Salomon Freddy PASSY,Tué au combat de Valchevrière,Maitron — notice PASSY Salomon
+Villard-de-Lans,Valchevrière,1944-07-23,Raoul PALME,Tué au combat de Valchevrière,Maitron — notice PALME Raoul
+Villard-de-Lans,Valchevrière,1944-07-23,Robert PERRIN,Tué au combat de Valchevrière,Maitron — notice PERRIN Robert
+Villard-de-Lans,Valchevrière,1944-07-23,Jacques RENOUX,Tué au combat de Valchevrière,Maitron — notice RENOUX Jacques
+Villard-de-Lans,Valchevrière,1944-07-23,Camille VINCENDON,"Tué au combat de Valchevrière, ou pris puis exécuté",Maitron — notice VINCENDON Pierre (circonstances à vérifier)
+Villard-de-Lans,Valchevrière,1944-07-23,Auguste MULHEIM,"Mortellement blessé au combat de Valchevrière, mort le jour même à Rencurel",Maitron — notice MULHEIM Auguste
+Villard-de-Lans,Fenat,1944-07-31,Aimé BATHELOT,Fait prisonnier puis exécuté,Maitron — notice BATHELOT Marcel
+Villard-de-Lans,Fenat,1944-07-31,Léon GAUTHIER,Fait prisonnier puis exécuté,Maitron — notice GAUTHIER Léon
+Villard-de-Lans,Fenat,1944-07-31,Henri MAGNAT,Fait prisonnier puis exécuté,Maitron — notice MAGNAT Henri
+Villard-de-Lans,Croix des Glovettes,1944-08-01,Léa BLAIN,Tuée au combat face à une patrouille allemande,Maitron — notice BLAIN Léa
+Villard-de-Lans,Croix des Glovettes,1944-08-01,Rémy LIFSCHITZ,Tué au combat face à une patrouille allemande,Maitron — notice LIFSCHITZ Rémy
+Villard-de-Lans,Fenat,1944-08-05,Jacques CARMINATI,Fait prisonnier puis exécuté,Maitron — notice CARMINATI Jacques
+Villard-de-Lans,Fenat,1944-08-05,Louis RONZA-PASCAL,Fait prisonnier puis exécuté,Maitron — notice RONZA-PASCAL Louis
+Villard-de-Lans,La Bessia,1944-08-06,Vicente TORRES MOLLA,Fait prisonnier puis exécuté,Maitron — notice TORRES MOLLA Vicente
+Chichilianne,Pas de l'Aiguille,1944-07-22,Albert ALGOUD,"Berger, agent de liaison, abattu pendant le combat, peut-être achevé",Maitron — notice ALGOUD Albert (circonstances à vérifier)
+Chichilianne,Pas de l'Aiguille,1944-07-22,André GUIGUES,Tué au combat du Pas de l'Aiguille,Maitron — notice GUIGUES André
+Chichilianne,Pas de l'Aiguille,1944-07-22,Martial KAUFFMANN,Tué au combat du Pas de l'Aiguille,Maitron — notice KAUFFMANN Martial
+Chichilianne,Pas de l'Aiguille,1944-07-23,Gilbert GALLAND,Tué au combat du Pas de l'Aiguille,Maitron — notice GALLAND Gilbert
+Chichilianne,Pas de l'Aiguille,1944-07-23,René SIMIAND,Tué au combat du Pas de l'Aiguille,"Maitron — notice SIMIAND René (l'en-tête de la notice donne le 22, le récit et la page du lieu le 23)"
+Chichilianne,Pas de l'Aiguille,1944-07-23,Xavier BOUCARD,"Grièvement blessé au combat, s'est donné la mort pour ne pas être pris","Maitron — notice BOUCARD Xavier (l'en-tête de la notice donne le 22, la page du lieu le 23)"
+Chichilianne,Pas de l'Aiguille,1944-07-23,Jean MOSCONE,"Grièvement blessé au combat, s'est donné la mort pour ne pas être pris",Maitron — notice MOSCONE Jean
+Chichilianne,Pas de l'Aiguille,1944-07-23,Gaston NICOLAS,"Grièvement blessé au combat, s'est donné la mort pour ne pas être pris",Maitron — notice NICOLAS Gaston
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Jean ALLOUARD,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice ALLOUARD Jean Louis
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Pierre BÈNEVÈNE,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice BÈNEVÈNE Pierre
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Aimé BOUVET,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice BOUVET Aimé
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,René CHABERT,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice CHABERT René
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Jules FONTANABONA,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice FONTANABONA Jules
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Nello FONTANABONA,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice FONTANABONA Nello
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Roger REVOL,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice REVOL Roger
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Robert ROCHAS,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice ROCHAS Robert
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Fernand ROME,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice ROME Fernand
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,René BAYOUD,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet (résistant AS),Maitron — notice BAYOUD René
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Paul MORIN,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet (résistant AS),Maitron — notice MORIN Paul
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Léopold ROLLAND,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet (résistant AS),Maitron — notice ROLLAND Léopold
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Maurice ROLLAND,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet (résistant AS),Maitron — notice ROLLAND Maurice
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Georges BOREL,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet,Maitron — notice BOREL Georges
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Philippe SAINT-ANDRÉ,"Instituteur, résistant, pris en otage et fusillé dans la nuit du 25 au 26 juillet",Maitron — notice SAINT-ANDRÉ Philippe
+La Chapelle-en-Vercors,Cour de la ferme Albert (mur des Fusillés),1944-07-26,Stanislas SITARZ,Pris en otage au village et fusillé dans la nuit du 25 au 26 juillet (résistant FFI),Maitron — notice SITARZ Stanislas
+La Chapelle-en-Vercors,Village et environs (lieu précis non situé),1944-07-25,Marcel BERNARD,"Victime civile — 13 ans, tué lors du sac du village",Maitron — notice BERNARD Marcel
+La Chapelle-en-Vercors,Village et environs (lieu précis non situé),1944-07-25,Eugénie GONNE,Victime civile — tuée lors du sac du village,Maitron — notice GONNE Eugénie
+La Chapelle-en-Vercors,Village et environs (lieu précis non situé),1944-07-25,Ernest MAGNAN,Victime civile — tué lors du sac du village,Maitron — notice MAGNAN Ernest (prénommé Henri sur la page du lieu)
+La Chapelle-en-Vercors,Village et environs (lieu précis non situé),1944-07-25,Marie-Louise ROCHAS,Victime civile — tuée lors du sac du village,Maitron — notice ROCHAS Marie-Louise
+La Chapelle-en-Vercors,Village et environs (lieu précis non situé),1944-07-25,Paul BOREL,"Victime civile — 84 ans, tué lors du sac du village","Maitron — notice BOREL Paul (peut-être la même personne qu'Hippolyte BOREL, à vérifier)"
+La Chapelle-en-Vercors,Village et environs (lieu précis non situé),1944-07-25,Noël BLANC,"Résistant AS, arrêté puis fusillé",Maitron — notice BLANC Noël
+La Chapelle-en-Vercors,Village et environs (lieu précis non situé),1944-07-26,François SACONI,"Résistant FFI, exécuté sommairement",Maitron — notice SACONI François (absent de la page du lieu)
+La Chapelle-en-Vercors,Les Bernards (route du village),1944-07-25,Hippolyte BOREL,"Victime civile — 84 ans, abattu sur le chemin du rassemblement",Maitron — notice BOREL Hippolyte
+La Chapelle-en-Vercors,La Franconnière (route du village),1944-07-25,Régis BERNARD,"Victime civile — 71 ans, abattu sur le chemin du rassemblement",Maitron — notice BERNARD Régis
+La Chapelle-en-Vercors,Hameau du Canard,1944-07-24,Attilio ALLOIS,Tué au combat du hameau du Canard (résistant AS),Maitron — notice ALLOIS Attilio (absent de la page du lieu)
+La Chapelle-en-Vercors,Hameau du Canard,1944-07-25,Léon MATHIEU,Victime civile — abattu devant sa maison en feu,Maitron — notice MATHIEU Léon
+La Chapelle-en-Vercors,Ferme des Griffes,1944-07-25,Aimé MICHEL,"Résistant, arrêté puis fusillé à la ferme des Griffes",Maitron — notice MICHEL Aimé
+La Chapelle-en-Vercors,Ferme des Griffes,1944-07-25,Léon MICHEL,"Résistant, arrêté puis fusillé à la ferme des Griffes",Maitron — notice MICHEL Léon
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Guy CRETENET,"Blessé de l'hôpital du maquis, repris en tentant de fuir et exécuté",Maitron — notice CRETENET Guy
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Maurice LIOZON,"Blessé de l'hôpital du maquis, repris en tentant de fuir et exécuté",Maitron — notice LIOZON Maurice
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Armand ROSENTHAL,"Médecin du maquis, abattu près de la grotte",Maitron — notice ROSENTHAL Armand
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Marcel AMATHIEU,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice AMATHIEU Marcel
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Marcel BAHR,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice BAHR Marcel
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,René CADILLAC,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice CADILLAC René
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,André CHARRAS,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice CHARRAS André
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Jean EYMARD,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice EYMARD Jean
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Roger FENEYROL,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice FENEYROL Roger
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Roland GUERRY,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice GUÉRY ou GUERRY Roland
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Charles JEAN,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice JEAN Charles
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Jean JULLIEN,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice JULLIEN Jean
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Gabriel MOULIN,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice MOULIN Gabriel
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Georges ROCH,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice ROCH Georges
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Jean ROUHAUD,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice ROUHAUD Jean
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Paul WALPERSWYLER,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice WALPERSWYLER Paul
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Julien LOCATELLI,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice LOCATELLI Julien (prénommé Joseph sur la page du lieu)
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Roland FAURE,"Blessé de l'hôpital du maquis, achevé sur son brancard près de la grotte",Maitron — notice FAURE Roland (absent de la page du lieu ; aussi écrit Guy FAURE-ROLLAND)
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-24,Pierre MALLEIN,"Blessé au combat, mort à l'hôpital de la grotte","Maitron — notice MALLEIN Pierre (ou fusillé à Saint-Martin-en-Vercors, à vérifier ; absent de la page du lieu)"
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-25,Edmond RICORDEAU,"Résistant AS, mort de ses blessures de combat à l'hôpital de la grotte",Maitron — notice RICORDEAU Edmond (absent de la page du lieu)
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-25,André BOURCEREAU,"Blessé au combat de Saint-Nizier, mort à l'hôpital de la grotte","Maitron — notice BOURCEREAU André (ou fusillé à Rousset, à vérifier ; absent de la page du lieu)"
+Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Henri MUROT,"Résistant AS, mort de ses blessures de combat à l'hôpital de la grotte, peu avant l'arrivée des Allemands",Maitron — notice MUROT Henri (absent de la page du lieu)
+Saint-Agnan-en-Vercors,Route de Rousset,1944-07-27,Abdesselem BEN AHMED,"Blessé emmené de la grotte, tué en chemin","Maitron — notice BEN AHMED Abdesselem (la page du lieu dit pendu, la notice frappé à coups de crosse)"
+Saint-Agnan-en-Vercors,Pont des Oules (Rousset),1944-07-28,Albert BAIGNEUX,"Blessé emmené de la grotte, contraint de creuser sa tombe puis fusillé",Maitron — notice BAIGNEUX Albert
+Saint-Agnan-en-Vercors,Pont des Oules (Rousset),1944-07-28,Francis BILLON,"Blessé emmené de la grotte, contraint de creuser sa tombe puis fusillé",Maitron — notice BILLON Francis
+Saint-Agnan-en-Vercors,Pont des Oules (Rousset),1944-07-28,René BOURGUND,"Blessé emmené de la grotte, contraint de creuser sa tombe puis fusillé",Maitron — notice BOURGUND René
+Saint-Agnan-en-Vercors,Pont des Oules (Rousset),1944-07-28,Fernand DELVALLE,"Blessé emmené de la grotte, contraint de creuser sa tombe puis fusillé",Maitron — notice DELVALLE Fernand
+Saint-Agnan-en-Vercors,Pont des Oules (Rousset),1944-07-28,Édouard HERVÉ,"Blessé emmené de la grotte, contraint de creuser sa tombe puis fusillé (gendarme)",Maitron — notice HERVÉ Édouard
+Saint-Agnan-en-Vercors,Pont des Oules (Rousset),1944-07-28,Vittorio MARINUCCI,"Blessé emmené de la grotte, contraint de creuser sa tombe puis fusillé",Maitron — notice MARINUCCI Vittorio
+Saint-Agnan-en-Vercors,Pont des Oules (Rousset),1944-07-28,Georges ROBERT,"Blessé emmené de la grotte, contraint de creuser sa tombe puis fusillé",Maitron — notice ROBERT Georges
+Saint-Agnan-en-Vercors,Pont des Oules (Rousset),1944-07-28,Inconnu (Pont des Oules),"Blessé emmené de la grotte, contraint de creuser sa tombe puis fusillé","Maitron — Saint-Agnan-en-Vercors, la grotte de la Luire, 27 juillet 1944 (nommé seulement comme « Inconnu » ; peut-être l'inconnu d'une notice datée du 27)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Maurice EBRAN,Tué au combat lors de l'assaut des planeurs allemands,"Maitron — notice EBRAN Maurice (une seconde notice, « EBRAM Maurice », semble désigner la même personne)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Henri CZARNECKI,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice CZARNECKI Henryk
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Gédéon SABLIET,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice SABLIET Gédéon
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,André VERNIER,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice VERNIER André
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marcel THUAIRE,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice THUAIRE Marcel
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Henri SENO,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice SENO Henri
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Joseph ROLLAND,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice ROLLAND Joseph
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Francesco RIZZON,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice RIZZON Francesco
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Charles PHILIBERT,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice PHILIBERT Charles
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Émile PEYSSON,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice PEYSSON Émile
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Julien PERNOD,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice PERNOD Julien
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Serge DE NARDI,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice NARDI (DE) Serge
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Georges MAGNAT,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice MAGNAT Georges
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Didier KLÉBER,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice KLÉBER Didier
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Henri GRIMAUD,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice GRIMAUD Henri
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Paul BRUN-ROUDIER,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice BRUN-ROUDIER Paul
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Hector ALBUS,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice ALBUS Hector
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Pierre ALBERTO,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice ALBERTO Pierre
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Henri LEFEBVRE,Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice LEFEBVRE Henri
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Antonio SORANZO (père),Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice SORANZO Antoine
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Antonio SORANZO (fils),Tué au combat lors de l'assaut des planeurs allemands,Maitron — notice SORANZO Antonio
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,François GOMBOS,Tué au combat devant le poste de commandement du C 12,Maitron — notice GOMBOS François
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Jacques DESCOUR (« La Flèche »),"Tué au combat en gagnant une mitrailleuse, près de l'actuelle nécropole",Maitron — notice DESCOUR Jacques
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Bruno PEROTTO,"Tué au combat, ou exécuté",Maitron — notice PEROTTO Bruno (circonstances à vérifier)
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Léon PRÉCIGOUX,Tué au combat à La Mure lors de l'assaut des planeurs,Maitron — notice PRÉCIGOUX Léon
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,François PEPIAK,Tué au combat à La Mure lors de l'assaut des planeurs,Maitron — notice PEPIAK François
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Jean PEPIAK,Tué au combat à La Mure lors de l'assaut des planeurs,Maitron — notice PEPIAK Jean
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Henri FUSILLIER,Tué au combat à La Mure lors de l'assaut des planeurs,Maitron — notice FUSILLIER Henri
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Raymond ANNE,Tué au combat à La Mure lors de l'assaut des planeurs,Maitron — notice ANNE Raymond
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Ernest PALEMON,Tué au combat à La Mure lors de l'assaut des planeurs,Maitron — notice PALEMON Ernest
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Louis BOLZON,Porté disparu au combat à La Mure,Maitron — notice BOLZON Louis
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-23,Désiré PHILIPPE,"Lieutenant du 11e cuirassiers, mort au combat",Maitron — notice PHILIPPE Désiré (son peloton était à La Mure le 21 ; date à vérifier)
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-23,Charles PENEL,Tué au combat à La Mure,Maitron — notice PENEL Charles
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Alexandre ROLLAND,Résistant exécuté le jour de l'assaut,Maitron — notice ROLLAND Alexandre
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Henri PÉRONNARD,Résistant exécuté le jour de l'assaut,Maitron — notice PÉRONNARD Henri
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Battista PERINETTI,Résistant exécuté le jour de l'assaut,Maitron — notice PERINETTI Battista
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Albert BONNET,"Résistant AS, fait prisonnier puis exécuté",Maitron — notice BONNET Albert
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Pierre HAEZEBROUCK,"Résistant blessé, puis achevé",Maitron — notice HAEZEBROUCK Pierre
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Ange RICCI,"Résistant FFI, supplicié et pendu",Maitron — notice RICCI Ange
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Enzo MAGINI,Résistant exécuté à La Mure,Maitron — notice MAGINI Enzo
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Rodolphe NEY,Résistant supplicié et tué à La Mure,Maitron — notice NEY Rodolphe
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Charles FOURNET,"Résistant FFI, supplicié et pendu à La Mure",Maitron — notice FOURNET Charles
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Aimé PROST-ROMAND,"Résistant, brûlé vif dans le four où il s'était réfugié",Maitron — notice PROST-ROMAND Aimé
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Gilbert BARNIER,"Résistant, brûlé vif dans le four où il s'était réfugié",Maitron — notice BARNIER Gilbert
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Georges CASSOU,"Résistant, brûlé vif dans le four où il s'était réfugié",Maitron — notice CASSOU Georges
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Roger DARIER,"Résistant, brûlé vif dans le four où il s'était réfugié",Maitron — notice DARIER Roger
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Georges DELINGIER,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice DELINGIER Yerzy
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Henri DELAS,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice DELAS Henri
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Joseph ZGLINICKI,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice ZGLINICKI Joseph
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Jean VARROD,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice VARROD Jean
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marius SATRE-BUISSON,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice SATRE-BUISSON Marius
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Albert ROSSETTO CASSEL,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice ROSSETTO CASSEL Albert
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Charles PICOLETTO,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice PICOLETTO Charles
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Alphonse PERRIARD,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice PERRIARD Alphonse
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Antoine PÉREZ,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice PÉREZ Antoine
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Maurice NUSBAUM,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice NUSBAUM Maurice
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Witold NOVACK (ou NOWACK),"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice NOVACK ou NOWACK Witold
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,André MILLAT-CARUS,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice MILLAT-CARUS André
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marius MASSERAND,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice MASSERAND Marius
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Eugéniusz LUKOMSKI,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice LUKOMSKI Eugéniusz
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,André GUILLET,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice GUILLET André
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Léon FAURE,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice FAURE Léon
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Aimé DUBOURG,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice DUBOURG Aimé
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marcel MAGNAT,"Résistant porté disparu lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice MAGNAT Marcel
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marcel BALLAND,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice BALLAND Marcel (le 21 ou le 23 juillet)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Désiré CARON,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)","Maitron — notice CARON Désiré (l'en-tête de la notice donne le 29 juillet, le récit le 21)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,François BLANC,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice BLANC François
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,André PUPIN,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice PUPIN André
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,André PENNACHIO,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice PENNACHIO André
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Séraphin MARCHANDET,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice MARCHANDET Séraphin
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Marcel JUBAN,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice JUBAN Marcel
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Marcel FOURNET,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice FOURNET Marcel
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,André FORNELLI,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice FORNELLI André
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Philippe DONAT,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice DONAT Philippe
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Antoine MAURRAS,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice MAURRAS Antoine
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,André BUISSON,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice BUISSON André (aussi écrit BOUISSON)
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Maurice PITON,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice PITON Maurice (lieu probable selon la notice)
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,François PATÈNE,"Résistant tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice PATÈNE François (ou au col de Saint-Alexis)
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Ahmed (ou Mohamed) BEN OUADOUDI,"Résistant, sentinelle à la ferme Algoud, tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice OUADOUDI Ahmed
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Harold ANDERSON,"Résistant, sentinelle à la ferme Algoud, tué lors de l'assaut (combat ou exécution, non précisé)",Maitron — notice ANDERSON Harold
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-24,Antoine CASSESE,Maquisard AS abattu à La Mure,Maitron — notice CASSESE Antoine
+Vassieux-en-Vercors,Col de Lachau,1944-07-31,Marion BOULAY,"Résistant blessé, sorti de la grotte de la Luire avant sa prise, puis tué","Maitron — notice BOULAY Marion (ou le 2 août à Bouvante, à vérifier)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-25,Andrée BLANC née PLONQUET,"Victime civile — blessée le 21 juillet, morte quatre jours plus tard","Maitron — notice BLANC Andrée (deux notices pour la même personne, l'autre donne le 21)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-31,Arlette BLANC,"Victime civile — 12 ans, blessée le 21 juillet, retrouvée dans les ruines, morte dix jours plus tard",Maitron — notice BLANC Arlette
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Jacqueline BLANC,"Victime civile — 7 ans, tuée avec sa famille",Maitron — notice BLANC Jacqueline
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Danielle BLANC,"Victime civile — 4 ans, tuée avec sa famille",Maitron — notice BLANC Danielle
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Maurice BLANC,"Victime civile — 18 mois, tué avec sa famille",Maitron — notice BLANC Maurice
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Martine BLANC,Victime civile — tuée par les troupes allemandes,Maitron — notice BLANC Martine
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Suzanne BLANC,Victime civile — tuée par les troupes allemandes,Maitron — notice BLANC Suzanne
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Joséphine BLANC née EMERY,Victime civile — tuée par les troupes allemandes,Maitron — notice BLANC Joséphine
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Lucie CHACHAT née EMERY,Victime civile — tuée par les troupes allemandes,"Maitron — notice CHACHAT Reine, Lucie (la notice « EMERY Lucie » semble désigner la même personne)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marie Adèle BERTHET née EMERY,Victime civile — tuée par les troupes allemandes,"Maitron — notice BERTHET Marie, Adèle"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marie Célina BONTOUX née TESTON,Victime civile — tuée par les troupes allemandes,"Maitron — notice BONTOUX Marie, Célina"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marie-Louise BONTOUX née FREL,Victime civile — tuée par les troupes allemandes,Maitron — notice BONTOUX Marie-Louise (la notice « FREL Marie » semble désigner la même personne)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Isabelle JOSSEAUD née GAUTHIER,Victime civile — tuée par les troupes allemandes,Maitron — notice JOSSEAUD Isabelle (la notice « GAUTHIER Marie ou Isabelle » semble désigner la même personne)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marie BÉGUIN née MOULIN,Victime civile — tuée par les troupes allemandes,Maitron — notice BÉGUIN Marie (la notice « MOULIN Marie » semble désigner la même personne)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Evelina ARCHINARD,Victime civile — tuée par les troupes allemandes,"Maitron — notice ARCHINARD Evelina (semble être la mère d'Évelyne REVOL, tuée le 22 ou le 24 juillet ; date et lieu à vérifier)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Louise FERMOND née SIBEUD,Victime civile — tuée par les troupes allemandes,Maitron — notice FERMOND Louise
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Firmin BLANC,Victime civile — tué par les troupes allemandes,"Maitron — notice BLANC Pierre, Antoine, Firmin"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Pierre BONTOUX,Victime civile — tué par les troupes allemandes,Maitron — notice BONTOUX Pierre
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Martial BERTHET,Victime civile — tué par les troupes allemandes,Maitron — notice BERTHET Martial
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Paul BARNARIE,Victime civile — tué par les troupes allemandes,Maitron — notice BARNARIE Paul
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Auguste (ou Marius) CHICHILIANE,Victime civile — tué par les troupes allemandes,Maitron — notice CHICHILIANE Auguste
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Paul GRIMAUD,Victime civile — tué par les troupes allemandes,Maitron — notice GRIMAUD Paul
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Daniel ROBERT,Victime civile — tué par les troupes allemandes,Maitron — notice ROBERT Daniel
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Alphonse PASCAL,Victime civile — tué par les troupes allemandes,Maitron — notice PASCAL Alphonse
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Armand GAUTHIER,Victime civile — tué par les troupes allemandes,Maitron — notice GAUTHIER Armand
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Martial GARAGNON,Victime civile — tué par les troupes allemandes,Maitron — notice GARAGNON Martial
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Lucien EMERY,Victime civile — tué par les troupes allemandes,Maitron — notice EMERY Lucien
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Victor CASEL,Victime civile — tué par les troupes allemandes,Maitron — notice CASEL Victor
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Roger BERRY,Victime civile — tué par les troupes allemandes,Maitron — notice BERRY Roger (statut civil probable selon la notice)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Paul BELLEZZA,Victime civile — tué par les troupes allemandes,Maitron — notice BELLEZZA Paul (statut civil à vérifier)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Louis BARNARIE,"Victime civile — berger, abattu en gardant son troupeau",Maitron — notice BARNARIE Louis (le 21 ou le 22 juillet)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Yvette BARNARIE née BUREL,Victime civile — tuée par les troupes allemandes,"Maitron — notice BARNARIE Yvette (une seconde notice, « BUREL Yvette », désigne la même personne)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Lysiane BARNARIE,"Victime civile — 19 mois, morte dans l'incendie de la maison","Maitron — notice BARNARIE Marie, Marcel (son père) ; pas de notice à son nom"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Adeline CHICHILIANNE née BÉGUIN,Victime civile — brûlée dans la loge où sa famille avait été enfermée,Maitron — notice CHICHILIANNE Adeline (deux notices pour la même personne)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marie MARTIN née CHICHILIANNE,Victime civile — brûlée dans la loge où sa famille avait été enfermée,Maitron — notice MARTIN Marie
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Pierre Daniel MARTIN,Victime civile — brûlé dans la loge où sa famille avait été enfermée,"Maitron — notice MARTIN Pierre, Daniel"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Paul MARTIN,Victime civile — brûlé dans la loge où sa famille avait été enfermée,"Maitron — notice MARTIN Pierre, Paul"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Fabienne MARTIN née BARNARIE,Victime civile — brûlée dans la loge où sa famille avait été enfermée,Maitron — notice MARTIN Fabienne
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Alice MARTIN,"Victime civile — 16 ans, brûlée dans la loge où sa famille avait été enfermée",Maitron — notice MARTIN Alice
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marie Anaïs MORIN née JAVELAS,Victime civile — tuée sur la route du col de Rousset,Maitron — notice MORIN Marie Anaïs
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Adeline BONTOUX née REVOL,Victime civile — tuée avec son mari et sa fille,Maitron — notice BONTOUX Adeline (21 ou 24 juillet selon les notices de la famille)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Marthe MOTTET née BONTOUX,Victime civile — tuée avec ses parents,Maitron — notice MOTTET Marthe (21 ou 24 juillet selon les notices de la famille)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Joseph BONTOUX,Victime civile — tué avec sa femme et sa fille,Maitron — notice BONTOUX Joseph (21 ou 24 juillet selon les notices de la famille)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Aline BONTOUX née BELLIER,Victime civile — tuée dans l'abri où elle s'était réfugiée,"Maitron — notice BONTOUX Aline (21 juillet dans l'en-tête, 24 dans le récit)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-23,Jules GRIMAUD,Victime civile — tué par les troupes allemandes,Maitron — notice GRIMAUD Jules
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-24,Marius APPAIX,Victime civile — fusillé devant sa mère,Maitron — notice APPAIX Marius
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-24,Pierre REVOL,Victime civile — tué par les troupes allemandes,Maitron — notice REVOL Pierre
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-24,Ernestine REVOL née BONTHOUX,Victime civile — tuée aux Cérisières en protégeant sa mère,Maitron — notice REVOL Ernestine (Cérisières à situer)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-22,Siméon REVOL,Victime civile — tué au quartier des Grangeons,Maitron — notice REVOL Siméon (le 22 ou le 24 juillet ; Grangeons à situer)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-22,Évelyne REVOL née ARCHINARD,Victime civile — tuée au quartier des Grangeons,Maitron — notice REVOL Évelyne (le 22 ou le 24 juillet ; Grangeons à situer)
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-08-12,Charles MOTTET,"Victime civile — revenu chez lui, abattu par une colonne allemande",Maitron — notice MOTTET Charles
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Eugénie ALLARD née LIOTARD,Victime civile — fusillée,Maitron — notice ALLARD Eugénie
+Vassieux-en-Vercors,Les Chaux,1944-07-21,Adèle BERTHET,Victime civile — tuée avec son fils Fabien,Maitron — notice BERTHET Adèle
+Vassieux-en-Vercors,Les Chaux,1944-07-21,Fabien BERTHET,Victime civile — tué avec sa mère Adèle,Maitron — notice BERTHET Fabien
+Vassieux-en-Vercors,Les Chaux,1944-07-21,Paul FERLIN,Victime civile — tué par les troupes allemandes,Maitron — notice FERLIN Paul
+Vassieux-en-Vercors,Les Chaux,1944-07-21,Charles ALLARD,Victime civile — fusillé à sa ferme,Maitron — notice ALLARD Charles
+Vassieux-en-Vercors,Le Château,1944-07-21,Charles BONTOUX,Victime civile — tué par les troupes allemandes,Maitron — notice BONTOUX Charles
+Vassieux-en-Vercors,Le Château,1944-07-21,André BONTOUX,Victime civile — tué par les troupes allemandes,Maitron — notice BONTOUX André
+Vassieux-en-Vercors,Les Granges,1944-07-21,Marie Victoire BLANC née BEC,Victime civile — tuée par les troupes allemandes,"Maitron — notice BLANC Marie, Victoire"
+Vassieux-en-Vercors,Les Chapotiers,1944-07-21,Firmin ALLARD,"Victime civile — ancien gendarme, emmené aux Chapotiers et abattu",Maitron — notice ALLARD Firmin
+Vassieux-en-Vercors,Les Chapotiers,1944-07-24,Alfred FERMOND,Victime civile — abattu devant sa porte,Maitron — notice FERMOND Alfred
+Vassieux-en-Vercors,Les Chapotiers,1944-07-24,Georges FERMOND,"Victime civile — infirme, mort dans l'incendie de la maison",Maitron — notice FERMOND Georges
+Vassieux-en-Vercors,Les Chapotiers,1944-07-21,Marie Virginie MORIN née GAUTHIER,Victime civile — morte dans l'incendie de la maison Fermond,"Maitron — notice MORIN Marie, Virginie (morte avec Georges Fermond, dont la notice donne le 24)"
+Vassieux-en-Vercors,Hameau de La Mure,1944-07-21,Adrienne FERMOND née FERMOND,Victime civile — tuée chez elle,Maitron — notice FERMOND Adrienne
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 1 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 1, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 2 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 2, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 3 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 3, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 4 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 4, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 5 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 5, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 6 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 6, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 7 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 7, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 8 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 8, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 9 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 9, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 10 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 10, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 11 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 11, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 12 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 12, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 13 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 13, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 14 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 14, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 15 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 15, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 16 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 16, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 17 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 17, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 18 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 18, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 19 (Vassieux),"Victime non identifiée, circonstances inconnues","Maitron — notice INCONNU 19, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 20 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 20, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 21 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 21, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 22 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 22, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 23 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 23, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 24 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 24, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 25 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 25, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 26 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 26, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 27 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 27, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 28 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 28, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 29 (Vassieux),Victime civile non identifiée,"Maitron — notice INCONNU 29, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 30 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 30, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 31 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 31, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 32 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 32, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 33 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 33, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 34 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 34, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 35 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 35, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-21,Inconnu n° 36 (Vassieux),"Victime non identifiée, peut-être civile","Maitron — notice INCONNU 36, Vassieux-en-Vercors (peut correspondre à une personne portée disparue)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-04-23,Paul MIALLY,"Résistant de la SAP, arrêté par la Milice à Upie puis fusillé par les miliciens",Maitron — notice MIALLY Paul
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-04-23,André DOUCIN,"Résistant (Combat, ORA), arrêté par la Milice, torturé puis exécuté",Maitron — notice DOUCIN André
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-04-23,Casimir ÉZINGEARD,"Facteur d'Omblèze, agent de liaison du maquis, exécuté par la Milice",Maitron — notice ÉZINGEARD Casimir
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-11,Roger TERVILLE,"Résistant de l'Armée secrète porté disparu, circonstances inconnues","Maitron — notice TERVILLE Roger, Pierre (date d'après une mention de l'acte de naissance)"
+Vassieux-en-Vercors,Village et environs (lieu précis non situé),1944-07-13,Marcel BARNARIE,Victime civile — tué par la première bombe lors du bombardement du village,"Maitron — notice BARNARIE Marie, Marcel"
+`;
 </script>
 </body>
 </html>
