@@ -6,6 +6,7 @@
 <meta name="description" content="Carte interactive historique de la Romanche et l'Oisans en août 1944 (Isère) — mémoire des victimes de la répression nazie." />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
@@ -84,6 +85,28 @@
   .pp-gm{display:inline-block;margin-top:9px;font-size:12px;background:#3a3531;color:#fff;text-decoration:none;padding:5px 11px;border-radius:6px}
   .pp-gm:hover{background:#2b2622}
   .leaflet-container a.pp-gm{color:#fff}
+  /* Couche « Organisations de la Résistance » : losanges, regroupés de loin */
+  .res-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 10px 9px;margin:-8px 0 16px}
+  .res-box.off .rb-body{display:none}
+  .rb-t{font-size:10.5px;color:var(--muted);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{font:inherit;font-size:12px;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:2px 9px;cursor:pointer;background:#fff;display:inline-flex;align-items:center;gap:6px;user-select:none}
+  .chip:hover{border-color:#c9c0b2}
+  .chip.sel{background:#efe9df;border-color:#b9ad9c;font-weight:600}
+  .chip.off{opacity:.38}
+  .lz{width:9px;height:9px;transform:rotate(45deg);border-radius:1.5px;flex:none}
+  .lg .lz{width:11px;height:11px;margin:0 1px}
+  .rz-w{position:relative;width:22px;height:22px}
+  .rz{position:absolute;left:3px;top:3px;width:16px;height:16px;transform:rotate(45deg);border:2px solid #fff;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .rz.ind{border-style:dashed}
+  .rz-n{position:absolute;left:15px;top:-7px;background:#fff;color:#2b2622;font:700 10px/14px "Source Sans 3",sans-serif;border-radius:7px;padding:0 4px;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .rz-cl{width:30px;height:30px;transform:rotate(45deg);background:#4a4038;border:2px solid #fff;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+  .rz-cl span{transform:rotate(-45deg);color:#fff;font:700 12px "Source Sans 3",sans-serif}
+  .rs-list{max-height:330px;overflow:auto;margin-top:2px}
+  .rs-e{border-top:1px solid #eee7dc;padding:7px 0 6px}
+  .rs-e:first-child{border-top:none;padding-top:2px}
+  .rs-org{font-size:13px;font-weight:600;line-height:1.25;margin:3px 0 2px}
+  .rs-ind{font-size:11px;color:#a8650a;font-style:italic}
   .toggle{display:none;position:absolute;z-index:1000;top:12px;left:12px;background:#fff;border:1px solid var(--line);border-radius:8px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
   @media(max-width:760px){
     #sidebar{position:absolute;z-index:1001;height:100%;transform:translateX(-100%);transition:transform .25s;box-shadow:4px 0 18px rgba(0,0,0,.18)}
@@ -106,6 +129,7 @@
     </div>
     <div class="side-scroll">
       <div class="legend" id="legend"></div>
+      <div id="resist"></div>
       <div class="tools">
         <select id="communeSelect"><option value="">— Toutes les communes —</option></select>
         <button class="btn-all" id="seeAll">Tout voir</button>
@@ -113,7 +137,7 @@
       <div id="list"></div>
     </div>
     <div class="side-foot" id="foot">
-      Cliquez un lieu pour le situer. Données : <code>data/victimes.csv</code>.
+      Cliquez un lieu pour le situer. Données : <code>data/victimes.csv</code> et <code>data/resistance_dauphine_1940_1944.csv</code>.
     </div>
   </aside>
   <div id="mapwrap">
@@ -134,6 +158,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 const CATS={
   executions:{label:'Exécutions',color:'#9e2a23',sym:'cross'},
@@ -154,6 +179,30 @@ function fmtDate(d){if(!d)return '';const dt=new Date(d);return isNaN(dt)?d:dt.t
 
 // Coordonnées des lieux (issues de carte.js), clés normalisées
 const COORDS_RAW={
+ "Ornon_Pont des Oulles":[45.03945,5.97792],
+ "Oulles_Route d'Oulles (RD 221), stèle":[45.0742,5.99279],
+ "Villard-Reculas_Combe Croze":[45.10407,6.03568],
+ "La Mure_Colline du Calvaire (près du cimetière)":[44.90909,5.7878],
+ "La Mure_Pré-Sabot":[44.907,5.793],
+ "La Mure_Place Pérouzat (aujourd'hui place Yves-Turc)":[44.90633,5.78584],
+ "La Motte-d'Aveillans_Chazeau et Cruzarot":[44.9567,5.7506],
+ "La Motte-Saint-Martin_Hameau de Raccord":[44.92477,5.71891],
+ "Laffrey_Sortie du village":[45.02476,5.77353],
+ "Laffrey_RN 85, en direction de Vizille":[45.02998,5.77126],
+ "Prunières_Village":[44.89355,5.7627],
+ "Siévoz_Bas-Siévoz (maison familiale)":[44.90304,5.83801],
+ "Lavaldens_Hameau de Moulin-Vieux":[45.01044,5.88319],
+ "La Valette_Village":[44.94046,5.85309],
+ "Valbonnais_Pont-du-Prêtre":[44.8945,5.8688],
+ "Valbonnais_Les Nicolleaux":[44.90039,5.89993],
+ "Valbonnais_Bois près des Angelas":[44.89055,5.92541],
+ "Valbonnais_Bois autour du village":[44.89988,5.90456],
+ "Entraigues_La Cluse (embuscade)":[44.88284,5.98333],
+ "Les Côtes-de-Corps_Pont du Cardaire":[44.83196,5.91346],
+ "Les Côtes-de-Corps_Pont de Grais (embuscade)":[44.833,5.91689],
+ "Corps_La Traverse":[44.82304,5.95865],
+ "Corps_La Fontane":[44.8106,5.94741],
+ "Chantepérier (Le Périer)_Les Grisards":[44.93534,5.97654],
  "Allemont (Allemond)_Fonderie d'Allemont":[45.1318,6.0395],
  "Allemont (Allemond)_Les Granges (chalet)":[45.137,6.046],
  "Claix_Les Peyrouses":[45.138,5.6675],
@@ -409,6 +458,127 @@ function fitAll(){
   const vis=records.filter(r=>active[r.cat]);
   if(vis.length)map.fitBounds(L.latLngBounds(vis.map(r=>[r.lat,r.lng])).pad(0.2));
 }
+// ===== Couche « Organisations de la Résistance » : data/resistance_dauphine_1940_1944.csv =====
+// Indépendante des victimes : ni leur frise d'août 1944, ni leur légende ne s'y appliquent.
+const FAM={
+  AS:{label:'Armée secrète (AS)',court:'AS',color:'#265896'},
+  Mouvements:{label:'Mouvements',court:'Mouvements',color:'#265896'},
+  FTP:{label:'FTP',court:'FTP',color:'#ad3427'},
+  ORA:{label:'ORA',court:'ORA',color:'#5b6a26'},
+  'Libération':{label:'Libération',court:'Libération',color:'#3a3f46'},
+  'Répression':{label:'Répression allemande',court:'Répression',color:'#1b1b1b'}
+};
+const FAM_ORDER=['AS','Mouvements','FTP','ORA','Libération','Répression'];
+const PERIODES=[
+  {k:'tout',l:'Toutes'},
+  {k:'p1',l:'1940 – 1942',a:'1940-01-01',b:'1942-12-31'},
+  {k:'p2',l:'1943',a:'1943-01-01',b:'1943-12-31'},
+  {k:'p3',l:'1944, jusqu’en juillet',a:'1944-01-01',b:'1944-07-31'},
+  {k:'p4',l:'Août 1944',a:'1944-08-01',b:'1944-08-31'}
+];
+const VUES=[
+  {l:'Maquis de l’Oisans, août 1944',b:[[45.03,5.75],[45.25,6.25]]},
+  {l:'Secteur V et Matheysine',b:[[44.75,5.60],[45.20,6.45]]},
+  {l:'Dauphiné',b:[[44.50,4.80],[45.40,6.60]]}
+];
+const RES={on:true,fam:Object.fromEntries(FAM_ORDER.map(f=>[f,true])),per:'tout',sites:[],cluster:null};
+map.createPane('resPane').style.zIndex=590;   // sous les épingles des victimes, qui restent toujours visibles
+function resKm(a,b){return Math.hypot((a[0]-b[0])*111.2,(a[1]-b[1])*111.2*Math.cos(a[0]*Math.PI/180));}
+function resPeriodeOK(e){const p=PERIODES.find(x=>x.k===RES.per);return !p.a||(e.date_debut<=p.b&&(e.date_fin||e.date_debut)>=p.a);}
+function resVisible(e){return !!RES.fam[e.famille]&&resPeriodeOK(e);}
+function resIcon(site,vis){
+  const fams=FAM_ORDER.filter(f=>vis.some(e=>e.famille===f));
+  const cols=[...new Set(fams.map(f=>FAM[f].color))];
+  const bg=cols.length===1?cols[0]:'conic-gradient('+cols.map((c,i)=>`${c} ${i*100/cols.length}% ${(i+1)*100/cols.length}%`).join(',')+')';
+  const ind=vis.every(e=>e.precision==='zone'||e.precision==='approx');
+  return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11-site.dx,11],popupAnchor:[site.dx,-8],tooltipAnchor:[site.dx,-10],
+    html:`<div class="rz-w"><div class="rz${ind?' ind':''}" style="background:${bg}"></div>${vis.length>1?`<span class="rz-n">${vis.length}</span>`:''}</div>`});
+}
+function resPopup(site){
+  const vis=site.entries.filter(resVisible);
+  const lieux=[...new Set(vis.map(e=>e.lieu_dit).filter(Boolean))].join(' · ');
+  return `<div class="pp-c">${esc(site.titre)}</div>`+(lieux?`<div class="pp-l">${esc(lieux)}</div>`:'')+
+    `<div class="rs-list">`+vis.map(e=>{const f=FAM[e.famille]||{color:'#555',court:e.famille};
+      return `<div class="rs-e"><span class="pp-badge" style="background:${f.color};margin-bottom:0">${esc(f.court)}</span>`+
+        `<div class="rs-org">${esc(e.organisation)}${e.unite?' — '+esc(e.unite):''}</div>`+
+        (e.role?`<div class="pp-row">Rôle : ${esc(e.role)}</div>`:'')+
+        (e.responsable?`<div class="pp-row">Responsable : ${esc(e.responsable)}</div>`:'')+
+        `<div class="pp-row">📅 ${esc(e.periode)}</div>`+
+        (e.precision==='zone'||e.precision==='approx'?`<div class="rs-ind">Emplacement indicatif</div>`:'')+
+        (e.description?`<div class="pp-row" style="margin-top:4px">${esc(e.description)}</div>`:'')+
+        (e.source?`<div class="pp-src">Source : ${esc(e.source)}</div>`:'')+`</div>`;}).join('')+`</div>`+
+    `<a class="pp-gm" href="${gmaps(site.lat,site.lng)}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>`;
+}
+function resRefresh(){
+  if(!RES.cluster) return;
+  RES.cluster.clearLayers();
+  if(!RES.on) return;
+  const show=[];
+  RES.sites.forEach(s=>{const vis=s.entries.filter(resVisible);if(!vis.length)return;s.n=vis.length;s.marker.setIcon(resIcon(s,vis));show.push(s.marker);});
+  RES.cluster.addLayers(show);
+  // compteurs des familles selon la période choisie
+  document.querySelectorAll('#resist [data-fam]').forEach(c=>{const f=c.dataset.fam;
+    const n=RES.sites.reduce((a,s)=>a+s.entries.filter(e=>e.famille===f&&resPeriodeOK(e)).length,0);
+    c.querySelector('.ct').textContent=n;});
+}
+function resBuildBox(nEntries){
+  const box=document.getElementById('resist');box.className='res-box';
+  box.innerHTML=`<div class="lg" id="rs-toggle" style="border:none;padding:6px 0 2px;margin:0"><span class="lz" style="background:conic-gradient(#265896 0 33%,#ad3427 0 66%,#5b6a26 0)"></span>`+
+    `<span class="nm"><b>Organisations de la Résistance</b> (1940-1944)</span><span class="ct">${nEntries}</span></div>`+
+    `<div class="rb-body"><div class="rb-t">Familles</div><div class="chips" id="rs-fam"></div>`+
+    `<div class="rb-t">Période</div><div class="chips" id="rs-per"></div>`+
+    `<div class="rb-t">Vues</div><div class="chips" id="rs-vues"></div></div>`;
+  const t=document.getElementById('rs-toggle');
+  t.onclick=()=>{RES.on=!RES.on;t.classList.toggle('off',!RES.on);box.classList.toggle('off',!RES.on);resRefresh();};
+  const famEl=document.getElementById('rs-fam');
+  FAM_ORDER.forEach(f=>{const c=document.createElement('span');c.className='chip';c.dataset.fam=f;
+    c.innerHTML=`<span class="lz" style="background:${FAM[f].color}"></span>${esc(FAM[f].court)} <span class="ct" style="color:var(--muted);font-size:11px"></span>`;
+    c.onclick=()=>{RES.fam[f]=!RES.fam[f];c.classList.toggle('off',!RES.fam[f]);resRefresh();};famEl.appendChild(c);});
+  const perEl=document.getElementById('rs-per');
+  PERIODES.forEach(p=>{const c=document.createElement('span');c.className='chip'+(p.k===RES.per?' sel':'');c.textContent=p.l;
+    c.onclick=()=>{RES.per=p.k;perEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('sel',x===c));resRefresh();};perEl.appendChild(c);});
+  const vEl=document.getElementById('rs-vues');
+  VUES.forEach(v=>{const c=document.createElement('span');c.className='chip';c.textContent=v.l;
+    c.onclick=()=>{if(!RES.on)t.click();map.fitBounds(v.b);if(window.innerWidth<=760)document.getElementById('sidebar').classList.remove('open');};vEl.appendChild(c);});
+}
+function resBuild(rows){
+  const ok=rows.filter(r=>r.id&&!isNaN(parseFloat(r.lat))&&!isNaN(parseFloat(r.lon)));
+  // 1) Un seul repère par lieu : les lignes à moins de 600 m l'une de l'autre sont réunies
+  const RANG={lieu:0,commune:1,approx:2,zone:3};
+  const sites=[];
+  ok.forEach(r=>{const p=[parseFloat(r.lat),parseFloat(r.lon)];
+    let s=sites.find(x=>x.pts.some(q=>resKm(p,q)<=0.6));
+    if(!s){s={pts:[],entries:[]};sites.push(s);}
+    s.pts.push(p);s.entries.push(r);});
+  // 2) Position du repère : celle de la ligne la plus précise ; décalé s'il tombe sur une épingle des victimes
+  const vict=Object.values(COORDS_RAW).concat(LIEUX_MEMOIRE.map(m=>[m.lat,m.lng]));
+  sites.forEach(s=>{
+    const best=s.entries.map((e,i)=>({e,i})).sort((a,b)=>(RANG[a.e.precision]??9)-(RANG[b.e.precision]??9))[0];
+    [s.lat,s.lng]=s.pts[best.i];
+    s.dx=vict.some(v=>resKm([s.lat,s.lng],v)<0.3)?20:0;
+    s.entries.sort((a,b)=>FAM_ORDER.indexOf(a.famille)-FAM_ORDER.indexOf(b.famille)||a.date_debut.localeCompare(b.date_debut));
+    const communes=[...new Set(s.entries.map(e=>e.commune))];
+    s.titre=communes.join(' / ');
+    s.marker=L.marker([s.lat,s.lng],{pane:'resPane',icon:resIcon(s,s.entries)})
+      .bindPopup(()=>resPopup(s),{maxWidth:330})
+      .bindTooltip(()=>esc(s.titre)+' — '+s.n+' organisation'+(s.n>1?'s':''),{direction:'top'});
+    s.marker.options.nb=()=>s.n;
+  });
+  RES.sites=sites;
+  // 3) Vue de loin : les repères voisins se rassemblent en un seul losange chiffré (un clic pour s'en approcher)
+  RES.cluster=L.markerClusterGroup({clusterPane:'resPane',maxClusterRadius:38,disableClusteringAtZoom:10,showCoverageOnHover:false,spiderfyOnMaxZoom:false,
+    iconCreateFunction:c=>{const n=c.getAllChildMarkers().reduce((a,m)=>a+m.options.nb(),0);
+      return L.divIcon({className:'',iconSize:[34,34],html:`<div class="rz-cl"><span>${n}</span></div>`});}}).addTo(map);
+  resBuildBox(ok.length);
+  resRefresh();
+}
+function loadResistance(){
+  if(location.protocol==='file:') return;
+  Papa.parse('data/resistance_dauphine_1940_1944.csv?cb='+Date.now(),{download:true,header:true,skipEmptyLines:true,
+    complete:({data})=>{if(data&&data.length)resBuild(data);}});
+}
+loadResistance();
+
 document.getElementById('toggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
 
 function loadEmbedded(){processRows(Papa.parse(EMBEDDED_CSV.trim(),{header:true,skipEmptyLines:true}).data);}
@@ -551,7 +721,43 @@ Vizille,Place du château (mitraillage),1944-08-22,Alfred SOUTISON,Victime civil
 Vizille,Place du château (mitraillage),1944-08-22,Auguste MACHOT,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
 Vizille,"Les Rivoirands (lieu-dit, soirée)",1944-08-22,Charles MERCIOL,Victime civile — tué (circonstances exactes inconnues),Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
 Vizille,Place du château (mitraillage),1944-08-22,Henri JOURDAN,Victime civile — tué par tirs,Archives dép. Rhône & Métropole 3808 W 412/416/671/672 ; Calaméo
-`;
+La Mure,Colline du Calvaire (près du cimetière),1944-08-08,François TRISTAN,"Abattu en tentant de s'évader, prisonnier des Allemands (FTPF, dit André Flamand)",Maitron — notice TRISTAN François
+La Mure,Pré-Sabot,1944-08-09,Paul BARET,"Sommairement exécuté, prisonnier des Allemands (FTPF) ; corps retrouvé le 10 août",Maitron — notice BARET Paul
+La Mure,Place Pérouzat (aujourd'hui place Yves-Turc),1944-06-24,Yves TURC,"Victime civile — collégien de 14 ans, abattu par un soldat allemand",Maitron — notice TURC Yves
+La Motte-d'Aveillans,Chazeau et Cruzarot,1944-05-30,Georges RHINS,Abattu en tentant d'échapper à l'arrestation (Armée secrète),Maitron — notice RHINS Georges
+La Motte-d'Aveillans,Chazeau et Cruzarot,1944-05-30,Marcel TELMAT,Abattu en tentant d'échapper à l'arrestation (Armée secrète),Maitron — notice TELMAT Marcel
+La Motte-d'Aveillans,Chazeau et Cruzarot,1944-05-30,René COLONEL-CHAGNARD,Abattu en tentant d'échapper à l'arrestation (Armée secrète),Maitron — notice COLONEL-CHAGNARD René
+La Motte-d'Aveillans,Chazeau et Cruzarot,1944-05-30,Georges DURAND,Abattu en tentant d'échapper à l'arrestation (Armée secrète),Maitron — notice DURAND Georges
+La Motte-Saint-Martin,Hameau de Raccord,1944-05-30,Joseph MANDEL (dit Jacques),"Abattu en tentant de fuir une patrouille allemande (maquis FFI), corps brûlés avec le hameau",Maitron — notice MANDEL Joseph
+La Motte-Saint-Martin,Hameau de Raccord,1944-05-30,Émile MANDEL,"Abattu en tentant de fuir une patrouille allemande (maquis FFI), corps brûlés avec le hameau",Maitron — notice MANDEL Émile
+La Motte-Saint-Martin,Hameau de Raccord,1944-05-30,Eugène STEINER,"Abattu en tentant de fuir une patrouille allemande (maquis FFI), corps brûlés avec le hameau",Maitron — notice STEINER Eugène
+Laffrey,Sortie du village,1944-05-30,Marcel ZIERCHER,Victime civile — exécuté sommairement au bord de la route,Maitron — notice ZIERCHER Marcel
+Laffrey,"RN 85, en direction de Vizille",1944-08-22,Pierre BADIN,Sommairement exécuté par une colonne allemande en retraite (Armée secrète),Maitron — notice BADIN Pierre
+Prunières,Village,1944-06-10,Albert RIVET,Mortellement blessé au combat lors d'un transport d'armes (Armée secrète),Maitron — notice RIVET Albert
+Siévoz,Bas-Siévoz (maison familiale),1944-08-10,Marie-Rose GARNIER,"Victime civile — enfant de 2 ans, blessée la veille par un éclat d'obus allemand",Maitron — notice GARNIER Marie-Rose
+Lavaldens,Hameau de Moulin-Vieux,1944-08-12,Marcel TURC,Sommairement exécuté (Armée secrète),Maitron — notice TURC Marcel
+La Valette,Village,1944-08-24,AHMADOU,"Militaire (2e sapeurs indigènes), tué par éclats d'obus — circonstances du combat à préciser",Maitron — notice AHMADOU
+Valbonnais,Pont-du-Prêtre,1944-08-09,Georges WEIL (dit Vigreux Vaillant),Tué au combat contre une colonne allemande (FTPF),"Maitron — notice WEIL Georges ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Valbonnais,Pont-du-Prêtre,1944-08-09,Séraphin ODDOUX,Tué au combat contre une colonne allemande (Armée secrète),"Maitron — notice ODDOUX Séraphin ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Valbonnais,Pont-du-Prêtre,1944-08-09,Antoine TREUILLE,"Tué au combat en reconnaissance près du pont (officier FFI, venu du Vercors)","Maitron — notice TREUILLE Antoine ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Valbonnais,Pont-du-Prêtre,1944-08-09,NACER BEN ALI,Tué au combat contre une colonne allemande (Armée secrète),"Maitron — notice NACER BEN ALI ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Valbonnais,Pont-du-Prêtre,1944-08-09,Paul DEMESSE,Tué au combat contre une colonne allemande (Armée secrète),"Maitron — notice DEMESSE Paul ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Valbonnais,Les Nicolleaux,1944-08-10,Armand CASU,Torturé puis sommairement exécuté (FTPF),"Maitron — notice CASU Armand ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Valbonnais,Bois près des Angelas,1944-08-11,Leyzor (Léon) KON,Sommairement exécuté (résistant FFI),"Maitron — notice KON Leyzor ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Valbonnais,Bois autour du village,1944-08-11,Fernand TERRAS-BLANC,Victime civile — tué dans le bois où il se cachait,"Maitron — notice TERRAS-BLANC Fernand ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Valbonnais,Bois autour du village,1944-08-11,Paul PICHAND,Victime civile — tué à la grenade dans le bois où il se cachait,"Maitron — notice PICHAND Paul ; Maitron — Valbonnais, du 9 au 11 août 1944"
+Entraigues,La Cluse (embuscade),1944-08-12,Charles MICHALLET,"Tué au combat lors d'une embuscade (groupe franc, Armée secrète)",Maitron — notice MICHALLET Charles
+Les Côtes-de-Corps,Pont du Cardaire,1944-08-20,Georges HUBERSON,Tué au combat contre les Allemands (Armée secrète),"Maitron — notice HUBERSON Georges (décès indiqué à La Salette-Fallavaux, le 20 août, le 21 dans le récit ; le Cardaire est aux Côtes-de-Corps selon l'IGN — à vérifier)"
+Les Côtes-de-Corps,Pont de Grais (embuscade),1944-06-24,Dominique MOUNIER,"Mortellement blessé au combat (embuscade de la compagnie Stéphane, Armée secrète), mort le lendemain à La Mure",Maitron — notice MOUNIER Dominique
+Corps,La Traverse,1944-06-30,Louis MOUSSIER,"Victime civile — tué par des soldats d'un convoi allemand, jour de foire",Maitron — notice MOUSSIER Louis
+Corps,La Fontane,1944-08-21,Jules PERPÉCHON,Victime civile — tué lors de la libération de Corps,Maitron — notice PERPÉCHON Jules
+Chantepérier (Le Périer),Les Grisards,1944-08-11,Mohamed OUSSAS,Tué au combat (groupe du lieutenant Villard),Maitron — notice OUSSAS Mohamed
+Ornon,Pont des Oulles,1944-08-14,Anselmo PASSERA,Probablement exécuté après avoir été fait prisonnier au Pont des Oulles, où maquisards et Allemands s'affrontaient (résistant) ; corps retrouvé le 29 août,Maitron — notice PASSERA Anselmo (date donnée « aux alentours du 15 août » dans le récit)
+Oulles,"Route d'Oulles (RD 221), stèle",1944-08-13,Paolo (Paul) BERNARDINI,"Sommairement exécuté au bord de la route, prisonnier des Allemands (FTPF)",Maitron — notice BERNARDINI Paolo ou Paul
+Oulles,"Route d'Oulles (RD 221), stèle",1944-08-13,Inconnu,"Sommairement exécuté avec Paolo Bernardini, probablement résistant ; jamais identifié","Maitron — notice INCONNU, Oulles (Isère), 13 août 1944"
+Oulles,"Route d'Oulles (RD 221), stèle",1944-08-13,Michel NAKONIECZNY (ou NAKONICKI),Exécuté sommairement (FTPF) ; corps retrouvé le 29 août près d'un sentier en limite d'Ornon,Maitron — notice NAKONIECZNY ou NAKONICKI Michel (emplacement exact non précisé)
+Villard-Reculas,Combe Croze,1944-08-14,Gaston ARNOUX,"Abattu par une patrouille allemande en allant chercher de l'eau (FTPF, groupe évacué de l'hôpital FFI de l'Alpe-d'Huez)",Maitron — notice ARNOUX Gaston
+Villard-Reculas,Combe Croze,1944-08-14,Jean BERLIOUX,"Abattu par une patrouille allemande en allant chercher de l'eau (lycéen de 18 ans, FFI, au service de l'hôpital FFI de l'Alpe-d'Huez)",Maitron — notice BERLIOUX Jean`;
 </script>
 </body>
 </html>
