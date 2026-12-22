@@ -193,7 +193,7 @@ function onglet(k){
   document.querySelector('.ac-corps').scrollTop=0;$('ac-guide').hidden=k==='parcours';
 }
 function ouvrirAccueil(k){onglet(k||'parcours');$('accueil').classList.add('ouvert');$('ac-x').focus();}
-function fermerAccueil(){$('accueil').classList.remove('ouvert');try{sessionStorage.setItem('accueil-vu','1');}catch(e){}}
+function fermerAccueil(){$('accueil').classList.remove('ouvert');}
 
 // Petite carte des secteurs, dessinée avec leurs contours
 function carteSecteurs(){
@@ -258,6 +258,6 @@ function demarrerAccueil(){   // appelé par la carte quand les données sont lu
   $('accueil').onclick=e=>{if(e.target===$('accueil'))fermerAccueil();};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('accueil').classList.contains('ouvert'))fermerAccueil();return;}
     if(PG&&!$('accueil').classList.contains('ouvert')&&!/^(INPUT|SELECT)$/.test(e.target.tagName)&&!e.target.closest('#map')){if(e.key==='ArrowRight'&&PI<PG.etapes.length-1)etape(PI+1);if(e.key==='ArrowLeft'&&PI>0)etape(PI-1);}});
-  const m=location.hash.match(/^#parcours=(.+)$/);let vu=false;try{vu=!!sessionStorage.getItem('accueil-vu');}catch(e){}
-  if(m&&PARCOURS[m[1]])lancer(m[1]);else if(!vu)ouvrirAccueil();
+  const m=location.hash.match(/^#parcours=(.+)$/);
+  if(m&&PARCOURS[m[1]])lancer(m[1]);else ouvrirAccueil();   // la page s'ouvre toujours sur les parcours, sauf lien direct vers l'un d'eux
 }
