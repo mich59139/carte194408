@@ -66,6 +66,7 @@ const PARCOURS={
 // Une étape écrite 'mvt-42' prend sa date, ses responsables, son texte et sa source dans la fiche du même identifiant :
 // corriger la fiche dans data/resistance_dauphine_1940_1944.csv corrige le parcours. Une fiche supprimée disparaît du parcours.
 const TITRES={
+ 'tr-03':"Tréminis, le clan Notre-Dame-des-Maquis",
  'vc-17':"Darbounouse, la réunion des chefs et les premières armes",'vc-18':"La Britière, le centre radio du Vercors",
  'vc-01':"La ferme d'Ambel, premier maquis",'vc-02':"Le Cru, la banderole de Méaudre",'vc-04':"La clairière de Carrette",'vc-05':"Saint-Ange, les jeunes ouvriers de Vizille",'vc-08':"Gros-Martel, le hameau des réfractaires",'vc-03':"Gève, le camp de « chef Robert »",'vc-13':"Le chalet Bélier, les camps se regroupent",'vc-14':"Les tirailleurs et les élèves du Prytanée",'vc-15':"Nève, les jeunes du Diois",
  'mvt-42':"Villard-de-Lans, le premier noyau",'mvt-43':"Méaudre et Autrans",'dp-06':"La ferme d'Ambel",'dp-05':"Méaudre, la réunion du Comité de Libération",
@@ -140,7 +141,7 @@ Object.assign(PARCOURS,{
   {q:"18 août 1944",t:"La seconde embuscade du Banchet",f:'mvt-144',v:[['Saint-Hilaire-de-la-C','Café Laurencin',['1944-08-18']]]},
   {q:"19 août 1944",t:"L'embuscade de Champier",f:'mvt-145',v:[['Champier','Route nationale 85',['1944-08-19']]]},
   {q:"28 et 29 août 1944",t:"Les derniers jours",z:12,v:[['Marcilloles','',['1944-08-28']],['Saint-Barth','',['1944-08-28','1944-08-29']],['Pajay','',['1944-08-29']],['Beaurepaire','Ville',['1944-08-29']]],x:"Des troupes allemandes en retraite traversent la région de Beaurepaire. Un résistant est tué à Pajay et cinq habitants trouvent la mort à Marcilloles, à Saint-Barthélemy et à Beaurepaire."}]},
- matheysine:{groupe:'s',secteur:"Matheysine et Trièves",titre:"Matheysine et Trièves",periode:"1942 à août 1944",etapes:['mvt-38','mvt-40','as5-01','ftp-01',
+ matheysine:{groupe:'s',secteur:"Matheysine et Trièves",titre:"Matheysine et Trièves",periode:"1942 à août 1944",etapes:['mvt-38','mvt-40','as5-01','tr-03','ftp-01',
   {q:"19 octobre 1943",t:"Tréminis, le camp de la Bonce",f:'tr-01',v:[['Tréminis','',['1943-10-19']]]},'ftp-16','ora-01','m5-01','m5-02',
   {q:"8 et 9 août 1944",t:"Le pont du Prêtre",f:'m5-03',v:[['Valbonnais','Pont-du-Pr',['1944-08-09']]]},'br-10']},
  drome:{groupe:'s',secteur:"Drôme",titre:"Drôme",periode:"1941 à août 1944",etapes:['mvt-101','mvt-95','mvt-102','mvt-113','mvt-117','mvt-96','mvt-105','mvt-97','mvt-109','mvt-112','mvt-100','mvt-107','mvt-124','mvt-119','dp-14']},
