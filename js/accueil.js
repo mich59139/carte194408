@@ -66,6 +66,7 @@ const PARCOURS={
 // Une étape écrite 'mvt-42' prend sa date, ses responsables, son texte et sa source dans la fiche du même identifiant :
 // corriger la fiche dans data/resistance_dauphine_1940_1944.csv corrige le parcours. Une fiche supprimée disparaît du parcours.
 const TITRES={
+ 'vc-17':"Darbounouse, la réunion des chefs et les premières armes",'vc-18':"La Britière, le centre radio du Vercors",
  'vc-01':"La ferme d'Ambel, premier maquis",'vc-02':"Le Cru, la banderole de Méaudre",'vc-04':"La clairière de Carrette",'vc-05':"Saint-Ange, les jeunes ouvriers de Vizille",'vc-08':"Gros-Martel, le hameau des réfractaires",'vc-03':"Gève, le camp de « chef Robert »",'vc-13':"Le chalet Bélier, les camps se regroupent",'vc-14':"Les tirailleurs et les élèves du Prytanée",'vc-15':"Nève, les jeunes du Diois",
  'mvt-42':"Villard-de-Lans, le premier noyau",'mvt-43':"Méaudre et Autrans",'dp-06':"La ferme d'Ambel",'dp-05':"Méaudre, la réunion du Comité de Libération",
  'mvt-51':"La Tronche, Henri Battail",'mvt-35':"Allevard, La Marseillaise du 11 novembre",'mvt-33':"Lancey, les papeteries",'mvt-73':"Le Manival, premier camp FTP",'mvt-67':"La Louvière, un des premiers camps",'mvt-50':"La Terrasse, la rive droite",'mvt-58':"Le sanatorium de Saint-Hilaire",'mvt-69':"Le col du Merdaret et la mission « Cantinier »",'mvt-70':"Prabert, la compagnie Stéphane",'mvt-81':"L'assaut du fort Barraux",'mvt-82':"Le Cheylas, le hameau incendié",
@@ -90,13 +91,13 @@ PARCOURS.oisans.titre="Oisans et Romanche";PARCOURS['aout-1944'].titre="L'Oisans
 Object.assign(PARCOURS,{
  vercors:{groupe:'s',secteur:"Vercors",titre:"Vercors, les camps du maquis",periode:"1942 à avril 1944",etapes:['mvt-42','mvt-43','vc-01','vc-02','vc-04','vc-05','vc-08','vc-03',
   {q:"Février à novembre 1943",t:"Vassieux, le camp C6",f:'vc-09',v:[['Vassieux','Hameau de Jossaud',['1943-09-14']]],z:13,x:"Des réfractaires de Saint-Jean-en-Royans, d'abord employés comme bûcherons, logent à la grange de Vauneyre. Le 14 septembre 1943, deux d'entre eux sont mortellement blessés au hameau de Jossaud, face à des soldats italiens qui refusaient de céder leurs armes."},
-  'dp-05',
-  {q:"29 janvier 1944",t:"Malleval, l'assaut du 29 janvier",z:13,f:'vc-16',v:[['Malleval','',['1944-01-29']]],x:"Le groupement de Malleval est lié au commandant Albert Seguin de Reyniès. Il réunit des anciens du 6e bataillon de chasseurs alpins, des déserteurs tchèques et des hommes venus de Chartreuse, où l'abbé Pierre les avait regroupés. Le 29 janvier, les Allemands donnent l'assaut. Des combattants sont tués aux Belles, au Moulin et au pas de Pré-Coquet. Au Fangeat, des prisonniers sont exécutés dans une grange incendiée."},
+  'vc-17','dp-05',
+  {q:"29 janvier 1944",t:"Malleval, l'assaut du 29 janvier",z:13,f:'vc-16',v:[['Malleval','',['1944-01-29']]],x:"Plusieurs groupes se côtoient à Malleval : un camp FTP à la Lia, d'anciens chasseurs alpins liés au commandant Albert Seguin de Reyniès et des réfractaires regroupés par l'abbé Pierre. Un conflit entre chefs vient de les diviser quand les Allemands donnent l'assaut, le 29 janvier. Des combattants sont tués aux Belles, au Moulin et au pas de Pré-Coquet. Au Fangeat, des prisonniers sont exécutés dans une grange incendiée."},
   {q:"3 février 1944",t:"Esparron, l'attaque du camp C11",f:'vc-12',v:[['Le Percy','Ermitage',['1944-02-03']]],z:13},
   'vc-13']},
  'vercors-ete':{groupe:'s',titre:"Vercors, l'été 1944",periode:"juin à août 1944",etapes:[
   {q:"13 au 15 juin 1944",t:"Les combats de Saint-Nizier",f:'dp-08',v:[['Saint-Nizier','',['1944-06-13','1944-06-14','1944-06-15']]],x:"Deux batailles se succèdent, le 13 et le 15 juin, notamment aux Guillets et à Charvet, dans le secteur de la nécropole."},
-  'vc-14','vc-15',
+  'vc-18','vc-14','vc-15',
   {q:"21 juillet 1944",t:"Vassieux, l'assaut des planeurs",f:'dp-07',z:13,v:[['Vassieux','',['1944-07-21']]],x:"Des troupes allemandes aéroportées se posent sur Vassieux. Des combattants sont tués dans l'assaut. Des habitants de tous âges, dont de très jeunes enfants, sont tués. La commune est Compagnon de la Libération."},
   {q:"23 juillet 1944",t:"Valchevrière",v:[['Villard-de-Lans','Valchevrière',['1944-07-23']]],x:"Des résistants sont tués au combat dans le hameau de Valchevrière."},
   {q:"Nuit du 25 au 26 juillet 1944",t:"La Chapelle, la cour des Fusillés",v:[['La Chapelle-en-Vercors','Cour de la ferme',['1944-07-26']]],x:"Des otages pris au village sont fusillés dans la cour de la ferme Albert."},
@@ -139,7 +140,8 @@ Object.assign(PARCOURS,{
   {q:"18 août 1944",t:"La seconde embuscade du Banchet",f:'mvt-144',v:[['Saint-Hilaire-de-la-C','Café Laurencin',['1944-08-18']]]},
   {q:"19 août 1944",t:"L'embuscade de Champier",f:'mvt-145',v:[['Champier','Route nationale 85',['1944-08-19']]]},
   {q:"28 et 29 août 1944",t:"Les derniers jours",z:12,v:[['Marcilloles','',['1944-08-28']],['Saint-Barth','',['1944-08-28','1944-08-29']],['Pajay','',['1944-08-29']],['Beaurepaire','Ville',['1944-08-29']]],x:"Des troupes allemandes en retraite traversent la région de Beaurepaire. Un résistant est tué à Pajay et cinq habitants trouvent la mort à Marcilloles, à Saint-Barthélemy et à Beaurepaire."}]},
- matheysine:{groupe:'s',secteur:"Matheysine et Trièves",titre:"Matheysine et Trièves",periode:"1942 à août 1944",etapes:['mvt-38','mvt-40','as5-01','ftp-01','ftp-16','ora-01','m5-01','m5-02',
+ matheysine:{groupe:'s',secteur:"Matheysine et Trièves",titre:"Matheysine et Trièves",periode:"1942 à août 1944",etapes:['mvt-38','mvt-40','as5-01','ftp-01',
+  {q:"19 octobre 1943",t:"Tréminis, le camp de la Bonce",f:'tr-01',v:[['Tréminis','',['1943-10-19']]]},'ftp-16','ora-01','m5-01','m5-02',
   {q:"8 et 9 août 1944",t:"Le pont du Prêtre",f:'m5-03',v:[['Valbonnais','Pont-du-Pr',['1944-08-09']]]},'br-10']},
  drome:{groupe:'s',secteur:"Drôme",titre:"Drôme",periode:"1941 à août 1944",etapes:['mvt-101','mvt-95','mvt-102','mvt-113','mvt-117','mvt-96','mvt-105','mvt-97','mvt-109','mvt-112','mvt-100','mvt-107','mvt-124','mvt-119','dp-14']},
  'hautes-alpes':{groupe:'s',secteur:"Hautes-Alpes",titre:"Hautes-Alpes",periode:"1942 à août 1944",etapes:['mvt-125','dp-12','mvt-126','mvt-131','mvt-127','mvt-139','mvt-132','mvt-137','mvt-133','mvt-141','mvt-135','mvt-140']},
