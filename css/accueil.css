@@ -1,7 +1,8 @@
 /* Accueil, parcours guidés et fiches de lieux. À charger après les styles de index.html. */
-.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.side-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .side-actions button{font:600 14px/1.2 "Source Sans 3",sans-serif;padding:10px 8px;border-radius:9px;border:1px solid #b9ad9c;background:#fff;color:var(--ink);cursor:pointer}
-.side-actions button.fort{background:#3a322b;border-color:#3a322b;color:#fff}
+.side-actions button.fort{background:#9e2a23;border-color:#9e2a23;color:#fff;font-size:17px;padding:14px 10px}
+.side-actions button:not(.fort){border:0;background:none;text-decoration:underline;padding:4px}
 .side-actions button:hover{filter:brightness(.96)}
 h1{font-size:25px}
 .sub{font-size:14px}
@@ -17,7 +18,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c86
 /* ---- Accueil ---- */
 #accueil{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(43,38,34,.55)}
 #accueil.ouvert{display:flex}
-.ac{width:min(1080px,100%);height:min(720px,100%);background:#fdfbf7;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+.ac{width:min(1180px,100%);height:min(860px,100%);background:#fdfbf7;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
 .ac-tete{padding:26px 36px 0;background:#f4f1ec;border-bottom:1px solid var(--line);position:relative}
 .ac-tete h2{font:700 38px/1.05 "Crimson Pro",Georgia,serif;margin:0 48px 4px 0}
 .ac-tete p{margin:0 48px 0 0;font-size:17px;color:#5a514a}
@@ -109,3 +110,25 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c86
 .pg-c .qui{font-weight:600;margin-bottom:4px;font-size:15px}
 .pg-noms summary{cursor:pointer;text-decoration:underline;padding:2px 0}
 @media(max-width:760px){.pc-t{grid-template-columns:1fr}}
+.pc-intro{font-size:19px;line-height:1.4}
+.ac-corps .pc-intro{margin:0}
+.pc-haut{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:16px}
+.pc-haut .pc-bascule{margin:0}
+.pc-s{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:30px;align-items:start}
+.pc-l{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pc-l button{padding:11px 14px;gap:3px}
+.pc-l .une{grid-column:1/-1;background:#9e2a23;border-color:#9e2a23;color:#fff;padding:14px 18px}
+.pc-l .une strong{color:#fff;font-size:24px}.pc-l .une small{color:#fff}
+.pc-l .une:hover{background:#87211b}
+.pc-l button.vif:not(.une){border-color:#9e2a23;box-shadow:inset 4px 0 0 #9e2a23}
+.pc-carte{width:100%;max-height:440px;display:block}
+.pc-carte g{cursor:pointer}
+.pc-carte path{fill:#e6dfd2;stroke:#fdfbf7;stroke-width:3;stroke-linejoin:round;transition:fill .15s}
+.pc-carte text{font:600 19px "Crimson Pro",Georgia,serif;fill:#2b2622;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#e6dfd2;stroke-width:3px}
+.pc-carte g.vif path{fill:#9e2a23}.pc-carte text.vif{fill:#fff;stroke:none}
+.pp-parcours{margin-top:11px;padding:10px 12px;background:#f6ebe4;border-radius:8px;font-size:14px}
+.pp-parcours b{display:block;margin-bottom:3px}
+.pp-parcours button{display:block;font:600 14.5px/1.3 "Source Sans 3",sans-serif;color:#9e2a23;background:none;border:0;padding:4px 0;text-align:left;text-decoration:underline;cursor:pointer}
+#pg-invite{position:absolute;z-index:1000;top:60px;left:50%;transform:translateX(-50%);font:600 15px/1.2 "Source Sans 3",sans-serif;color:#fff;background:#9e2a23;border:0;border-radius:20px;padding:11px 18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#pg-invite[hidden],.en-parcours #pg-invite,#ac-guide[hidden]{display:none}
+@media(max-width:760px){.pc-s{grid-template-columns:1fr;gap:14px}.pc-carte{max-height:300px}.pc-carte text{font-size:24px}.pc-l{grid-template-columns:1fr}#pg-invite{top:112px;width:max-content;max-width:calc(100% - 30px)}.ac-corps .pc-intro{font-size:17px}}
