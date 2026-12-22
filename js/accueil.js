@@ -62,6 +62,76 @@ const PARCOURS={
   ]}
 };
 
+// ---- Parcours par secteur et par mouvement ----
+// Une étape écrite 'mvt-42' prend sa date, ses responsables, son texte et sa source dans la fiche du même identifiant :
+// corriger la fiche dans data/resistance_dauphine_1940_1944.csv corrige le parcours. Une fiche supprimée disparaît du parcours.
+const TITRES={
+ 'mvt-42':"Villard-de-Lans, le premier noyau",'mvt-43':"Méaudre et Autrans",'dp-06':"La ferme d'Ambel",'dp-05':"Méaudre, la réunion du Comité de Libération",
+ 'mvt-51':"La Tronche, Henri Battail",'mvt-35':"Allevard, La Marseillaise du 11 novembre",'mvt-33':"Lancey, les papeteries",'mvt-73':"Le Manival, premier camp FTP",'mvt-67':"La Louvière, un des premiers camps",'mvt-50':"La Terrasse, la rive droite",'mvt-58':"Le sanatorium de Saint-Hilaire",'mvt-69':"Le col du Merdaret et la mission « Cantinier »",'mvt-70':"Prabert, la compagnie Stéphane",'mvt-81':"L'assaut du fort Barraux",'mvt-82':"Le Cheylas, le hameau incendié",
+ 'mvt-03':"Le Comptoir lyonnais",'mvt-04':"Le café Glacier, sept participants",'mvt-06':"Marguerite Gonnet et Libération",'mvt-07':"Le café d'Aimé Pupin",'mvt-05':"Chez Marie Reynoard, la naissance de Combat",'mvt-88':"La biscuiterie Brun",'dp-01':"L'explosion du parc d'artillerie",'mvt-86':"La « Saint-Barthélemy grenobloise »",'dp-02':"La caserne de Bonne",'dp-04':"L'attentat du quai Claude-Bernard",'mvt-89':"L'infirmerie clandestine",'lib-01':"Le Pont-de-Claix, avant l'entrée dans Grenoble",
+ 'mvt-23':"Voiron, écouter Londres",'mvt-30':"Tullins, le docteur Valois",'mvt-31':"Saint-Marcellin, le docteur Carrier",'mvt-28':"Rives, les premiers tracts",'mvt-24':"Voiron, Jean Weber",'mvt-142':"Merlas, le château de Saint-Sixte",'mvt-91':"La Crue de Moirans",
+ 'mvt-38':"La Mure, l'arrivée de Combat",'mvt-40':"Valbonnais",'as5-01':"La Mure, siège du Secteur V",'ftp-01':"La Mure, le premier bataillon FTP",'ora-01':"Villard-Saint-Christophe, les anciens militaires",'ftp-16':"La ligne de La Mure sabotée",'m5-01':"La Vacherie, le rassemblement des jeunes",'m5-02':"L'embuscade de Saint-Michel-les-Portes",'br-10':"Le verrou de la Roizonne",
+ 'mvt-101':"La cartoucherie de Bourg-lès-Valence",'mvt-95':"Valence, l'instituteur révoqué",'mvt-102':"Romans, le recrutement des professeurs",'mvt-113':"Crest, 189 opérateurs radio",'mvt-96':"Valence, le rassemblement du parc Jouvet",'mvt-117':"Vesc, le refuge d'Aragon et d'Elsa Triolet",'mvt-105':"Saint-Jean-en-Royans, vivres et faux papiers",'mvt-109':"Combovin, la ferme de Mourras",'mvt-97':"Les fiches du STO jetées dans le Rhône",'mvt-100':"Bourg-lès-Valence, Claude Alphandéry",'mvt-107':"Saint-Donat, sept aviateurs recueillis",'mvt-124':"Izon-la-Bruisse, le maquis surpris",'mvt-119':"Condorcet, les fermes de Saint-Pons",'dp-14':"Le pont de Livron",'mvt-112':"Crest, trente-quatre locomotives",
+ 'mvt-125':"Gap, Edmond Pascal",'dp-12':"Le château de Montmaur",'mvt-126':"Gap, Paul Héraud",'mvt-131':"Prégentil, l'école de l'abbé Poutrain",'mvt-132':"Les maquis de Champoléon",'mvt-137':"L'Argentière, l'usine d'aluminium",'mvt-127':"Veynes, le dépôt des locomotives",'mvt-139':"Orpierre, le maquis Morvan",'mvt-135':"Béassac, le maquis des instituteurs",'mvt-140':"Les gorges de Montclus",'mvt-141':"Savournon, le dernier poste de Paul Héraud",'mvt-133':"Chorges, vers la libération de Gap",
+ 'mvt-21':"Beaurepaire, l'arrière-salle du café Genevey",
+ 'mvt-19':"Les armes de la tuilerie",'mvt-08':"Vienne, Auguste Vistel",'mvt-26':"Saint-Laurent-du-Pont, une croix de Lorraine en fleurs",'mvt-22':"Les lycéens de La Côte-Saint-André",
+ 'mvt-02':"Huez, les journaux de Berty Albrecht",'mvt-11':"Vienne, Pierre Balme",'mvt-14':"Bourgoin, Joseph Fracassetty",'mvt-41':"Jarrie, Lucien Prunier",'mvt-114':"L'école de Chabrillan",
+ 'mvt-104':"Saint-Jean-en-Royans, la feuille clandestine",'mvt-10':"Vienne, le passage à Libération",'mvt-13':"Bourgoin, un comité commun",
+ 'mvt-09':"Le Péage-de-Roussillon, les premiers feuillets",'mvt-45':"Pont-en-Royans, deux groupes réunis",
+ 'mvt-27':"Le Fontanil, chez les Monval",'mvt-29':"Saint-Égrève, le premier « triangle »",'mvt-123':"Buis-les-Baronnies, Lucienne Tagnard",'mvt-115':"Die, les ouvriers",'mvt-34':"Brignoud, les diffuseurs des Allobroges",'mvt-121':"Nyons, le comité des six",
+ 'mvt-103':"Romans, le renseignement du Vercors",
+ 'br-01':"Jarrie, les tirailleurs indochinois",'as1-01':"Grenoble, « Lanvin » chef du Secteur I",'as1-05':"Le lac Achard, l'école des cadres",'oi-06':"Le Rivier d'Allemont",'br-13':"Le Pont-de-Claix, les maquisards deviennent soldats",
+ 'mvt-120':"La montagne de la Lance",'mvt-74':"Les chalets de Gleysin",'mvt-76':"Le Pré de l'Arc",'br-06':"Le lac Luitel",
+ 'dp-16':"Valence, les véhicules cachés",'dp-09':"Le Grand-Serre, le drapeau du régiment",'mvt-108':"Lapeyrouse-Mornay",'mvt-118':"Taulignan",'mvt-98':"Valence, le capitaine Arnaud",'mvt-64':"Theys, le groupe Bernard",'mvt-66':"Les Sept Laux, le camp d'altitude"
+};
+PARCOURS.oisans.groupe='s';PARCOURS['aout-1944'].groupe='s';
+PARCOURS.oisans.titre="Oisans et Romanche";PARCOURS['aout-1944'].titre="L'Oisans, août 1944 jour par jour";
+Object.assign(PARCOURS,{
+ vercors:{groupe:'s',titre:"Vercors",periode:"1942 à août 1944",etapes:['mvt-42','mvt-43','dp-06','dp-05',
+  {q:"29 janvier 1944",t:"Malleval, le village attaqué",z:13,v:[['Malleval','',['1944-01-29']]],x:"Les Allemands donnent l'assaut aux maquis de Malleval. Des combattants sont tués aux Belles, au Moulin et au pas de Pré-Coquet. Au Fangeat, des prisonniers sont exécutés dans une grange incendiée."},
+  {q:"13 au 15 juin 1944",t:"Les combats de Saint-Nizier",f:'dp-08',v:[['Saint-Nizier','',['1944-06-13','1944-06-14','1944-06-15']]],x:"Deux batailles se succèdent, le 13 et le 15 juin, notamment aux Guillets et à Charvet, dans le secteur de la nécropole."},
+  {q:"21 juillet 1944",t:"Vassieux, l'assaut des planeurs",f:'dp-07',z:13,v:[['Vassieux','',['1944-07-21']]],x:"Des troupes allemandes aéroportées se posent sur Vassieux. Des combattants sont tués dans l'assaut. Des habitants de tous âges, dont de très jeunes enfants, sont tués. La commune est Compagnon de la Libération."},
+  {q:"23 juillet 1944",t:"Valchevrière",v:[['Villard-de-Lans','Valchevrière',['1944-07-23']]],x:"Des résistants sont tués au combat dans le hameau de Valchevrière."},
+  {q:"Nuit du 25 au 26 juillet 1944",t:"La Chapelle, la cour des Fusillés",v:[['La Chapelle-en-Vercors','Cour de la ferme',['1944-07-26']]],x:"Des otages pris au village sont fusillés dans la cour de la ferme Albert."},
+  {q:"26 juillet 1944",t:"Beauvoir-en-Royans, Les Chaussères",v:[['Beauvoir','Les Chauss',['1944-07-26']]],x:"Des résistants faits prisonniers sont remis à la Milice puis exécutés."},
+  {q:"27 et 28 juillet 1944",t:"La grotte de la Luire",z:13,v:[['Saint-Agnan','Grotte',['1944-07-24','1944-07-25','1944-07-27']],['Saint-Agnan','Pont des Oules',['1944-07-28']]],x:"L'hôpital du maquis s'était réfugié dans la grotte. Des blessés y sont pris et exécutés. D'autres sont emmenés au pont des Oules, contraints de creuser leur tombe puis fusillés le 28 juillet."},
+  {q:"14 août 1944",t:"Grenoble, les fusillés du cours Berriat",z:15,f:'dp-03',v:[['Grenoble','Angle cours Berriat et rue Amp',['1944-08-14']]],x:"Vingt résistants sont fusillés en représailles à l'angle du cours Berriat et de la rue Ampère. Plusieurs venaient de Villard-de-Lans."}]},
+ gresivaudan:{groupe:'s',titre:"Grésivaudan",periode:"1942 à août 1944",etapes:['mvt-51','mvt-33','mvt-35','mvt-73','mvt-67','mvt-50','mvt-58','mvt-69','mvt-70',
+  {q:"4 juin 1944",t:"Pontcharra, le maquis surpris",f:'mvt-85',v:[['Pontcharra','Canal',['1944-06-04']]]},'mvt-81','mvt-82',
+  {q:"Nuit du 20 au 21 août 1944",t:"Villard-Bonnot, l'embuscade",f:'mvt-83',v:[['Villard-Bonnot','Route nationale',['1944-08-21']]]}]},
+ grenoble:{groupe:'s',titre:"Grenoble et environs",periode:"1940 à août 1944",etapes:['mvt-03','mvt-04','mvt-06','mvt-07','mvt-05','mvt-88','dp-01','mvt-86','dp-02','dp-04','mvt-89',
+  {q:"13 juillet et nuit du 10 au 11 août 1944",t:"Le Polygone d'artillerie",f:'mvt-87',v:[['Grenoble','Polygone',['1944-07-13','1944-08-11']]]},
+  {q:"14 août 1944",t:"Les vingt fusillés du cours Berriat",f:'dp-03',v:[['Grenoble','Angle cours Berriat et rue Amp',['1944-08-14']]],x:"Vingt résistants sont fusillés en représailles à l'angle du cours Berriat et de la rue Ampère, aujourd'hui square des Fusillés."},'lib-01']},
+ voironnais:{groupe:'s',titre:"Voironnais et Saint-Marcellin",periode:"1940 à août 1944",etapes:['mvt-23','mvt-28','mvt-24','mvt-30','mvt-31',
+  {q:"21 et 22 avril 1944",t:"Les représailles de la Milice",z:13,v:[['Voiron','Ville',['1944-04-21']],['La Sure','Gorges',['1944-04-21']],['La Buisse','Le Gay',['1944-04-22']]],x:"Après l'exécution du chef de la Milice de Voiron et de sa famille par des résistants, plusieurs hommes, dont des réfugiés juifs polonais, sont arrêtés et abattus à Voiron et dans les environs."},
+  'mvt-142','mvt-91',
+  {q:"30 juillet 1944, 7 heures",t:"Voreppe, le hameau de la Poste",f:'mvt-93',v:[['Voreppe','Hameau de la Poste',['1944-07-30']]]},
+  {q:"30 juillet 1944",t:"Le Perron, à Charnècles",v:[['Charnècles','Le Perron',['1944-07-30','1944-07-31']]],x:"Des prisonniers du convoi attaqué le matin à Voreppe sont abattus d'une balle dans la nuque au bord de la route."},
+  {q:"22 août 1944",t:"Saint-Marcellin, le jour de la libération",v:[['Saint-Marcellin','1 boulevard',['1944-08-22']]],x:"Un bombardement allemand frappe la ville le jour même de sa libération et tue des habitants boulevard Gambetta."}]},
+ bievre:{groupe:'s',titre:"Bièvre et Beaurepaire",periode:"1942 à août 1944",etapes:['mvt-22','mvt-21',
+  {q:"16 mai 1944",t:"Nantoin et Champier",z:13,v:[['Porte-des-Bonnevaux','Bois du Grand',['1944-05-16']],['Champier','Les Effeuillers',['1944-05-16']]],x:"Philippe Goy, qui cachait des réfractaires et ravitaillait les maquis, est tué par des Allemands et des miliciens. Son ami Joseph Buenerd, seul témoin, est emmené puis abattu en chemin. Léon Fischer, un homme juif de 81 ans, est arrêté à Champier et abattu."},
+  {q:"12 et 13 juillet 1944",t:"L'embuscade du col du Banchet",z:13,f:'mvt-143',v:[['Saint-Hilaire-de-la-C','Col du Banchet',['1944-07-12','1944-07-13']],['Saint-Hilaire-de-la-C','Le Banchet',['1944-07-13']],['La Frette','Le Goubet',['1944-07-13']]]},
+  {q:"5 août 1944",t:"Beaurepaire, les quatre fusillés",v:[['Beaurepaire','Place Yves',['1944-08-05']]],x:"Quatre résistants sont fusillés devant les hommes de la ville, rassemblés de force. Le gendarme Robert Offner commande lui-même le feu."},
+  {q:"18 août 1944",t:"La seconde embuscade du Banchet",f:'mvt-144',v:[['Saint-Hilaire-de-la-C','Café Laurencin',['1944-08-18']]]},
+  {q:"19 août 1944",t:"L'embuscade de Champier",f:'mvt-145',v:[['Champier','Route nationale 85',['1944-08-19']]]},
+  {q:"28 et 29 août 1944",t:"Les derniers jours",z:12,v:[['Marcilloles','',['1944-08-28']],['Saint-Barth','',['1944-08-28','1944-08-29']],['Pajay','',['1944-08-29']],['Beaurepaire','Ville',['1944-08-29']]],x:"Des troupes allemandes en retraite traversent la région de Beaurepaire. Un résistant est tué à Pajay et cinq habitants trouvent la mort à Marcilloles, à Saint-Barthélemy et à Beaurepaire."}]},
+ matheysine:{groupe:'s',titre:"Matheysine et Trièves",periode:"1942 à août 1944",etapes:['mvt-38','mvt-40','as5-01','ftp-01','ftp-16','ora-01','m5-01','m5-02',
+  {q:"8 et 9 août 1944",t:"Le pont du Prêtre",f:'m5-03',v:[['Valbonnais','Pont-du-Pr',['1944-08-09']]]},'br-10']},
+ drome:{groupe:'s',titre:"Drôme",periode:"1941 à août 1944",etapes:['mvt-101','mvt-95','mvt-102','mvt-113','mvt-117','mvt-96','mvt-105','mvt-97','mvt-109','mvt-112','mvt-100','mvt-107','mvt-124','mvt-119','dp-14']},
+ 'hautes-alpes':{groupe:'s',titre:"Hautes-Alpes",periode:"1942 à août 1944",etapes:['mvt-125','dp-12','mvt-126','mvt-131','mvt-127','mvt-139','mvt-132','mvt-137','mvt-133','mvt-141','mvt-135','mvt-140']},
+ 'premiers-groupes':{groupe:'m',fam:'Premiers groupes',titre:"Les premiers groupes",periode:"1940 à 1943",resume:"Des amis, des ouvriers et des lycéens agissent avant ou en dehors des mouvements.",etapes:['mvt-03','mvt-23','mvt-19','mvt-08','mvt-26','mvt-101','mvt-96','mvt-22','mvt-131']},
+ combat:{groupe:'m',fam:'Combat',titre:"Combat",periode:"1941 à 1944",resume:"Le mouvement est né à Grenoble, chez Marie Reynoard.",etapes:['mvt-04','mvt-05','mvt-102','mvt-114','mvt-02','mvt-11','mvt-33','mvt-125','mvt-38','mvt-14','mvt-41']},
+ 'liberation-sud':{groupe:'m',fam:'Libération-Sud',titre:"Libération-Sud",periode:"1941 à 1942",resume:"De Marguerite Gonnet à Grenoble jusqu'aux relais du Viennois et du Grésivaudan.",etapes:['mvt-06','mvt-104','mvt-10','mvt-13','mvt-24','mvt-30','mvt-35','mvt-51']},
+ 'franc-tireur':{groupe:'m',fam:'Franc-Tireur',titre:"Franc-Tireur",periode:"1941 à 1943",resume:"Du café d'Aimé Pupin au plateau du Vercors.",etapes:['mvt-09','mvt-07','mvt-42','mvt-43','mvt-45','mvt-105']},
+ 'front-national':{groupe:'m',fam:'Front national',titre:"Front national",periode:"1941 à 1944",resume:"Le mouvement créé à l'initiative du Parti communiste clandestin, sans lien avec le parti fondé en 1972.",etapes:['mvt-123','mvt-27','mvt-29','mvt-115','mvt-34','mvt-117','mvt-121','mvt-127']},
+ mur:{groupe:'m',fam:'MUR',titre:"Mouvements unis et réseaux",periode:"1941 à 1944",resume:"Radio, renseignement, faux papiers et parachutages.",etapes:['mvt-113','mvt-97','mvt-112','mvt-103','mvt-100','mvt-107']},
+ as:{groupe:'m',fam:'AS',titre:"Armée secrète",periode:"1942 à août 1944",resume:"Des premiers camps de réfractaires aux groupes mobiles de la Libération.",etapes:['mvt-126','dp-06','br-01','mvt-67','as5-01','mvt-50','mvt-70','dp-01','as1-01','mvt-124','as1-05','oi-06','br-13']},
+ ftp:{groupe:'m',fam:'FTP',titre:"Francs-tireurs et partisans",periode:"1943 à août 1944",resume:"Camps, sabotages et guérilla.",etapes:['mvt-73','mvt-120','ftp-01','mvt-139','mvt-74','mvt-88','br-06','dp-04','mvt-76','mvt-135','mvt-140']},
+ ora:{groupe:'m',fam:'ORA',titre:"Organisation de résistance de l'armée",periode:"1940 à août 1944",resume:"Des militaires cachent des armes puis forment et encadrent des maquis.",etapes:['dp-16','dp-12','dp-09','mvt-98','mvt-108','mvt-109','mvt-118','mvt-119','mvt-132','mvt-64','ora-01','mvt-133','mvt-66']}
+});
+// Texte d'une fiche, sans les notes de travail ni les abréviations
+const lisible=s=>s.replace(/(Point déjà présent|Coordonnées|Voir aussi|Exposition)[^.]*\.\s*/g,'').replace(/\bGM (\d)/g,'groupe mobile n° $1').trim();
+
 const $=id=>document.getElementById(id);
 const norme=s=>nkey(s).replace(/‑/g,'-').toLowerCase();
 const parId=id=>ITEMS.find(i=>i.evts.some(e=>e.id===id));
@@ -73,31 +143,37 @@ function preparer(e){
   let fiche=e.memo?ITEMS.find(i=>i.memo&&i.memo.titre===e.memo):e.f?parId(e.f):null;
   const evt=e.f&&fiche?fiche.evts.find(x=>x.id===e.f):null;
   const pts=fiche?(evt?[[+evt.lat,+evt.lon]]:[[fiche.lat,fiche.lng]]):[...new Map(lieux.map(i=>[i.lat+','+i.lng,[i.lat,i.lng]])).values()];
-  const src=[...new Set([evt&&evt.source,fiche&&fiche.memo&&fiche.memo.source,...noms.map(v=>v.source)].filter(Boolean).join(' ; ').split(' ; ')
+  const src=[...new Set([evt&&evt.source,fiche&&fiche.memo&&fiche.memo.source,...noms.map(v=>/Maitron/.test(v.source)?'Le Maitron':v.source)].filter(Boolean).join(' ; ').split(' ; ')
     .map(s=>/^Maitron/.test(s)?'Le Maitron':s.trim()))];
-  return {fiche:fiche||lieux[0],pts,noms,src};
+  return {fiche:fiche||lieux[0],pts,noms,src,evt,lieux};
 }
 
 let PG=null, PI=0, ICI=[];
+const etapeDe=e=>typeof e==='string'?{f:e,t:TITRES[e]}:e;
+function familles(f){FAM_ORDER.forEach(x=>famOn[x]=!f||x===f);document.querySelectorAll('#regles [data-fam]').forEach(c=>c.classList.toggle('off',!famOn[c.dataset.fam]));}
 function lancer(k){
-  fermerAccueil();map.closePopup();PG=PARCOURS[k];PI=0;document.body.classList.add('en-parcours');$('sidebar').classList.remove('open');
+  fermerAccueil();map.closePopup();PG=PARCOURS[k];PI=0;familles(PG.fam);document.body.classList.add('en-parcours');$('sidebar').classList.remove('open');
   history.replaceState(null,'','#parcours='+k);map.invalidateSize();etape(0);
 }
 function quitter(){
   if(!PG)return;PG=null;document.body.classList.remove('en-parcours');ICI.forEach(m=>m.remove());ICI=[];
   history.replaceState(null,'',location.pathname+location.search);
-  SEL='';ACTIFS=new Set(['mouvements']);MULTI=false;$('multi').checked=false;periode(VUES[0]);changer();toutVoir();
+  familles();SEL='';ACTIFS=new Set(['mouvements']);MULTI=false;$('multi').checked=false;periode(VUES[0]);changer();toutVoir();
 }
+const majuscule=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function etape(n){
-  const e=PG.etapes[PI=n], p=preparer(e), N=PG.etapes.length, der=n===N-1;map.closePopup();
-  SEL='';ACTIFS=new Set(e.themes||PG.themes);
+  const e=etapeDe(PG.etapes[PI=n]), p=preparer(e), N=PG.etapes.length, der=n===N-1, ev=p.evt;map.closePopup();
+  SEL='';ACTIFS=new Set(e.themes||PG.themes||[p.fiche.t,...p.lieux.map(i=>i.t)]);
   periode(e.j?VUES[VUES.length-1]:VUES[0]);
   if(e.j){iB=e.j;majFrise();}                       // la carte se remplit jusqu'au jour de l'étape
   changer();
   const noms=p.noms.map(v=>esc(v.nom)).sort((a,b)=>a.localeCompare(b,'fr'));
+  const inc=p.noms.filter(v=>/^(inconnu|victime non|homme non|non identifi)/i.test(v.nom)).length, connus=p.noms.filter(v=>!/^(inconnu|victime non|homme non|non identifi)/i.test(v.nom)).map(v=>esc(v.nom)).sort((a,b)=>a.localeCompare(b,'fr'));
+  const texte=connus.join(', ')+(inc?(connus.length?' et ':'')+pl(inc,'victime non identifiée','victimes non identifiées'):'');
+  const liste=noms.length>30?`<details><summary>Afficher les noms</summary>${texte}</details>`:texte;
   $('parcours').innerHTML=`<div class="pg-t"><span>${esc(PG.titre)} · étape ${n+1} sur ${N}</span><button id="pg-q">Quitter</button></div><div class="pg-j"><i style="width:${(n+1)*100/N}%"></i></div>
-   <div class="pg-c" aria-live="polite"><p class="quand">${esc(e.q)}</p><h2>${esc(e.t)}</h2><p>${esc(e.x)}</p>
-   ${noms.length?`<div class="pg-noms"><b>${noms.length>1?'Leurs noms':'Son nom'}</b>${noms.join(', ')}</div>`:''}<p class="src">Sources : ${p.src.map(esc).join(' ; ')}</p></div>
+   <div class="pg-c" aria-live="polite"><p class="quand">${esc(majuscule(e.q||ev.periode))}</p><h2>${esc(e.t||ev.commune)}</h2>${!e.x&&ev.responsable?`<p class="qui">${esc(ev.responsable)}</p>`:''}<p>${esc(e.x||lisible(ev.description))}</p>
+   ${noms.length?`<div class="pg-noms"><b>${noms.length>1?'Leurs noms ('+noms.length+')':'Son nom'}</b>${liste}</div>`:''}<p class="src">Sources : ${p.src.map(esc).join(' ; ')}</p></div>
    <div class="pg-p"><button id="pg-a" ${n?'':'disabled'}>Précédent</button><button id="pg-f">La fiche</button><button id="pg-s" class="fort">${der?'Terminer':'Suivant'}</button></div>`;
   $('pg-q').onclick=quitter;$('pg-a').onclick=()=>etape(PI-1);
   $('pg-s').onclick=()=>{if(!der)return etape(PI+1);quitter();ouvrirAccueil('parcours');};
@@ -123,8 +199,13 @@ function demarrerAccueil(){   // appelé par la carte quand les données sont lu
   const f=n=>n.toLocaleString('fr-FR'), l=t=>ITEMS.filter(i=>i.t===t).length, q=t=>VICTIMES.filter(v=>v.t===t).length;
   $('ac-nb').innerHTML=[['mouvements',l('mouvements'),'lieux de mouvements et de maquis'],['combats',l('combats'),'lieux de combats'],['civils',q('civils'),'victimes civiles'],['resistants',q('resistants'),'victimes résistantes']]
     .map(([t,n,x])=>`<div style="--c:${THEMES[t].color}"><b>${f(n)}</b>${x}</div>`).join('');
-  $('ac-parcours').innerHTML=Object.entries(PARCOURS).map(([k,p])=>`<article><h3>${esc(p.titre)}</h3><p>${esc(p.resume)}</p><p class="nb">${esc(p.periode)} · ${p.etapes.length} étapes</p><button data-k="${k}">Commencer ce parcours</button></article>`).join('');
-  document.querySelectorAll('#ac-parcours button').forEach(b=>b.onclick=()=>lancer(b.dataset.k));
+  Object.values(PARCOURS).forEach(p=>{p.etapes=p.etapes.filter(e=>{const x=etapeDe(e);return !x.f||parId(x.f);});});   // une fiche retirée des données ne bloque pas le parcours
+  const tuiles=g=>Object.entries(PARCOURS).filter(([,p])=>p.groupe===g).map(([k,p])=>`<button data-k="${k}" style="--c:${p.fam?FAM[p.fam].color:'#3a322b'}"><strong>${esc(p.titre)}</strong>${p.fam?`<span>${esc(p.resume)}</span>`:''}<small>${esc(p.periode)} · ${p.etapes.length} étapes</small></button>`).join('');
+  $('ac-parcours').className='';
+  $('ac-parcours').innerHTML=`<div class="pc-bascule" role="tablist"><button role="tab" data-g="s">Par secteur</button><button role="tab" data-g="m">Par mouvement</button></div><div class="pc-t" data-g="s">${tuiles('s')}</div><div class="pc-t" data-g="m">${tuiles('m')}</div>`;
+  const groupe=g=>{document.querySelectorAll('.pc-bascule button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===g));document.querySelectorAll('.pc-t').forEach(d=>d.hidden=d.dataset.g!==g);};
+  document.querySelectorAll('.pc-bascule button').forEach(b=>b.onclick=()=>groupe(b.dataset.g));groupe('s');
+  document.querySelectorAll('.pc-t button').forEach(b=>b.onclick=()=>lancer(b.dataset.k));
   document.querySelectorAll('.ac-onglets button').forEach(b=>b.onclick=()=>onglet(b.dataset.o));
   document.querySelectorAll('[data-ouvre]').forEach(b=>b.onclick=()=>ouvrirAccueil(b.dataset.ouvre));
   $('ac-x').onclick=$('ac-libre').onclick=fermerAccueil;$('ac-guide').onclick=()=>onglet('parcours');
