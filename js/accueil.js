@@ -260,7 +260,7 @@ function inviter(){
 
 function demarrerAccueil(){   // appelé par la carte quand les données sont lues
   const f=n=>n.toLocaleString('fr-FR'), l=t=>ITEMS.filter(i=>i.t===t).length, q=t=>VICTIMES.filter(v=>v.t===t).length;
-  $('ac-nb').innerHTML=[['mouvements',l('mouvements'),'lieux de mouvements et de maquis'],['combats',l('combats'),'lieux de combats'],['civils',q('civils'),'victimes civiles'],['resistants',q('resistants'),'victimes résistantes']]
+  $('ac-nb').innerHTML=[['mouvements',l('mouvements'),'lieux de mouvements et de maquis'],['combats',l('combats'),'lieux de combats'],['civils',q('civils'),'victimes civiles'],['resistants',q('resistants'),'victimes résistantes'],['deportes',q('deportes'),'morts en déportation, relevé commencé']]
     .map(([t,n,x])=>`<div style="--c:${THEMES[t].color}"><b>${f(n)}</b>${x}</div>`).join('');
   Object.values(PARCOURS).forEach(p=>{p.etapes=p.etapes.filter(e=>{const x=etapeDe(e);return !x.f||parId(x.f);});});   // une fiche retirée des données ne bloque pas le parcours
   const tuile=(k,p)=>`<button data-k="${k}"${p.une?' class="une"':''} style="--c:${p.fam?FAM[p.fam].color:'#3a322b'}"><strong>${esc(p.titre)}</strong>${p.fam||p.une?`<span>${esc(p.resume)}</span>`:''}<small>${esc(p.periode)} · ${p.etapes.length} étapes</small></button>`;
@@ -287,5 +287,6 @@ function demarrerAccueil(){   // appelé par la carte quand les données sont lu
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('accueil').classList.contains('ouvert'))fermerAccueil();return;}
     if(PG&&!$('accueil').classList.contains('ouvert')&&!/^(INPUT|SELECT)$/.test(e.target.tagName)&&!e.target.closest('#map')){if(e.key==='ArrowRight'&&PI<PG.etapes.length-1)etape(PI+1);if(e.key==='ArrowLeft'&&PI>0)etape(PI-1);}});
   const m=location.hash.match(/^#parcours=(.+)$/);
-  if(m&&PARCOURS[m[1]])lancer(m[1]);else ouvrirAccueil();   // la page s'ouvre toujours sur les parcours, sauf lien direct vers l'un d'eux
+  const th=location.hash.match(/^#theme=(\w+)$/);   // lien direct vers un thème, par exemple #theme=deportes
+  if(m&&PARCOURS[m[1]])lancer(m[1]);else if(th&&THEMES[th[1]])choisir(th[1]);else ouvrirAccueil();   // la page s'ouvre toujours sur les parcours, sauf lien direct vers l'un d'eux
 }

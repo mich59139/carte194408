@@ -24,7 +24,10 @@
   h1{font-family:"Crimson Pro",Georgia,serif;font-weight:700;font-size:20px;line-height:1.15;margin:0 0 3px}
   .sub{font-size:12.5px;color:var(--muted);margin:0;font-style:italic}
   .side-scroll{overflow-y:auto;padding:14px 18px 8px;flex:1}
+  .side-lire{display:block;margin-top:9px;font-size:13.5px;font-weight:600;color:#5a4a78;text-align:center}
+  .ac-lire{margin:16px 0 0}.ac-lire a,#aide a,.pp-lire{color:#5a4a78;font-weight:600}.pp-lire{display:block;margin-top:8px;font-size:12.5px}.leaflet-container a.pp-lire{color:#5a4a78}#accueil p.ac-lire{margin-top:18px}
   #themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #themes .carte:nth-child(5){grid-column:1/-1;min-height:0}
   .carte{--c:#555;font:inherit;text-align:left;color:var(--ink);cursor:pointer;border:1.5px solid color-mix(in srgb,var(--c) 30%,#fff);background:color-mix(in srgb,var(--c) 11%,#fff);border-radius:11px;padding:9px 11px 10px;min-height:82px;transition:.15s}
   .carte:hover{border-color:var(--c)}
   .carte b{font-family:"Crimson Pro",serif;font-size:25px;line-height:1;color:var(--c)}
@@ -141,6 +144,7 @@
     #sel{top:64px}
     #barre{display:flex;gap:5px;position:absolute;z-index:1000;top:12px;left:62px;right:10px;height:42px}
     #barre button{--c:#555;flex:1 1 auto;min-width:0;font:600 12px/1.1 "Source Sans 3",sans-serif;color:var(--c);background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:9px;padding:0 3px;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+    @media(max-width:350px){#barre button{font-size:9.5px;padding:0 1px}#barre{gap:3px}}
     #barre button.on{background:var(--c);border-color:var(--c);color:#fff}
   }
 </style>
@@ -156,6 +160,7 @@
       <h1>Dauphiné 1940-1944</h1>
       <p class="sub">La Résistance, les combats et les victimes de la répression nazie</p>
       <div class="side-actions"><button class="fort" data-ouvre="parcours">Parcours guidés</button><button data-ouvre="presentation">Présentation</button></div>
+      <a class="side-lire" href="prisons-camps-deportations.html">À lire : prisons, camps et déportations</a>
     </div>
     <div class="side-scroll">
       <div id="themes"></div>
@@ -211,12 +216,14 @@
           <p>Le recensement reste ouvert. Certains emplacements sont approximatifs, plusieurs victimes n'ont jamais été identifiées et des récits se contredisent : les fiches le signalent.</p></div>
         </div>
         <div class="ac-n" id="ac-nb"></div>
+        <p class="ac-lire"><a href="prisons-camps-deportations.html">Prisons, camps et déportations</a> : un chapitre illustré raconte où furent enfermés les réfugiés, les Juifs, les résistants et les otages du Dauphiné.</p>
         <p class="ac-sig">Carte réalisée par Michel Thuillier, membre des Amis de l'Histoire du Pays Vizillois</p>
       </section>
       <section data-o="parcours"><div class="pc-choix" id="ac-parcours"></div></section>
       <section data-o="sources">
         <h3>Les victimes</h3>
         <p>Les noms et les circonstances proviennent principalement du <a href="https://maitron.fr/" target="_blank" rel="noopener">Maitron</a>, dictionnaire biographique en ligne. Chaque fiche cite la notice ou le document utilisé.</p>
+        <p>Les morts en déportation sont relevés dans les arrêtés du <i>Journal officiel</i> et dans le <a href="https://www.bddm.org/" target="_blank" rel="noopener">Livre-Mémorial</a> de la Fondation pour la Mémoire de la Déportation. Ce relevé commence, il est très incomplet.</p>
         <h3>Les mouvements, les maquis et les combats</h3>
         <ul class="ac-src">
           <li>Julien Guillon, <i>Dessiner le territoire de la Résistance</i>, thèse, Saint-Étienne, 2011.</li>
@@ -233,7 +240,7 @@
       </section>
       <section data-o="aide">
         <div class="ac-2">
-          <div><h3>Choisir ce que montre la carte</h3><p>Les quatre cases colorées affichent les mouvements, les combats, les victimes civiles ou les victimes résistantes. La case « Superposer plusieurs thèmes » permet d'en réunir plusieurs.</p></div>
+          <div><h3>Choisir ce que montre la carte</h3><p>Les cases colorées affichent les mouvements, les combats, les victimes civiles, les victimes résistantes ou les morts en déportation. La case « Superposer plusieurs thèmes » permet d'en réunir plusieurs.</p></div>
           <div><h3>Aller à un endroit</h3><p>Le menu « Aller à… » limite la carte à un secteur ou à une commune. « Tout voir » rétablit l'ensemble.</p></div>
           <div><h3>Choisir une période</h3><p>La chronologie, sous la carte, propose l'ensemble, une année ou le seul mois d'août 1944. Les deux curseurs resserrent la période.</p></div>
           <div><h3>Lire les repères</h3><p>Un chiffre indique plusieurs noms ou plusieurs lieux réunis : il suffit de cliquer pour s'approcher. Un losange en pointillé signale un emplacement indicatif.</p></div>
@@ -745,11 +752,12 @@ const THEMES={
   combats:{label:'Combats',court:'Combats',color:'#2c4a7c',unite:'lieux',aide:'Lieux des combats. Sur un groupe, le chiffre dit le nombre de lieux.'},
   civils:{label:'Victimes civiles',court:'Civils',color:'#8a6d3b',unite:'noms',aide:'Le chiffre dit le nombre de victimes.'},
   resistants:{label:'Victimes résistantes',court:'Résistants',color:'#9e2a23',unite:'noms',aide:'Le chiffre dit le nombre de victimes.'},
+  deportes:{label:'Morts en déportation',court:'Déportés',color:'#5a4a78',unite:'noms',aide:'Le repère est placé au lieu de l’arrestation. Le relevé commence par Gresse-en-Vercors, il est loin d’être complet.'},
   autres:{label:'Qualité non établie',court:'Non établie',color:'#6b645c',unite:'noms',aide:'Les sources ne disent pas si ces victimes étaient civiles ou résistantes.'}
 };
-const T_ORDRE=['mouvements','combats','civils','resistants'];
-const T_VICTIMES=['civils','resistants','autres'];
-const QUALITE={'civil':'civils','résistant':'resistants'};   // colonne « qualite » de victimes.csv
+const T_ORDRE=['mouvements','combats','civils','resistants','deportes'];
+const T_VICTIMES=['civils','resistants','deportes','autres'];
+const QUALITE={'civil':'civils','résistant':'resistants','déporté':'deportes'};   // colonne « qualite » de victimes.csv
 let ACTIFS=new Set(['mouvements']), MULTI=false;
 
 const FAM={
@@ -856,7 +864,7 @@ function icone(it,off){   // off = [dx,dy] : repère écarté, relié par un tra
 function resume(its){   // « 12 victimes résistantes · 3 lieux de combat »
   return T_ORDRE.concat('autres').map(t=>{const l=its.filter(i=>i.t===t);if(!l.length)return '';const n=l.reduce((a,i)=>a+i.n,0);
     return t==='mouvements'?pl(n,'organisation','organisations'):t==='combats'?pl(n,'lieu de combat','lieux de combat'):
-      t==='civils'?pl(n,'victime civile','victimes civiles'):t==='resistants'?pl(n,'victime résistante','victimes résistantes'):pl(n,'victime','victimes')+' (qualité non établie)';}).filter(Boolean).join(' · ');
+      t==='civils'?pl(n,'victime civile','victimes civiles'):t==='resistants'?pl(n,'victime résistante','victimes résistantes'):t==='deportes'?pl(n,'mort en déportation','morts en déportation'):pl(n,'victime','victimes')+' (qualité non établie)';}).filter(Boolean).join(' · ');
 }
 const amas=L.markerClusterGroup({maxClusterRadius:z=>z<11?56:44,disableClusteringAtZoom:14,showCoverageOnHover:false,spiderfyOnMaxZoom:false,animateAddingMarkers:false,
   iconCreateFunction:c=>{
@@ -905,13 +913,14 @@ function fenetre(it){
   else{
     const n=it.vv.length, d=it.vv.map(v=>v.date).filter(Boolean).sort();
     h+=`<span class="pp-badge" style="background:${T.color}">${T.label}</span>`;
-    if(d.length)h+=`<div class="pp-row">${esc(d[0]===d[d.length-1]?fmtDate(d[0]):fmtDate(d[0])+' – '+fmtDate(d[d.length-1]))}</div>`;
+    if(d.length)h+=`<div class="pp-row">${it.t==='deportes'?esc((n>1?'Arrestations : ':'Arrestation : ')+mois(d[0])+(mois(d[0])===mois(d[d.length-1])?'':' à '+mois(d[d.length-1]))):esc(d[0]===d[d.length-1]?fmtDate(d[0]):fmtDate(d[0])+' – '+fmtDate(d[d.length-1]))}</div>`;
     h+=`<div class="pp-victims longue">`+(it.ve.length?`<div class="rs-list" style="max-height:none">${it.ve.map(e=>evtHTML(e,false)).join('')}</div>`:'')+
-      (n?`<b>${it.t==='combats'?'Tués au combat':'Victimes'} (${n}) :</b>${victimesHTML(it.vv)}`:'')+`</div>`;
+      (n?`<b>${it.t==='combats'?'Tués au combat':it.t==='deportes'?'Morts en déportation':'Victimes'} (${n}) :</b>${victimesHTML(it.vv)}`:'')+`</div>`;
   }
   // Le même lieu dans les autres thèmes
   const autres=ITEMS.filter(o=>o!==it&&o.cle&&o.cle===it.cle);
   if(autres.length)h+=`<div class="pp-voir">Au même lieu : ${autres.map(o=>`<a href="#" data-i="${ITEMS.indexOf(o)}" style="color:${THEMES[o.t].color}">${o.t==='combats'?'combats':resume([{t:o.t,n:o.vict.length}])}</a>`).join(', ')}</div>`;
+  if(it.t==='deportes')h+='<a class="pp-lire" href="prisons-camps-deportations.html">Lire le chapitre « Prisons, camps et déportations »</a>';
   const el=document.createElement('div');el.innerHTML=h+gm;
   el.querySelectorAll('.pp-voir a').forEach(a=>a.onclick=ev=>{ev.preventDefault();aller(ITEMS[+a.dataset.i]);});
   const zone=el.querySelector('.pp-victims'), vols=Array.from(el.querySelectorAll('details'));   // un seul volet ouvert à la fois
@@ -989,6 +998,7 @@ function changer(){
     const p=document.createElement('button');p.className=on?'on':'';p.style.setProperty('--c',T.color);p.textContent=T.court;p.onclick=()=>choisir(t);b.appendChild(p);});
   const v=T_VICTIMES.some(t=>ACTIFS.has(t));
   document.getElementById('aide').textContent=ACTIFS.size===1?THEMES[[...ACTIFS][0]].aide:'Chaque thème garde sa couleur ; un rond à plusieurs couleurs en réunit plusieurs.';
+  if(ACTIFS.has('deportes'))document.getElementById('aide').insertAdjacentHTML('beforeend',' <a href="prisons-camps-deportations.html">Lire le chapitre sur les prisons, les camps et les déportations</a>.');
   const q=document.getElementById('autres');q.style.display=v?'':'none';q.classList.toggle('on',ACTIFS.has('autres'));
   q.textContent=`${THEMES.autres.label} : ${total('autres')} noms`;q.onclick=()=>choisir('autres');
   document.getElementById('regles').style.display=ACTIFS.has('mouvements')?'':'none';
@@ -1023,10 +1033,10 @@ function liste(){
   [...par.keys()].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'})).forEach(n=>{
     const g=document.createElement('div');g.className='commune-group';g.innerHTML=`<div class="commune-title">${esc(n)}</div>`;
     par.get(n).forEach(i=>{
-      const d=i.vv.map(v=>v.date).filter(Boolean).sort(), dt=d.length?fmtDate(d[0])+(d[0]!==d[d.length-1]?' – '+fmtDate(d[d.length-1]):''):(i.ve[0]?i.ve[0].periode:'');
+      const d=i.vv.map(v=>v.date).filter(Boolean).sort(), dt=d.length&&i.t==='deportes'?mois(d[0]):d.length?fmtDate(d[0])+(d[0]!==d[d.length-1]?' – '+fmtDate(d[d.length-1]):''):(i.ve[0]?i.ve[0].periode:'');
       const mv=i.t==='mouvements'&&!i.memo;
       const nom=mv?[...new Set(i.ve.map(e=>FAM[e.famille].court))].join(' · '):i.memo?i.titre+' ('+i.memo.court+')':i.lieu||i.titre;
-      const fin=i.memo?'lieu de mémoire':mv?(i.ve.length>1?i.ve.length+' organisations':''):i.t==='combats'?(i.vv.length?pl(i.vv.length,'tué','tués'):''):i.vv.length?pl(i.vv.length,'victime','victimes'):'';
+      const fin=i.memo?'lieu de mémoire':mv?(i.ve.length>1?i.ve.length+' organisations':''):i.t==='combats'?(i.vv.length?pl(i.vv.length,'tué','tués'):''):i.vv.length?i.t==='deportes'?resume([i]):pl(i.vv.length,'victime','victimes'):'';
       const e=document.createElement('div');e.className='ev';
       e.innerHTML=`<span class="bar" style="background:${mv?fondFam([i.ve[0]]):THEMES[i.t].color}"></span><div><div class="lieu">${esc(nom)}</div><div class="meta">${esc([dt,fin].filter(Boolean).join(' · '))}</div></div>`;
       e.onclick=()=>aller(i);g.appendChild(e);});
@@ -2673,6 +2683,12 @@ Hostun,Village et environs (lieu précis non situé),1944-08-21,"Michel PÉROTIN
 Saint-Maurice-en-Trièves,Village (lieu-dit « Le Village »),1944-08-04,Robert ADAGE,"Dessinateur grenoblois de 22 ans, Armée secrète, agent de liaison rescapé du Vercors ; pris dans un verger avec Raymond Giroud et exécuté le soir même, vers 22 heures",résistant,,"Maitron — notice ADAGE Robert, Marc, Charles"
 Saint-Maurice-en-Trièves,Village (lieu-dit « Le Village »),1944-08-04,Raymond GIROUD « Planche »,"Cultivateur de 28 ans, de Chichilianne, Armée secrète, agent de liaison rescapé du Vercors ; pris dans un verger avec Robert Adage et exécuté le soir même, vers 22 heures",résistant,,"Maitron — notice GIROUD Raymond, Marius, Lucien ; Pionniers du Vercors, « À Chichilianne, en hommage à Raymond Giroud »"
 Saint-Maurice-en-Trièves,Les Boissières,1944-07-20,André DAGAND,"Victime civile — bûcheron de 22 ans, né à Lyon, réfractaire au Service du travail obligatoire, abattu vers 11 heures en traversant la route pour échapper aux troupes allemandes",civil,,"Maitron — notice DAGAND André, Georges"
+Gresse-en-Vercors,Village et environs (lieu précis non situé),1944-07-23,Louise MARTIN-DHERMONT née VALLIER,"47 ans, mère d'Edmond et de Marcel, fusillés devant elle le 4 juillet ; arrêtée le 23 juillet 1944, torturée à Grenoble, déportée de Lyon le 11 août, morte à Ravensbrück le 24 ou le 25 décembre 1944",déporté,,"Maitron, notice MARTIN-DHERMONT Edmond ; Journal officiel, arrêté du 10 novembre 1994 ; Fondation pour la Mémoire de la Déportation, transport parti de Lyon le 11 août 1944"
+Gresse-en-Vercors,Village et environs (lieu précis non situé),1944-07-23,Marie-Louise MARTIN née ALLOUARD,"48 ans, arrêtée avec son mari Émile pendant l'opération du 21 au 24 juillet 1944, déportée de Lyon le 11 août, passée par Buchenwald, morte à Ravensbrück le 24 février 1945",déporté,,"Journal officiel, arrêté du 10 novembre 1994 ; Fondation pour la Mémoire de la Déportation, transport parti de Lyon le 11 août 1944"
+Gresse-en-Vercors,Village et environs (lieu précis non situé),1944-07-23,Émile MARTIN,"55 ans, arrêté avec sa femme Marie-Louise, déporté de Lyon le 11 août 1944 à Natzweiler, transféré à Dachau et à Mauthausen, mort au camp annexe de Melk le 11 décembre 1944",déporté,,"Journal officiel, arrêté du 10 novembre 1994 ; Fondation pour la Mémoire de la Déportation, transport parti de Lyon le 11 août 1944"
+Gresse-en-Vercors,Village et environs (lieu précis non situé),1944-07-23,Émile OGIER,"Cultivateur de 18 ans, déporté de Lyon le 11 août 1944 à Natzweiler, transféré à Dachau et à Mauthausen, mort au camp annexe de Melk le 27 décembre 1944",déporté,,"Troisième Monument de Mauthausen, matricule 98792 ; Fondation pour la Mémoire de la Déportation, transport parti de Lyon le 11 août 1944"
+Gresse-en-Vercors,Village et environs (lieu précis non situé),1944-07-23,André MOUTTET,"24 ans, déporté de Lyon le 11 août 1944 à Natzweiler, transféré à Dachau, à Mauthausen et à Melk, libéré à Ebensee le 6 mai 1945, mort dans un hôpital parisien le 30 juin 1945",déporté,,"Fondation pour la Mémoire de la Déportation, transport parti de Lyon le 11 août 1944 ; Geneawiki, monument aux morts de Gresse-en-Vercors"
+Gresse-en-Vercors,Village et environs (lieu précis non situé),1944-07-23,Noël MOUTTET,"24 ans, né à Arles, maquis du Vercors ; mort au camp de Dautmergen, annexe de Natzweiler, le 3 janvier 1945 (date et circonstances de l'arrestation à confirmer)",déporté,,"Journal officiel, arrêté du 31 juillet 1997 ; Geneawiki, monument aux morts de Gresse-en-Vercors"
 `;
 </script>
 </body>
