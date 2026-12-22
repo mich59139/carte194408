@@ -1,5 +1,6 @@
 /* Territoire de chaque commune, pour le filtre du mémorial. Une commune absente reste sans territoire. */
 window.TERRITOIRES={
+"Montélimar": "Drôme",
 "Allemont (Allemond)": "Oisans et Romanche",
 "Allevard": "Grésivaudan",
 "Apprieu": "Voironnais et Saint-Marcellin",
