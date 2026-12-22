@@ -1,0 +1,98 @@
+/* Accueil, parcours guidés et fiches de lieux. À charger après les styles de index.html. */
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.side-actions button{font:600 14px/1.2 "Source Sans 3",sans-serif;padding:10px 8px;border-radius:9px;border:1px solid #b9ad9c;background:#fff;color:var(--ink);cursor:pointer}
+.side-actions button.fort{background:#3a322b;border-color:#3a322b;color:#fff}
+.side-actions button:hover{filter:brightness(.96)}
+h1{font-size:25px}
+.sub{font-size:14px}
+#aide,.multi,#autres{font-size:13.5px}
+.chip{font-size:13px}.rb-t{font-size:11.5px}
+.ev .lieu{font-size:14px}.ev .meta{font-size:13px}
+.commune-title{font-size:16px}
+.side-foot{font-size:13px}
+.side-foot button{font:inherit;color:#473f38;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.fond-doux{filter:saturate(.5) contrast(.88) brightness(1.06)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c8650a;outline-offset:2px}
+
+/* ---- Accueil ---- */
+#accueil{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(43,38,34,.55)}
+#accueil.ouvert{display:flex}
+.ac{width:min(1080px,100%);height:min(720px,100%);background:#fdfbf7;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+.ac-tete{padding:26px 36px 0;background:#f4f1ec;border-bottom:1px solid var(--line);position:relative}
+.ac-tete h2{font:700 38px/1.05 "Crimson Pro",Georgia,serif;margin:0 48px 4px 0}
+.ac-tete p{margin:0 48px 0 0;font-size:17px;color:#5a514a}
+.ac-x{position:absolute;right:20px;top:20px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.ac-onglets{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.ac-onglets button{font:600 16px/1 "Source Sans 3",sans-serif;padding:13px 16px;border:0;border-bottom:3px solid transparent;background:none;color:#5a514a;cursor:pointer;white-space:nowrap}
+.ac-onglets button[aria-selected=true]{color:var(--ink);border-color:#9e2a23}
+.ac-corps{flex:1;overflow-y:auto;padding:28px 36px 24px;font-size:17px;line-height:1.55}
+.ac-corps section{display:none}.ac-corps section.on{display:block}
+.ac-corps h3{font:600 22px/1.2 "Crimson Pro",Georgia,serif;margin:0 0 8px}
+.ac-corps p{margin:0 0 12px}
+.ac-2{display:grid;grid-template-columns:1fr 1fr;gap:10px 44px}
+.ac-n{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0 0}
+.ac-n div{padding:14px 16px;border-left:1px solid var(--line);font-size:15px;line-height:1.3;color:#5a514a}
+.ac-n div:first-child{border-left:0;padding-left:0}
+.ac-n b{display:block;font:700 34px/1.1 "Crimson Pro",Georgia,serif;color:var(--c)}
+.ac-corps .ac-sig{margin:18px 0 0;font-size:15px;color:#5a514a}
+.ac-pied{padding:16px 36px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap}
+.ac-pied button,.pc-choix button{font:600 16px/1.2 "Source Sans 3",sans-serif;padding:12px 20px;border-radius:9px;border:1px solid #b9ad9c;background:#fff;color:var(--ink);cursor:pointer}
+.ac-pied .fort,.pc-choix button{background:#9e2a23;border-color:#9e2a23;color:#fff}
+.pc-choix{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pc-choix article{border:1px solid var(--line);background:#fff;border-radius:10px;padding:22px 24px;display:flex;flex-direction:column}
+.pc-choix article p{flex:1}
+.pc-choix article .nb{flex:none;font-size:15px;color:#5a514a}
+.pc-choix button{align-self:flex-start}
+.ac-src{columns:2;column-gap:44px;margin:0;padding:0;list-style:none;font-size:16px}
+.ac-src li{break-inside:avoid;margin:0 0 12px}
+
+/* ---- Parcours guidé ---- */
+#parcours{display:none;position:absolute;z-index:1100;left:16px;top:16px;width:390px;max-height:calc(100% - 175px);background:#fdfbf7;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 28px rgba(43,38,34,.3);flex-direction:column;overflow:hidden}
+.en-parcours #parcours{display:flex}
+.en-parcours #mapwrap .leaflet-top.leaflet-left,.en-parcours #sel,.en-parcours #barre{display:none!important}
+.pg-t{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 18px;background:#3a322b;color:#fff;font-size:14px}
+.pg-t span{flex:1}
+.pg-t button{font:600 14px/1 "Source Sans 3",sans-serif;color:#fff;background:none;border:1px solid rgba(255,255,255,.5);border-radius:7px;padding:8px 11px;cursor:pointer}
+.pg-c{padding:16px 18px 6px;overflow-y:auto;font-size:16px;line-height:1.5;color:var(--ink)}
+.pg-c .quand{font-weight:600;color:#9e2a23;margin:0}
+.pg-c h2{font:700 25px/1.12 "Crimson Pro",Georgia,serif;margin:2px 0 8px}
+.pg-c p{margin:0 0 10px}
+.pg-noms{border-top:1px solid var(--line);padding-top:9px;margin-bottom:10px;font-size:15px}
+.pg-noms b{display:block;margin-bottom:2px}
+.pg-c .src{font-size:13px;line-height:1.4;color:var(--muted)}
+.pg-p{display:flex;align-items:center;gap:8px;padding:11px 18px 13px;border-top:1px solid var(--line)}
+.pg-p button{font:600 15px/1 "Source Sans 3",sans-serif;padding:12px 14px;border-radius:8px;border:1px solid #b9ad9c;background:#fff;color:var(--ink);cursor:pointer}
+.pg-p button:disabled{opacity:.4;cursor:default}
+.pg-p .fort{background:#9e2a23;border-color:#9e2a23;color:#fff;margin-left:auto}
+.pg-j{height:4px;background:#e2dcd2}.pg-j i{display:block;height:100%;background:#9e2a23}
+.pg-ici{width:64px;height:64px;border-radius:50%;border:4px solid #9e2a23;background:rgba(158,42,35,.12);box-shadow:0 0 0 3px #fff;box-sizing:border-box}
+
+/* ---- Fiches de lieux ---- */
+.pp-c{font-size:21px;line-height:1.15;padding-right:14px}
+.pp-l{font-size:15px;margin-bottom:9px}
+.pp-badge{font-size:13px;padding:3px 10px}
+.pp-row{font-size:14.5px;line-height:1.42;margin:4px 0}
+.pp-victims{font-size:14.5px;line-height:1.4}
+.pp-victims ul{list-style:none;padding:0;margin:4px 0 0}
+.pp-victims li{padding:8px 0;margin:0;border-top:1px solid #eee7dc}
+.v-n{font-weight:600;font-size:15.5px}
+.v-s{color:#403a34}
+.v-src,.pp-src{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.rs-org{font-size:15.5px}.rs-ind{font-size:13px}
+.pp-voir{font-size:14px}.pp-gm{font-size:14px;padding:8px 13px}
+.pp-g summary{font-size:15px;padding:9px 0}
+
+@media(max-width:760px){
+  #accueil{padding:0}.ac{height:100%;border-radius:0}
+  .ac-tete{padding:18px 18px 0}.ac-tete h2{font-size:29px}.ac-tete p{font-size:16px}
+  .ac-x{right:12px;top:12px}
+  .ac-onglets{gap:0;margin-left:-8px;margin-right:-8px}.ac-onglets button{padding:12px 7px;font-size:14px}
+  .ac-corps{padding:20px 18px}.ac-pied{padding:12px 18px}.ac-pied button{flex:1}
+  .ac-2,.pc-choix{grid-template-columns:1fr}
+  .ac-n{grid-template-columns:1fr 1fr}.ac-n div{padding:10px 12px}.ac-n div:nth-child(odd){border-left:0;padding-left:0}
+  .ac-src{columns:1}
+  .en-parcours #timeline,.en-parcours .toggle{display:none!important}
+  #parcours{left:0;right:0;top:auto;bottom:0;width:auto;max-height:56%;border-radius:14px 14px 0 0}
+  .pg-c{padding:12px 16px 4px}.pg-c h2{font-size:22px}
+}
+@media(max-height:640px) and (min-width:761px){.en-parcours #timeline{display:none}#parcours{max-height:calc(100% - 32px)}}

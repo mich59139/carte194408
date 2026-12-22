@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
-<title>Dauphiné 1944</title>
-<meta name="description" content="Carte interactive du Dauphiné en 1944 (Grenoble, Oisans, Romanche, Matheysine, Vercors, Grésivaudan, Lautaret, Drôme, Hautes-Alpes) — mémoire des victimes de la répression nazie." />
+<title>Dauphiné 1940-1944 : la Résistance, les combats, les victimes</title>
+<meta name="description" content="Carte interactive de la Résistance en Dauphiné de 1940 à 1944 (Grenoble, Oisans, Romanche, Matheysine, Vercors, Grésivaudan, Lautaret, Drôme, Hautes-Alpes) : mouvements, combats et victimes de la répression nazie." />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
@@ -144,6 +144,7 @@
     #barre button.on{background:var(--c);border-color:var(--c);color:#fff}
   }
 </style>
+<link rel="stylesheet" href="css/accueil.css" />
 </head>
 <body>
 <div id="app">
@@ -152,8 +153,9 @@
   </button>
   <aside id="sidebar">
     <div class="side-head">
-      <h1>Dauphiné 1944</h1>
-      <p class="sub">Mémoire des victimes de la répression nazie</p>
+      <h1>Dauphiné 1940-1944</h1>
+      <p class="sub">La Résistance, les combats et les victimes de la répression nazie</p>
+      <div class="side-actions"><button class="fort" data-ouvre="parcours">Parcours guidés</button><button data-ouvre="presentation">Présentation</button></div>
     </div>
     <div class="side-scroll">
       <div id="themes"></div>
@@ -168,12 +170,13 @@
       <div id="list"></div>
     </div>
     <div class="side-foot" id="foot">
-      Cliquez un lieu pour le situer. Données : <code>data/victimes.csv</code> et <code>data/resistance_dauphine_1940_1944.csv</code>.
+      Cliquez un lieu pour ouvrir sa fiche. <button data-ouvre="sources">Sources</button> · <button data-ouvre="aide">Mode d'emploi</button>
     </div>
   </aside>
   <div id="mapwrap">
     <div id="map"></div>
     <div id="barre"></div>
+    <div id="parcours" role="region" aria-label="Parcours guidé"></div>
     <button id="sel" style="display:none" title="Tout réafficher"></button>
     <div id="timeline">
       <div id="tl-top"><div><b>Chronologie</b> <span id="tl-quoi"></span></div><div id="tl-vues"></div><span id="tl-cur"></span></div>
@@ -189,9 +192,63 @@
   </div>
 </div>
 
+<div id="accueil" role="dialog" aria-modal="true" aria-labelledby="ac-titre">
+  <div class="ac">
+    <div class="ac-tete">
+      <h2 id="ac-titre">Dauphiné 1940-1944</h2>
+      <p>La Résistance, les combats et les victimes de la répression nazie</p>
+      <button class="ac-x" id="ac-x" aria-label="Fermer et voir la carte">×</button>
+      <div class="ac-onglets" role="tablist">
+        <button role="tab" data-o="presentation">Présentation</button><button role="tab" data-o="parcours">Parcours guidés</button><button role="tab" data-o="sources">Sources</button><button role="tab" data-o="aide">Mode d'emploi</button>
+      </div>
+    </div>
+    <div class="ac-corps">
+      <section data-o="presentation">
+        <div class="ac-2">
+          <div><p>De juin 1940 à août 1944, des groupes de résistance se sont formés en Dauphiné, des maquis s'y sont installés et des combats s'y sont livrés. La répression menée par les troupes allemandes et par la Milice a frappé des résistants et des habitants.</p>
+          <p>Cette carte situe les lieux de cette histoire, de l'Oisans au Vercors, de Grenoble à la Drôme et aux Hautes-Alpes.</p></div>
+          <div><p>Chaque repère ouvre une fiche qui donne les noms, les dates, les circonstances connues et la source de l'information.</p>
+          <p>Le recensement reste ouvert. Certains emplacements sont approximatifs, plusieurs victimes n'ont jamais été identifiées et des récits se contredisent : les fiches le signalent.</p></div>
+        </div>
+        <div class="ac-n" id="ac-nb"></div>
+        <p class="ac-sig">Carte réalisée par Michel Thuillier, membre des Amis de l'Histoire du Pays Vizillois</p>
+      </section>
+      <section data-o="parcours"><div class="pc-choix" id="ac-parcours"></div></section>
+      <section data-o="sources">
+        <h3>Les victimes</h3>
+        <p>Les noms et les circonstances proviennent principalement du <a href="https://maitron.fr/" target="_blank" rel="noopener">Maitron</a>, dictionnaire biographique en ligne. Chaque fiche cite la notice ou le document utilisé.</p>
+        <h3>Les mouvements, les maquis et les combats</h3>
+        <ul class="ac-src">
+          <li>Julien Guillon, <i>Dessiner le territoire de la Résistance</i>, thèse, Saint-Étienne, 2011.</li>
+          <li>Jean Paquet, <i>Les Alpes, foyer de résistance</i>.</li>
+          <li>« Lanvin », <i>Les combats d'août 1944 en Oisans</i>, rapport du secteur 1.</li>
+          <li>Commandant Lanvin, « Oisans », livret de la cérémonie du 5 mai 1968 au mémorial de l'Infernet.</li>
+          <li>Lieutenant Menton, « Le combat des Grandes-Rousses », dans <i>La France des maquis</i>.</li>
+          <li>Paul Gaujac, « Le maquis colonial de l'Oisans », revue <i>Militaria</i>.</li>
+          <li>J. Martel, <i>Un curé entre la Milice et le Maquis</i>.</li>
+          <li>C. Besson-Ségui et P. Bourgeat, <i>Des Polonais militaires ou réfugiés présents au Bourg-d'Oisans, 1940-1945</i>, 2024.</li>
+          <li><i>Dauphiné, haut lieu de la Résistance : Vercors, Oisans, Grésivaudan</i>, brochure, 1961.</li>
+          <li>Musée de la Résistance en ligne ; musée d'histoire et d'archéologie de l'Alpe d'Huez.</li>
+        </ul>
+      </section>
+      <section data-o="aide">
+        <div class="ac-2">
+          <div><h3>Choisir ce que montre la carte</h3><p>Les quatre cases colorées affichent les mouvements, les combats, les victimes civiles ou les victimes résistantes. La case « Superposer plusieurs thèmes » permet d'en réunir plusieurs.</p></div>
+          <div><h3>Aller à un endroit</h3><p>Le menu « Aller à… » limite la carte à un secteur ou à une commune. « Tout voir » rétablit l'ensemble.</p></div>
+          <div><h3>Choisir une période</h3><p>La chronologie, sous la carte, propose l'ensemble, une année ou le seul mois d'août 1944. Les deux curseurs resserrent la période.</p></div>
+          <div><h3>Lire les repères</h3><p>Un chiffre indique plusieurs noms ou plusieurs lieux réunis : il suffit de cliquer pour s'approcher. Un losange en pointillé signale un emplacement indicatif.</p></div>
+          <div><h3>Changer le fond de carte</h3><p>Le bouton en haut à droite de la carte propose le plan, les photographies aériennes, y compris celles des années 1950-1965, ainsi que la carte de 1950.</p></div>
+        </div>
+      </section>
+    </div>
+    <div class="ac-pied"><button class="fort" id="ac-guide">Suivre un parcours guidé</button><button id="ac-libre">Explorer la carte librement</button></div>
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="js/accueil.js"></script>
 <script>
 function nkey(s){return String(s==null?'':s).replace(/[‘’ʼ`]/g,"'").replace(/\s+/g,' ').trim();}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -556,17 +613,17 @@ Object.keys(COORDS_RAW).forEach(k=>{COORDS[nkey(k)]=COORDS_RAW[k];});
 const map=L.map('map',{zoomControl:true}).setView([45.07,5.82],12);
 
 // Fonds de carte sans clé d'API : OpenStreetMap + Géoplateforme IGN (data.geopf.fr)
-function ign(layer,format,maxNative){
+function ign(layer,format,maxNative,classe){
   const l=L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER='+layer+
     '&STYLE=normal&FORMAT='+format+'&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',
-    {maxZoom:19,maxNativeZoom:maxNative,attribution:'© <a href="https://www.ign.fr/">IGN</a> – Géoplateforme'});
+    {maxZoom:19,maxNativeZoom:maxNative,className:classe||'',attribution:'© <a href="https://www.ign.fr/">IGN</a> – Géoplateforme'});
   // La Géoplateforme renvoie parfois une erreur passagère, que le navigateur garde en cache 3 semaines : on retente une fois
   l.on('tileerror',e=>{const t=e.tile;if(t.dataset.retry)return;t.dataset.retry=1;
     setTimeout(()=>{t.src=t.src.split('&_r=')[0]+'&_r='+Date.now();},1000);});
   return l;
 }
 const FONDS={
-  'Plan IGN':ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png',19),
+  'Plan IGN':ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','image/png',19,'fond-doux'),
   'Plan clair':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,className:'fond-clair',attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}),
   'Photos aériennes':ign('ORTHOIMAGERY.ORTHOPHOTOS','image/jpeg',19),
@@ -574,15 +631,15 @@ const FONDS={
   'Carte IGN 1950':ign('GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN50.1950','image/jpeg',15)
 };
 let fond='Plan IGN';
-try{const f=localStorage.getItem('fond');if(FONDS[f])fond=f;}catch(e){}
+try{const f=localStorage.getItem('fond2');if(FONDS[f])fond=f;}catch(e){}
 FONDS[fond].addTo(map);
 L.control.layers(FONDS,null,{position:'topright',collapsed:true}).addTo(map);
-map.on('baselayerchange',e=>{try{localStorage.setItem('fond',e.name);}catch(err){}});
+map.on('baselayerchange',e=>{try{localStorage.setItem('fond2',e.name);}catch(err){}});
 
 // ===== Quatre thèmes, un seul à la fois (sauf si l'on choisit de superposer) =====
 const THEMES={
   mouvements:{label:'Mouvements de résistance',court:'Mouvements',color:'#3f6b4a',unite:'lieux',aide:'La couleur du losange dit le mouvement, le chiffre le nombre d’organisations.'},
-  combats:{label:'Combats',court:'Combats',color:'#2c4a7c',unite:'lieux',aide:'Lieux où l’on s’est battu. Sur un groupe, le chiffre dit le nombre de lieux.'},
+  combats:{label:'Combats',court:'Combats',color:'#2c4a7c',unite:'lieux',aide:'Lieux des combats. Sur un groupe, le chiffre dit le nombre de lieux.'},
   civils:{label:'Victimes civiles',court:'Civils',color:'#8a6d3b',unite:'noms',aide:'Le chiffre dit le nombre de victimes.'},
   resistants:{label:'Victimes résistantes',court:'Résistants',color:'#9e2a23',unite:'noms',aide:'Le chiffre dit le nombre de victimes.'},
   autres:{label:'Qualité non établie',court:'Non établie',color:'#6b645c',unite:'noms',aide:'Les sources ne disent pas si ces victimes étaient civiles ou résistantes.'}
@@ -721,8 +778,8 @@ function volet(v){
 }
 function victimesHTML(victims){
   const dates=new Set(victims.map(v=>v.date)).size>1;
-  const li=v=>{let s=v.t==='civils'?v.statut.replace(/^Victime civile — /,''):v.statut;
-    return `<li>${esc(v.nom)}${s?' — '+esc(s):''}${dates&&v.date?` <span class="pp-d">(${esc(fmtDate(v.date).replace(/ 1944$/,''))})</span>`:''}</li>`;};
+  const li=v=>{let s=v.t==='civils'?v.statut.replace(/^Victime civile — /,''):v.statut;s=s.charAt(0).toUpperCase()+s.slice(1);
+    return `<li><div class="v-n">${esc(v.nom)}</div>${s?`<div class="v-s">${esc(s)}</div>`:''}${dates&&v.date?`<div class="v-s">${esc(fmtDate(v.date))}</div>`:''}${v.source?`<div class="v-src">Source : ${esc(v.source.replace(' — ',', '))}</div>`:''}</li>`;};
   if(victims.length<LISTE_LONGUE)return `<ul>${victims.map(li).join('')}</ul>`;
   const par=VOLETS.map(()=>[]);victims.forEach(v=>par[volet(v)].push(v));
   return VOLETS.map((l,i)=>par[i].length?`<details class="pp-g"><summary>${l} <b>${par[i].length}</b></summary><ul>${par[i].sort((a,b)=>a.date.localeCompare(b.date)).map(li).join('')}</ul></details>`:'').join('');
@@ -730,22 +787,22 @@ function victimesHTML(victims){
 function evtHTML(e,avecFam){
   const f=FAM[e.famille]||{color:'#555',court:e.famille};
   return `<div class="rs-e">`+(avecFam?`<span class="pp-badge" style="background:${f.color};margin-bottom:0">${esc(f.court)}</span>`:'')+
-    `<div class="rs-org">${esc(e.organisation)}${e.unite?' — '+esc(e.unite):''}</div>`+
+    `<div class="rs-org">${esc(e.organisation)}${e.unite?', '+esc(e.unite):''}</div>`+
     (e.role?`<div class="pp-row">Rôle : ${esc(e.role)}</div>`:'')+(e.responsable?`<div class="pp-row">Responsable : ${esc(e.responsable)}</div>`:'')+
-    `<div class="pp-row">📅 ${esc(e.periode)}</div>`+(e.precision==='zone'||e.precision==='approx'?`<div class="rs-ind">Emplacement indicatif</div>`:'')+
+    `<div class="pp-row">${esc(e.periode)}</div>`+(e.precision==='zone'||e.precision==='approx'?`<div class="rs-ind">Emplacement indicatif</div>`:'')+
     (e.description?`<div class="pp-row" style="margin-top:4px">${esc(e.description)}</div>`:'')+(e.source?`<div class="pp-src">Source : ${esc(e.source)}</div>`:'')+`</div>`;
 }
 function fenetre(it){
   const T=THEMES[it.t], gm=`<a class="pp-gm" href="${gmaps(it.lat,it.lng)}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>`;
   let h=`<div class="pp-c">${esc(it.titre)}</div>`+(it.sous?`<div class="pp-l">${esc(it.sous)}</div>`:'');
-  if(it.memo){const m=it.memo;h+=`<span class="pp-badge" style="background:${T.color}">Lieu de mémoire</span><div class="pp-row">📅 ${esc(m.periode)}</div><div class="pp-victims">${esc(m.texte)}</div><div class="pp-src">Source : ${esc(m.source)}</div>`;}
+  if(it.memo){const m=it.memo;h+=`<span class="pp-badge" style="background:${T.color}">Lieu de mémoire</span><div class="pp-row">${esc(m.periode)}</div><div class="pp-victims">${esc(m.texte)}</div><div class="pp-src">Source : ${esc(m.source)}</div>`;}
   else if(it.t==='mouvements')h+=`<div class="rs-list">${it.ve.map(e=>evtHTML(e,true)).join('')}</div>`;
   else{
     const n=it.vv.length, d=it.vv.map(v=>v.date).filter(Boolean).sort();
     h+=`<span class="pp-badge" style="background:${T.color}">${T.label}</span>`;
-    if(d.length)h+=`<div class="pp-row">📅 ${esc(d[0]===d[d.length-1]?fmtDate(d[0]):fmtDate(d[0])+' – '+fmtDate(d[d.length-1]))}</div>`;
+    if(d.length)h+=`<div class="pp-row">${esc(d[0]===d[d.length-1]?fmtDate(d[0]):fmtDate(d[0])+' – '+fmtDate(d[d.length-1]))}</div>`;
     h+=`<div class="pp-victims longue">`+(it.ve.length?`<div class="rs-list" style="max-height:none">${it.ve.map(e=>evtHTML(e,false)).join('')}</div>`:'')+
-      (n?`<b>${it.t==='combats'?'Tués au combat':'Victimes'} (${n}) :</b>${it.t==='combats'?'<ul>'+it.vv.map(v=>`<li>${esc(v.nom)} — ${esc(v.statut)}</li>`).join('')+'</ul>':victimesHTML(it.vv)}`:'')+`</div>`;
+      (n?`<b>${it.t==='combats'?'Tués au combat':'Victimes'} (${n}) :</b>${victimesHTML(it.vv)}`:'')+`</div>`;
   }
   // Le même lieu dans les autres thèmes
   const autres=ITEMS.filter(o=>o!==it&&o.cle&&o.cle===it.cle);
@@ -762,8 +819,8 @@ function ajouter(it){
   it.communes=it.commune.split(' / ').map(cleCom);
   it.secteurs=SECTEURS.map((x,i)=>x.p.some(a=>dansContour(it.lat,it.lng,a))?i:-1).filter(i=>i>=0);
   it.vict=it.vict||[];it.evts=it.evts||[];it.ve=it.evts;it.vv=it.vict;
-  it.marker=L.marker([it.lat,it.lng],{it}).bindPopup(()=>fenetre(it),{maxWidth:320,minWidth:210,autoPanPaddingTopLeft:[10,window.innerWidth<=760?66:10],autoPanPaddingBottomRight:[10,10]})
-    .bindTooltip(()=>esc(it.titre)+(it.memo?'':' — '+(it.vv.length||it.t==='mouvements'?resume([it]):esc((it.ve[0]||{}).role||''))),{direction:'top'});
+  it.marker=L.marker([it.lat,it.lng],{it}).bindPopup(()=>fenetre(it),{maxWidth:Math.min(390,window.innerWidth-50),minWidth:240,autoPanPaddingTopLeft:[10,window.innerWidth<=760?66:10],autoPanPaddingBottomRight:[10,10]})
+    .bindTooltip(()=>esc(it.titre)+(it.memo?'':' : '+(it.vv.length||it.t==='mouvements'?resume([it]):esc((it.ve[0]||{}).role||''))),{direction:'top'});
   ITEMS.push(it);return it;
 }
 
@@ -777,7 +834,7 @@ function construire(victimes,resist){
   victimes.forEach(r=>{
     const commune=(r.commune||'').trim(), lieu=(r.lieu_dit||'').trim();if(!commune&&!lieu)return;
     const cle=nkey(commune+'_'+lieu);if(!lieux.has(cle))lieux.set(cle,{commune,lieu,v:[]});
-    const v={nom:r.nom||'',statut:r.statut||'',date:r.date||'',combat:r.combat==='oui',t:QUALITE[r.qualite]||'autres'};
+    const v={nom:r.nom||'',statut:r.statut||'',date:r.date||'',source:r.source||'',combat:r.combat==='oui',t:QUALITE[r.qualite]||'autres'};
     lieux.get(cle).v.push(v);VICTIMES.push(v);
   });
   lieux.forEach((g,cle)=>{
@@ -804,11 +861,12 @@ function construire(victimes,resist){
     const c=[...new Set(s.evts.map(e=>e.commune))].join(' / ');
     ajouter({t:'mouvements',commune:c,titre:c,sous:[...new Set(s.evts.map(e=>e.lieu_dit).filter(Boolean))].join(' · '),lat:p[0],lng:p[1],evts:s.evts});
   });
-  LIEUX_MEMOIRE.forEach(m=>ajouter({t:'mouvements',memo:m,commune:m.commune,titre:m.titre,sous:m.commune+' — '+m.lieu,lat:m.lat,lng:m.lng,
+  LIEUX_MEMOIRE.forEach(m=>ajouter({t:'mouvements',memo:m,commune:m.commune,titre:m.titre,sous:m.commune+', '+m.lieu,lat:m.lat,lng:m.lng,
     evts:[{memo:true,organisation:m.titre,lieu_dit:m.court,periode:m.periode,date_debut:m.debut,date_fin:m.fin}]}));
   if(!ok.length)ACTIFS=new Set(['resistants']);
   reglesMouvements();poignees();periode(VUE);changer();toutVoir();
   setTimeout(()=>map.invalidateSize(),200);
+  demarrerAccueil();
   if(noCoords)console.warn(noCoords+' lieu(x) sans coordonnées (ignorés)');
 }
 
@@ -886,7 +944,7 @@ function choixCommune(){
   const s=document.getElementById('communeSelect'), l=new Set(ITEMS.filter(i=>ACTIFS.has(i.t)).flatMap(i=>i.communes));
   if(SEL[0]==='c')l.add(SEL.slice(2));
   const noms=[...l].sort((a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'}));
-  s.innerHTML='<option value="">— Aller à… —</option><optgroup label="Secteurs">'+SECTEURS.map((x,i)=>`<option value="s:${i}">${x.l}</option>`).join('')+
+  s.innerHTML='<option value="">Aller à…</option><optgroup label="Secteurs">'+SECTEURS.map((x,i)=>`<option value="s:${i}">${x.l}</option>`).join('')+
     '</optgroup><optgroup label="Communes">'+noms.map(n=>`<option value="c:${esc(n)}">${esc(NOMS.get(n))}</option>`).join('')+'</optgroup>';
   s.value=SEL;s.onchange=()=>selectionner(s.value);
 }
@@ -961,7 +1019,7 @@ document.getElementById('multi').onchange=e=>{MULTI=e.target.checked;if(!MULTI&&
 
 const secours=()=>Papa.parse(EMBEDDED_CSV.trim(),{header:true,skipEmptyLines:true}).data;
 const lire=f=>new Promise(r=>Papa.parse(f+'?cb='+Date.now(),{download:true,header:true,skipEmptyLines:true,complete:({data})=>r(data||[]),error:()=>r([])}));
-if(location.protocol==='file:')setTimeout(()=>construire(secours(),[]));
+if(location.protocol==='file:')setTimeout(()=>construire(secours(),window.RESISTANCE_CSV?Papa.parse(window.RESISTANCE_CSV,{header:true,skipEmptyLines:true}).data:[]));
 else Promise.all([lire('data/victimes.csv'),lire('data/resistance_dauphine_1940_1944.csv')]).then(([v,r])=>construire(v.length?v:secours(),r));
 
 // Données de secours (aperçu local) — identiques à data/victimes.csv
