@@ -103,6 +103,23 @@ Object.assign(PARCOURS,{
   {q:"26 juillet 1944",t:"Beauvoir-en-Royans, Les Chaussères",v:[['Beauvoir','Les Chauss',['1944-07-26']]],x:"Des résistants faits prisonniers sont remis à la Milice puis exécutés."},
   {q:"27 et 28 juillet 1944",t:"La grotte de la Luire",z:13,v:[['Saint-Agnan','Grotte',['1944-07-24','1944-07-25','1944-07-27']],['Saint-Agnan','Pont des Oules',['1944-07-28']]],x:"L'hôpital du maquis s'était réfugié dans la grotte. Des blessés y sont pris et exécutés. D'autres sont emmenés au pont des Oules, contraints de creuser leur tombe puis fusillés le 28 juillet."},
   {q:"14 août 1944",t:"Grenoble, les fusillés du cours Berriat",z:15,f:'dp-03',v:[['Grenoble','Angle cours Berriat et rue Amp',['1944-08-14']]],x:"Vingt résistants sont fusillés en représailles à l'angle du cours Berriat et de la rue Ampère. Plusieurs venaient de Villard-de-Lans."}]},
+ 'nord-isere':{groupe:'s',secteur:"Nord-Isère",titre:"Nord-Isère, 1940 à juin 1944",periode:"1940 à juin 1944",etapes:['mvt-19','mvt-08','mvt-09','mvt-11','mvt-14','mvt-13',
+  {q:"15 février 1944",t:"Salagnon, les sept de La Croix-Sicard",v:[['Salagnon','La Croix-Sicard',['1944-02-15']]],x:"Sept jeunes gens se cachent dans une maison à l'orée d'un bois. Dénoncés, ils sont exécutés à l'aube."},
+  {q:"30 mai et 9 juin 1944",t:"Communay, le bois de Cornavent",v:[['Communay','Bois de Cornavent',['1944-05-30','1944-06-09']]],x:"Joseph Muray et Jean Tardy, de Vienne, sont exécutés le 30 mai, quelques jours après la rafle du 25 mai dans leur ville. Le 9 juin, dix-neuf prisonniers sortis de Montluc, à Lyon, sont exécutés au même endroit."},
+  {q:"8 juin 1944",t:"Chanas, l'attaque du garage Rolland",f:'mvt-146',v:[['Chanas','Garage Rolland',['1944-06-08']]]},
+  {q:"11 juin 1944",t:"La Folatière, les gendarmes de La Tour-du-Pin",f:'mvt-147',v:[['Le Pont-de-Beauvoisin','Reculfort',['1944-06-11']]]},
+  {q:"18 juin 1944",t:"Vernioz, la ferme attaquée au petit matin",f:'mvt-149',v:[['Vernioz','Buis-Brot',['1944-06-18']]]},
+  {q:"18 juin 1944",t:"Roche, La Croix-Châtain",v:[['Roche','La Croix-Ch',['1944-06-18']]],x:"Vingt prisonniers sortis de Montluc, à Lyon, sont exécutés. Parmi eux se trouvent Eugène Arnaud, industriel de Vienne, et son fils Georges, arrêtés dans la rafle du 25 mai."}]},
+ 'nord-isere-ete':{groupe:'s',titre:"Nord-Isère, l'été 1944",periode:"juillet à septembre 1944",etapes:[
+  {q:"7 et 8 juillet 1944",t:"Saint-André-le-Gaz, le nœud ferroviaire",f:'mvt-150',v:[['Saint-André-le-Gaz','',['1944-07-08']]]},
+  {q:"12 juillet 1944",t:"Toussieu et Genas, les prisonniers de Montluc",z:12,v:[['Toussieu','La Perri',['1944-07-12']],['Genas','Bouvaret',['1944-07-12']]],x:"Le même jour, vingt-huit prisonniers sont exécutés à Toussieu et vingt-deux à Genas. Ils sortent de la prison de Montluc, à Lyon. Onze victimes de Toussieu n'ont pas de statut établi."},
+  {q:"1er août 1944",t:"Montalieu, un convoi dans le bourg",f:'mvt-151',v:[['Montalieu-Vercieu','',['1944-08-01']],['Porcieu','',['1944-08-01']]]},
+  {q:"22 août 1944",t:"L'Isle-d'Abeau, face au train blindé",f:'mvt-153',v:[["L'Isle-d'Abeau",'Le Lombard',['1944-08-22']]]},
+  {q:"23 août 1944",t:"La libération de Bourgoin et de Jallieu",f:'mvt-154',z:14,v:[['Bourgoin-Jallieu','',['1944-08-23']]]},
+  {q:"28 août 1944",t:"Saint-Bonnet-de-Mure, face aux blindés",f:'mvt-157',v:[['Saint-Bonnet-de-Mure','',['1944-08-28']],['Saint-Laurent-de-Mure','',['1944-08-28']]]},
+  {q:"29 août 1944",t:"Chanas, les représailles",f:'mvt-158',v:[['Chanas','Les Guyots',['1944-08-29']]]},
+  {q:"31 août 1944",t:"Le combat de Pusignan",f:'mvt-160',v:[['Pusignan','Plaine',['1944-08-31']]]},
+  {q:"4 septembre 1944",t:"Jonage, les derniers combats",f:'mvt-161',v:[['Jonage','Bois des Peisses',['1944-09-04']]]}]},
  gresivaudan:{groupe:'s',secteur:"Grésivaudan",titre:"Grésivaudan",periode:"1942 à août 1944",etapes:['mvt-51','mvt-33','mvt-35','mvt-73','mvt-67','mvt-50','mvt-58','mvt-69','mvt-70',
   {q:"4 juin 1944",t:"Pontcharra, le maquis surpris",f:'mvt-85',v:[['Pontcharra','Canal',['1944-06-04']]]},'mvt-81','mvt-82',
   {q:"Nuit du 20 au 21 août 1944",t:"Villard-Bonnot, l'embuscade",f:'mvt-83',v:[['Villard-Bonnot','Route nationale',['1944-08-21']]]}]},
@@ -244,7 +261,8 @@ function demarrerAccueil(){   // appelé par la carte quand les données sont lu
     .map(([t,n,x])=>`<div style="--c:${THEMES[t].color}"><b>${f(n)}</b>${x}</div>`).join('');
   Object.values(PARCOURS).forEach(p=>{p.etapes=p.etapes.filter(e=>{const x=etapeDe(e);return !x.f||parId(x.f);});});   // une fiche retirée des données ne bloque pas le parcours
   const tuile=(k,p)=>`<button data-k="${k}"${p.une?' class="une"':''} style="--c:${p.fam?FAM[p.fam].color:'#3a322b'}"><strong>${esc(p.titre)}</strong>${p.fam||p.une?`<span>${esc(p.resume)}</span>`:''}<small>${esc(p.periode)} · ${p.etapes.length} étapes</small></button>`;
-  const tuiles=(g,une)=>Object.entries(PARCOURS).filter(([,p])=>p.groupe===g&&!!p.une===!!une).map(([k,p])=>tuile(k,p)).join('');
+  const RANGS=['oisans','gresivaudan','vercors','vercors-ete','nord-isere','nord-isere-ete'], rang=k=>{const i=RANGS.indexOf(k);return i<0?99:i;};
+  const tuiles=(g,une)=>Object.entries(PARCOURS).sort((a,b)=>rang(a[0])-rang(b[0])).filter(([,p])=>p.groupe===g&&!!p.une===!!une).map(([k,p])=>tuile(k,p)).join('');
   // Les parcours passent en premier : onglet de tête, bouton principal du panneau
   const o=document.querySelector('.ac-onglets');o.prepend(o.querySelector('[data-o=parcours]'));
   const act=document.querySelector('.side-actions');act.querySelector('.fort').textContent='Choisir un parcours guidé';

@@ -18,7 +18,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c86
 /* ---- Accueil ---- */
 #accueil{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(43,38,34,.55)}
 #accueil.ouvert{display:flex}
-.ac{width:min(1180px,100%);height:min(860px,100%);background:#fdfbf7;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+.ac{width:min(1180px,100%);height:min(900px,100%);background:#fdfbf7;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
 .ac-tete{padding:26px 36px 0;background:#f4f1ec;border-bottom:1px solid var(--line);position:relative}
 .ac-tete h2{font:700 38px/1.05 "Crimson Pro",Georgia,serif;margin:0 48px 4px 0}
 .ac-tete p{margin:0 48px 0 0;font-size:17px;color:#5a514a}
@@ -115,9 +115,9 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c86
 .pc-haut{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;margin-bottom:16px}
 .pc-haut .pc-bascule{margin:0}
 .pc-s{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:30px;align-items:start}
-.pc-l{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.pc-l button{padding:11px 14px;gap:3px}
-.pc-l .une{grid-column:1/-1;background:#9e2a23;border-color:#9e2a23;color:#fff;padding:14px 18px}
+.pc-l{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc-l button{padding:8px 14px;gap:1px}
+.pc-l .une{grid-column:1/-1;background:#9e2a23;border-color:#9e2a23;color:#fff;padding:11px 16px}
 .pc-l .une strong{color:#fff;font-size:24px}.pc-l .une small{color:#fff}
 .pc-l .une:hover{background:#87211b}
 .pc-l button.vif:not(.une){border-color:#9e2a23;box-shadow:inset 4px 0 0 #9e2a23}
