@@ -1,0 +1,20 @@
+# Dauphiné 1940-1944 : organisation du site
+
+Site de Michel Thuillier, publié par GitHub Pages. Répondre en français. Rien n'est mis en ligne sans son accord.
+
+- `index.html` : la page d'accueil. Les anciens liens `#parcours=…` et `#theme=…` y sont renvoyés vers la carte.
+- `carte.html` : la carte interactive (elle occupait auparavant `index.html`). Styles et parcours : `css/accueil.css`, `js/accueil.js`.
+- `chapitres.html`, `vizille.html`, `mouvements-et-reseaux.html`, `prisons-camps-deportations.html`, `combattants-etrangers.html`, `femmes-dans-la-resistance.html` : les chapitres.
+- `memorial.html`, `sources.html` : la recherche des noms, les sources.
+- `css/site.css`, `js/site.js` : communs à toutes les pages, sauf la carte. `js/vizille.js` : la carte du chapitre sur Vizille.
+- `photos/`, `tuiles/` : les images et le fond de carte ancien du chapitre sur Vizille.
+
+## Données
+
+- `data/victimes.csv` et `data/resistance_dauphine_1940_1944.csv` alimentent la carte, le mémorial et les nombres affichés à l'accueil.
+- Dans `carte.html`, `EMBEDDED_CSV` doit rester identique à `data/victimes.csv` et tout lieu nouveau doit figurer dans `COORDS_RAW`.
+- Une commune nouvelle s'ajoute aussi à `js/territoires.js`, pour le filtre du mémorial.
+
+## Rédaction
+
+Phrases complètes et sobres. Pas de tiret long dans les textes des pages, pas de virgule devant « et », pas de « on ». Chaque fait porte sa source ; un désaccord entre sources est signalé.

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mémorial, Dauphiné 1940-1944</title>
+<meta name="description" content="Les noms des personnes tuées au combat, exécutées ou mortes en déportation en Dauphiné, avec le lieu, la date et la source.">
+<meta property="og:title" content="Mémorial"><meta property="og:description" content="Les noms des personnes tuées au combat, exécutées ou mortes en déportation en Dauphiné, avec le lieu, la date et la source."><meta property="og:type" content="article"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Dauphiné 1940-1944"><meta property="og:url" content="https://mich59139.github.io/carte194408/memorial.html"><meta property="og:image" content="https://mich59139.github.io/carte194408/photos/place-du-chateau.jpg">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header><div class="large"><a class="marque" href="index.html">Dauphiné 1940-1944</a>
+<nav aria-label="Rubriques"><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="chapitres.html">Chapitres</a><a href="memorial.html" aria-current="page">Mémorial</a><a href="sources.html">Sources</a></nav></div></header>
+<main>
+<section class="vue on" id="v-memorial"><div class="page"><div class="large"><h1>Mémorial</h1><p><span data-nb="noms">1 550</span> noms, tels qu'ils figurent sur la carte. La liste reste ouverte : des communes et des événements manquent encore, en particulier dans la Drôme.</p></div></div><div class="large"><div class="bloc" style="padding-top:28px">
+<div class="cherche"><label>Nom, commune ou lieu<input type="search" id="q" autocomplete="off"></label><label>Territoire<select id="qt"><option value="">Tous</option></select></label><label>Qualité<select id="qq"><option value="">Toutes</option><option value="r">Résistants</option><option value="c">Victimes civiles</option><option value="d">Morts en déportation</option><option value="n">Non établie</option></select></label></div>
+<p id="cpt" aria-live="polite" style="margin:0 0 8px;color:var(--doux)">Chargement des noms…</p><div class="res" id="res"></div><div class="pages"><button id="pp">Page précédente</button><span id="pn"></span><button id="ps">Page suivante</button></div></div></div></section>
+</main>
+<footer><div class="large"><p>Dauphiné 1940-1944. Site réalisé par Michel Thuillier, membre des Amis de l'Histoire du Pays Vizillois. Projet non commercial. Les textes et les images portent leur source.</p></div></footer>
+<script>if(location.protocol==='file:')document.write('<script src="data/apercu.js"><\/script>')</script>
+<script src="js/territoires.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
