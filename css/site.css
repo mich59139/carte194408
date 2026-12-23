@@ -23,13 +23,13 @@ nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-color:#d8574c;font-
 .ouverture:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,18,14,.12) 25%,rgba(24,18,14,.86) 88%)}
 .intro{display:grid;grid-template-columns:1fr 330px;gap:26px 64px;align-items:start}.mots p{margin:0 0 1em}.chapo{font:400 1.5rem/1.45 'Crimson Pro',Georgia,serif}.sig{color:var(--doux)}
 .cc.ptt img{aspect-ratio:16/9}.cc.ptt .cx{padding:14px 18px 16px}.cc.ptt .cx b{font-size:1.35rem}.cc.ptt .cx span{margin:.3em 0 .5em}
-.ccs{display:grid;grid-template-columns:1fr 1fr;gap:28px}.ccs.tr{grid-template-columns:repeat(3,1fr)}.ccs.un{grid-template-columns:1fr}.ccs.cinq{grid-template-columns:repeat(6,1fr)}.ccs.cinq .cc{grid-column:span 2}.ccs.cinq .cc:nth-child(-n+2){grid-column:span 3}
+.ccs{display:grid;grid-template-columns:1fr 1fr;gap:28px}.ccs.tr{grid-template-columns:repeat(3,1fr)}.ccs.sept{grid-template-columns:repeat(12,1fr)}.ccs.sept .cc{grid-column:span 3}.ccs.sept .cc:nth-child(-n+3){grid-column:span 4}.ccs.un{grid-template-columns:1fr}.ccs.cinq{grid-template-columns:repeat(6,1fr)}.ccs.cinq .cc{grid-column:span 2}.ccs.cinq .cc:nth-child(-n+2){grid-column:span 3}
 .cc{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--filet);border-radius:6px;overflow:hidden;color:inherit;text-decoration:none}.cc img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}.cx{display:block;padding:18px 22px 20px}.cx b{display:block;font:600 1.75rem/1.15 'Crimson Pro',Georgia,serif}.cx span{display:block;margin:.45em 0 .7em;line-height:1.5}.cx small{color:var(--rouge-t);font-weight:600;font-size:.95rem}.cc:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.ccs.tr .cx b{font-size:1.45rem}.enp{margin:34px 0 12px;font-size:1.3rem}
+.ccs.tr .cx b,.ccs.sept .cx b{font-size:1.45rem}.ccs.sept .cc:nth-child(n+4) .cx b{font-size:1.32rem}.enp{margin:34px 0 12px;font-size:1.3rem}
 .cred{margin:12px 0 0;color:var(--doux);font-size:.85rem}.cred a{color:inherit}
 .memo{display:grid;grid-template-columns:1fr 1fr;gap:20px 46px;align-items:end}.memo p{margin:.5em 0 0}
 .apres h2{margin-bottom:14px}.apres a{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center;background:var(--carte);border:1px solid var(--filet);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit}.apres img{display:block;width:100%;height:150px;object-fit:cover}.apres b{display:block;font:600 1.5rem/1.2 'Crimson Pro',Georgia,serif}.apres a>span{padding:14px 22px 14px 0}.apres span span{display:block;margin-top:.3em;color:var(--doux)}.apres a:hover b{text-decoration:underline}
-@media (max-width:860px){.intro,.ccs,.ccs.tr,.ccs.cinq,.memo{grid-template-columns:minmax(0,1fr)}.ccs.cinq .cc:nth-child(n){grid-column:auto}.apres a{grid-template-columns:110px 1fr;gap:16px}.apres img{height:100%;min-height:120px}}
+@media (max-width:860px){.intro,.ccs,.ccs.tr,.ccs.cinq,.ccs.sept,.memo{grid-template-columns:minmax(0,1fr)}.ccs.cinq .cc:nth-child(n),.ccs.sept .cc:nth-child(n){grid-column:auto}.apres a{grid-template-columns:110px 1fr;gap:16px}.apres img{height:100%;min-height:120px}}
 .ouverture .large{position:relative;z-index:2;width:100%;padding-top:150px;padding-bottom:38px}
 .ouverture h1{font-size:clamp(2.7rem,7.4vw,5rem);letter-spacing:-.015em}
 .ouverture p{font-size:clamp(1.08rem,1.9vw,1.32rem);line-height:1.5;margin:.55em 0 1.2em;max-width:52em}
@@ -147,6 +147,7 @@ footer{border-top:1px solid var(--filet);padding:26px 0 44px;color:var(--doux);f
 .rep-t{min-width:860px!important}.rep-t td:first-child{white-space:nowrap}
 .ch-e .fd{background:url(../photos/treminis.webp) 50% 40%/cover;opacity:.45;filter:none}
 .ch-f .fd{background:url(../photos/mingat.webp) 50% 47%/cover;opacity:.55;filter:none}@media (max-width:700px){.ch-f .fd{opacity:.34}}
+.ch-c .fd{background:url(../photos/viscose.webp) 50% 58%/cover;opacity:.55;filter:none}@media (max-width:700px){.ch-c .fd{opacity:.38}}
 .ch-s .fd{background:url(../photos/sappey.webp) 50% 45%/cover;opacity:.5;filter:none}@media (max-width:700px){.ch-s .fd{opacity:.34}}
 .ch-p .fd{background:url(../photos/barraux2.webp) 50% 48%/cover;opacity:.4;filter:grayscale(.75)}
 .lieuxp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 40px;align-items:start;margin-top:22px}.lieuxp h3{margin-bottom:.5em}.lieuxp.gren{grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:34px}.lieuxp figure{margin:0}.sch{max-width:600px}
