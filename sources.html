@@ -9,11 +9,12 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
-<header><div class="large"><a class="marque" href="index.html">Dauphiné 1940-1944</a>
-<nav aria-label="Rubriques"><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="chapitres.html">Chapitres</a><a href="memorial.html">Mémorial</a><a href="sources.html" aria-current="page">Sources</a></nav></div></header>
+<div class="hd"><div class="large"><a class="marque" href="index.html">Dauphiné 1940-1944<small>La Résistance, la répression et la Libération</small></a><form class="chr" role="search" action="memorial.html"><input type="search" name="nom" placeholder="Un nom, une commune" aria-label="Chercher dans le mémorial" autocomplete="off"></form></div></div>
+<nav class="mn" aria-label="Rubriques"><div class="large"><ul><li><a href="index.html">Accueil</a></li><li><a href="carte.html">La carte</a></li><li class="sous"><a href="chapitres.html">Chapitres</a><button class="fl2" type="button" aria-label="Afficher les chapitres" aria-expanded="false"></button><div class="vol"><div class="large"><div class="gv dbl"><b>Par thème</b><a href="mouvements-et-reseaux.html"><img src="photos/menu/mouvements-et-reseaux.webp" alt="" loading="lazy">Mouvements et réseaux</a><a href="prisons-camps-deportations.html"><img src="photos/menu/prisons-camps-deportations.webp" alt="" loading="lazy">Prisons, camps et déportations</a><a href="combattants-etrangers.html"><img src="photos/menu/combattants-etrangers.webp" alt="" loading="lazy">Les combattants étrangers</a><a href="femmes-dans-la-resistance.html"><img src="photos/menu/femmes-dans-la-resistance.webp" alt="" loading="lazy">Les femmes dans la Résistance</a><a href="refuges-et-sauvetage.html"><img src="photos/menu/refuges-et-sauvetage.webp" alt="" loading="lazy">Refuges et sauvetage</a><a href="resistance-civile-et-ouvriere.html"><img src="photos/menu/resistance-civile-et-ouvriere.webp" alt="" loading="lazy">La résistance civile et ouvrière</a><a href="missions-alliees-et-parachutages.html"><img src="photos/menu/missions-alliees-et-parachutages.webp" alt="" loading="lazy">Missions alliées et parachutages</a></div><div class="gv"><b>Par territoire</b><a href="vizille.html"><img src="photos/menu/vizille.webp" alt="" loading="lazy">Vizille et la Romanche</a><a href="drome.html"><img src="photos/menu/drome.webp" alt="" loading="lazy">La Drôme</a><a class="tx" href="carte.html">Les parcours guidés sur la carte</a></div></div></div></li><li><a href="memorial.html">Mémorial</a></li><li><a href="sources.html" aria-current="page">Sources</a></li></ul></div></nav>
 <main>
 <section class="vue on" id="v-sources"><div class="page"><div class="large"><h1>Sources et méthode</h1><p>Chaque chapitre donne ses sources, note par note. Lorsque les sources se contredisent, le désaccord est indiqué.</p></div></div><div class="large">
 <div class="bloc" style="padding-top:30px"><h2 style="margin-bottom:16px">Trois degrés de certitude</h2><ul class="liste3"><li><b class="titre">Établi</b><span>Une pièce d'archives ou au moins deux sources indépendantes concordent.</span></li><li><b class="titre">Probable</b><span>Une seule source solide l'affirme et aucune autre ne la contredit.</span></li><li><b class="titre">Discuté</b><span>Les sources divergent. Le texte donne les versions et leurs auteurs.</span></li></ul><p style="margin:18px 0 0">Pour le cadre national et l'interprétation d'ensemble, l'<i>Histoire de la Résistance</i> d'Olivier Wieviorka sert de référence. En cas de désaccord, sa version est donnée en premier. Un nombre local différent n'est conservé que s'il repose sur une pièce d'archives ou sur un décompte des personnes. Le texte le signale alors.</p></div>
@@ -22,6 +23,7 @@
 </div></section>
 </main>
 <footer><div class="large"><p>Dauphiné 1940-1944. Site réalisé par Michel Thuillier, membre des Amis de l'Histoire du Pays Vizillois. Projet non commercial. Les textes et les images portent leur source.</p></div></footer>
-<script src="js/site.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>

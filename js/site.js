@@ -4,9 +4,6 @@ const NB='\u00a0',GRAND=()=>innerWidth>860;
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const date=d=>{if(!d)return'date inconnue';const[a,m,j]=d.split('-');return(j?(+j===1?'1er':+j)+NB:'')+(m?MOIS[m-1]+NB:'')+a};
 
-/* bandeau : la rubrique courante reste visible sur téléphone */
-{const a=$('nav [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-60}
-
 /* sommaire du chapitre et renvois vers les notes */
 {const S=$('.somm .large');if(S)$$('main [data-t]').forEach(b=>{const e=document.createElement('button');e.textContent=b.dataset.t;e.onclick=()=>b.scrollIntoView();S.append(e)})}
 $$('sup a[data-n]').forEach(a=>a.onclick=e=>{e.preventDefault();const li=$('ol.notes').children[a.dataset.n-1];$$('.vu').forEach(x=>x.classList.remove('vu'));li.classList.add('vu');li.scrollIntoView({block:'center'})});

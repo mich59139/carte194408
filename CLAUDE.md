@@ -7,6 +7,7 @@ Site de Michel Thuillier, publié par GitHub Pages. Répondre en français. Rien
 - `chapitres.html`, `vizille.html`, `mouvements-et-reseaux.html`, `prisons-camps-deportations.html`, `combattants-etrangers.html`, `femmes-dans-la-resistance.html`, `refuges-et-sauvetage.html`, `resistance-civile-et-ouvriere.html`, `missions-alliees-et-parachutages.html`, `drome.html` : les chapitres.
 - `memorial.html`, `sources.html` : la recherche des noms, les sources.
 - `css/site.css`, `js/site.js` : communs à toutes les pages, sauf la carte. `js/vizille.js` : la carte du chapitre sur Vizille.
+- `css/menu.css`, `js/menu.js`, `photos/menu/` : le menu principal, commun à toutes les pages et à la carte. Un chapitre nouveau s'ajoute aussi au volet « Chapitres » du menu, dans chaque page.
 - `photos/`, `tuiles/` : les images et le fond de carte ancien du chapitre sur Vizille.
 
 ## Données

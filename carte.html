@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:," />
 <style>
   :root{
@@ -150,13 +150,8 @@
 <link rel="stylesheet" href="css/accueil.css" />
 <style>
   /* bandeau du site et colonne de la carte */
-  #site{display:flex;align-items:center;gap:26px;height:56px;padding:0 24px;background:#3a322b;color:#f6eee1;position:relative;z-index:3100}
-  #site .marque{font:600 1.25rem/1 "Crimson Pro",Georgia,serif;color:#f6eee1;text-decoration:none;white-space:nowrap}
-  #site nav{display:flex;height:100%;flex:1;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
-  #site nav a{display:flex;align-items:center;padding:3px 13px 0;color:#dccfbd;text-decoration:none;font-size:.99rem;white-space:nowrap;border-bottom:3px solid transparent}
-  #site nav a:hover{color:#fff}#site nav a[aria-current]{color:#fff;font-weight:600;border-color:#d8574c}
-  #app{position:relative;height:calc(100vh - 56px);height:calc(100dvh - 56px)}
-  #accueil{top:56px!important}
+  #app{position:relative;height:calc(100vh - var(--nav));height:calc(100dvh - var(--nav))}
+  #accueil{top:var(--nav)!important}
   .invisible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .side-head{padding-top:14px}.side-head .side-actions{margin-top:0}
   #themes{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
@@ -164,11 +159,11 @@
   #themes .carte:first-child{border-top:0}#themes .carte i{display:none}#themes .carte b{font-size:21px}#themes .carte span{margin:0;font-size:14.5px}
   #themes .carte.on{background:var(--c)}#themes .carte:not(.on):hover{background:#faf8f4}
   #mvt{margin:0 0 12px}#mvt summary{cursor:pointer;font-size:14px;font-weight:600;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}#mvt[open] summary{border-radius:9px 9px 0 0}#mvt #regles{border-top:0;border-radius:0 0 9px 9px;margin:0}
-  @media(max-width:760px){#site{height:48px;padding:0 6px}#site .marque{display:none}#site nav{justify-content:space-between}#site nav a{padding:3px 8px 0;font-size:.95rem}#app{height:calc(100vh - 48px);height:calc(100dvh - 48px)}#accueil{top:48px!important}}
-</style>
+  </style>
+<link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
-<header id="site"><a class="marque" href="index.html">Dauphiné 1940-1944</a><nav aria-label="Rubriques"><a href="index.html">Accueil</a><a href="carte.html" aria-current="page">La carte</a><a href="chapitres.html">Chapitres</a><a href="memorial.html">Mémorial</a><a href="sources.html">Sources</a></nav></header>
+<nav class="mn surcarte" aria-label="Rubriques"><div class="large"><a class="nomsite" href="index.html">Dauphiné 1940-1944</a><ul><li><a href="index.html">Accueil</a></li><li><a href="carte.html" aria-current="page">La carte</a></li><li class="sous"><a href="chapitres.html">Chapitres</a><button class="fl2" type="button" aria-label="Afficher les chapitres" aria-expanded="false"></button><div class="vol"><div class="large"><div class="gv dbl"><b>Par thème</b><a href="mouvements-et-reseaux.html"><img src="photos/menu/mouvements-et-reseaux.webp" alt="" loading="lazy">Mouvements et réseaux</a><a href="prisons-camps-deportations.html"><img src="photos/menu/prisons-camps-deportations.webp" alt="" loading="lazy">Prisons, camps et déportations</a><a href="combattants-etrangers.html"><img src="photos/menu/combattants-etrangers.webp" alt="" loading="lazy">Les combattants étrangers</a><a href="femmes-dans-la-resistance.html"><img src="photos/menu/femmes-dans-la-resistance.webp" alt="" loading="lazy">Les femmes dans la Résistance</a><a href="refuges-et-sauvetage.html"><img src="photos/menu/refuges-et-sauvetage.webp" alt="" loading="lazy">Refuges et sauvetage</a><a href="resistance-civile-et-ouvriere.html"><img src="photos/menu/resistance-civile-et-ouvriere.webp" alt="" loading="lazy">La résistance civile et ouvrière</a><a href="missions-alliees-et-parachutages.html"><img src="photos/menu/missions-alliees-et-parachutages.webp" alt="" loading="lazy">Missions alliées et parachutages</a></div><div class="gv"><b>Par territoire</b><a href="vizille.html"><img src="photos/menu/vizille.webp" alt="" loading="lazy">Vizille et la Romanche</a><a href="drome.html"><img src="photos/menu/drome.webp" alt="" loading="lazy">La Drôme</a><a class="tx" href="carte.html">Les parcours guidés sur la carte</a></div></div></div></li><li><a href="memorial.html">Mémorial</a></li><li><a href="sources.html">Sources</a></li></ul></div></nav>
 <h1 class="invisible">La carte interactive</h1>
 <div id="app">
   <button class="toggle" id="toggle" aria-label="Filtres">
@@ -2722,5 +2717,6 @@ Grenoble,10 rue du Quatre-Septembre (bar des Alpes),1943-12-14,André BLANC-FATI
 Saint-Agnan-en-Vercors,Grotte de la Luire,1944-07-27,Odette MALOSSANE (« Etty »),"25 ans, née à Clérieux (Drôme), infirmière major de l'hôpital du maquis, arrêtée dans la grotte avec six autres infirmières ; déportée de Lyon le 11 août 1944, morte à Ravensbrück le 25 mars 1945",déporté,,"Maitron, notice sur la grotte de la Luire ; Fondation pour la Mémoire de la Déportation, transport parti de Lyon le 11 août 1944"
 `;
 </script>
+<script src="js/menu.js"></script>
 </body>
 </html>

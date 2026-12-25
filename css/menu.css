@@ -1,0 +1,40 @@
+/* Menu principal, commun à toutes les pages et à la carte. Même dessin que sur le site « La ligne Maginot des Alpes ». */
+:root{--nav:60px;--menu:#9e2a23;--menu2:#7f1f19}
+.hd{background:var(--brun,#3a322b);color:#f6eee1}
+.hd .large{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding-top:17px;padding-bottom:17px}
+.hd .marque{display:block;font:600 2rem/1.08 'Crimson Pro',Georgia,serif;color:#fff;text-decoration:none;letter-spacing:-.005em}
+.hd .marque small{display:block;font:400 1.02rem/1.35 'Source Sans 3',system-ui,sans-serif;color:#e0d3c1;letter-spacing:0;margin-top:5px}
+.chr{position:relative;flex:0 1 330px;margin:0}.chr input{box-sizing:border-box;width:100%;padding:11px 14px;border:0;border-radius:4px;background:#fffdf9;color:#2b2622;font-size:1rem}.chr input::placeholder{color:#75695d;opacity:1}
+.mn,.mn *{box-sizing:border-box}
+.mn{position:sticky;top:0;z-index:1200;background:var(--menu);box-shadow:0 3px 12px rgba(30,12,8,.3)}
+.mn>.large{display:flex;align-items:center;max-width:1180px;margin:0 auto;padding:0 22px}
+.mn ul{display:flex;list-style:none;margin:0 0 0 -26px;padding:0;flex:1}
+.mn li{display:flex}
+.mn li>a,.mn .fl2{display:flex;align-items:center;height:var(--nav);color:#fff;font:700 1.2rem/1 'Source Sans 3',system-ui,sans-serif;text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap}
+.mn li>a{padding:0 26px}
+.mn li>a:hover,.mn .fl2:hover{background:var(--menu2)}
+.mn li>a[aria-current],.mn .sous>a[aria-current]+.fl2{background:var(--fond,#f7f3ec);color:var(--rouge-t,#8c231d);box-shadow:inset 0 5px 0 var(--sable2,#cdbb9f)}
+.mn :focus-visible{outline:3px solid #fff;outline-offset:-5px}.mn [aria-current]:focus-visible,.vol :focus-visible{outline-color:var(--menu)}
+.mn .sous>a{padding-right:9px}.mn .fl2{width:40px;justify-content:center;padding:0 10px 0 0}
+.mn .fl2:before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}.mn .sous.ouv .fl2:before{transform:translateY(2px) rotate(225deg)}
+.vol{display:none;position:absolute;left:0;right:0;top:100%;background:var(--carte,#fffdf9);border-top:5px solid var(--sable2,#cdbb9f);box-shadow:0 14px 30px rgba(30,12,8,.32)}
+.vol .large{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 44px;align-items:start;max-width:1180px;margin:0 auto;padding:20px 22px 22px}
+.gv{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;align-content:start}.gv.dbl{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 30px}
+.gv b{grid-column:1/-1;font:600 1rem/1.2 'Source Sans 3',system-ui,sans-serif;color:var(--doux,#6a6057);border-bottom:2px solid var(--sable2,#cdbb9f);padding-bottom:7px}
+.vol a{display:flex;align-items:center;gap:14px;color:var(--encre,#2b2622);text-decoration:none;font:600 1.24rem/1.18 'Crimson Pro',Georgia,serif}.vol a:hover,.vol a[aria-current]{color:var(--rouge-t,#8c231d)}.vol a:hover{text-decoration:underline;text-underline-offset:3px}
+.vol img{display:block;width:104px;height:66px;object-fit:cover;border-radius:3px;flex:none;background:var(--sable,#e6dac7)}
+.vol .tx{font:600 1rem/1.3 'Source Sans 3',system-ui,sans-serif;color:var(--rouge-t,#8c231d);text-decoration:underline;text-underline-offset:3px;padding-top:4px}
+/* sur la carte : le nom du site tient dans la barre */
+.nomsite{color:#fff;text-decoration:none;font:600 1.5rem/1 'Crimson Pro',Georgia,serif;white-space:nowrap;margin-right:34px}
+.nomsite+ul{margin-left:0}
+.mn.surcarte{position:relative;z-index:3100}.mn.surcarte>.large{max-width:none;padding:0 24px}
+@media (min-width:861px){.sous:hover .vol,.sous.ouv .vol{display:block}}
+@media (max-width:1100px) and (min-width:861px){.mn li>a,.mn .fl2{font-size:1.08rem}.mn li>a{padding:0 18px}.mn ul{margin-left:-18px}.nomsite{margin-right:20px;font-size:1.3rem}.vol img{width:78px;height:50px}.vol a{font-size:1.12rem}}
+@media (max-width:860px){
+ :root{--nav:52px}
+ .hd .large{padding-top:12px;padding-bottom:13px}.hd .marque{font-size:1.62rem}.hd .marque small{font-size:.98rem;margin-top:3px}.chr{display:none}
+ .mn>.large,.mn.surcarte>.large{padding:0}.nomsite{display:none}
+ .mn ul{margin:0;overflow-x:auto;scrollbar-width:none}.mn ul::-webkit-scrollbar{display:none}
+ .mn li{flex:1 0 auto}.mn li>a,.mn .sous>a{flex:1;justify-content:center;padding:2px 7px 0;font-size:clamp(.92rem,4.1vw,1.12rem)}
+ .mn .fl2,.vol{display:none}
+}

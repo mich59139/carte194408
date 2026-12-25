@@ -10,11 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
-<header><div class="large"><a class="marque" href="index.html">Dauphiné 1940-1944</a>
-<nav aria-label="Rubriques"><a href="index.html">Accueil</a><a href="carte.html">La carte</a><a href="chapitres.html" aria-current="page">Chapitres</a><a href="memorial.html">Mémorial</a><a href="sources.html">Sources</a></nav></div></header>
+<div class="hd"><div class="large"><a class="marque" href="index.html">Dauphiné 1940-1944<small>La Résistance, la répression et la Libération</small></a><form class="chr" role="search" action="memorial.html"><input type="search" name="nom" placeholder="Un nom, une commune" aria-label="Chercher dans le mémorial" autocomplete="off"></form></div></div>
+<nav class="mn" aria-label="Rubriques"><div class="large"><ul><li><a href="index.html">Accueil</a></li><li><a href="carte.html">La carte</a></li><li class="sous"><a href="chapitres.html" aria-current="page">Chapitres</a><button class="fl2" type="button" aria-label="Afficher les chapitres" aria-expanded="false"></button><div class="vol"><div class="large"><div class="gv dbl"><b>Par thème</b><a href="mouvements-et-reseaux.html"><img src="photos/menu/mouvements-et-reseaux.webp" alt="" loading="lazy">Mouvements et réseaux</a><a href="prisons-camps-deportations.html"><img src="photos/menu/prisons-camps-deportations.webp" alt="" loading="lazy">Prisons, camps et déportations</a><a href="combattants-etrangers.html"><img src="photos/menu/combattants-etrangers.webp" alt="" loading="lazy">Les combattants étrangers</a><a href="femmes-dans-la-resistance.html"><img src="photos/menu/femmes-dans-la-resistance.webp" alt="" loading="lazy">Les femmes dans la Résistance</a><a href="refuges-et-sauvetage.html"><img src="photos/menu/refuges-et-sauvetage.webp" alt="" loading="lazy">Refuges et sauvetage</a><a href="resistance-civile-et-ouvriere.html"><img src="photos/menu/resistance-civile-et-ouvriere.webp" alt="" loading="lazy">La résistance civile et ouvrière</a><a href="missions-alliees-et-parachutages.html"><img src="photos/menu/missions-alliees-et-parachutages.webp" alt="" loading="lazy">Missions alliées et parachutages</a></div><div class="gv"><b>Par territoire</b><a href="vizille.html" aria-current="page"><img src="photos/menu/vizille.webp" alt="" loading="lazy">Vizille et la Romanche</a><a href="drome.html"><img src="photos/menu/drome.webp" alt="" loading="lazy">La Drôme</a><a class="tx" href="carte.html">Les parcours guidés sur la carte</a></div></div></div></li><li><a href="memorial.html">Mémorial</a></li><li><a href="sources.html">Sources</a></li></ul></div></nav>
 <main>
 <section class="vue on" id="v-vizille">
 <div class="chap"><div class="fd"></div><div class="large"><p class="sur"><a href="chapitres.html">Chapitres</a>, Oisans et Romanche</p><h1>Vizille et la Romanche</h1><p>Entre Jarrie et Livet, la Romanche fait tourner des usines électriques et chimiques, borde la route de Grenoble au Lautaret et croise à Vizille la route Napoléon. Cette vallée ouvrière devient en 1943 la base arrière d'un maquis, puis en août 1944 un champ de bataille. La carte y recense 79 morts, de décembre 1943 à la Libération.</p><p class="act"><a class="bt" href="carte.html#parcours=oisans">Parcours guidé « Oisans et Romanche »</a><a class="bt clair" href="carte.html#parcours=aout-1944">Parcours « Août 1944, jour par jour »</a></p></div></div>
@@ -130,7 +131,8 @@
 <footer><div class="large"><p>Dauphiné 1940-1944. Site réalisé par Michel Thuillier, membre des Amis de l'Histoire du Pays Vizillois. Projet non commercial. Les textes et les images portent leur source.</p></div></footer>
 <dialog id="loupe" aria-label="Photographie agrandie"><button aria-label="Fermer">×</button><img alt=""><div></div></dialog>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="js/site.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/site.js?v=2"></script>
 <script src="js/vizille.js"></script>
 </body>
 </html>
