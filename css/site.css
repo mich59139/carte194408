@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--filet);padding:26px 0 44px;color:var(--doux);f
 .themes{position:absolute;left:10px;right:10px;top:10px;z-index:900;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
 .themes button{pointer-events:auto;background:#fffdf9;color:#2b2622;border:1.5px solid var(--c);border-radius:4px;padding:5px 10px;font-size:.9rem;font-weight:600;cursor:pointer;line-height:1.25}.themes button[aria-pressed=true]{background:var(--c);color:#fff}
 .themes a{pointer-events:auto;margin-left:auto;background:#2b2622;color:#fff;border-radius:4px;padding:6.5px 11px;font-size:.9rem;font-weight:600;text-decoration:none;line-height:1.25}
-.texte section{padding-top:34px}.texte section+section{margin-top:30px;border-top:1px solid var(--filet)}.texte h2{margin-bottom:16px}.texte .intro{color:var(--doux)}
+.texte section{padding-top:34px}.texte section+section{margin-top:30px;border-top:1px solid var(--filet)}.texte h2{margin-bottom:16px}.texte .intro{display:block;color:var(--doux)}
 .pas{padding:14px 0 10px;transition:opacity .25s}.pas p:last-child{margin-bottom:.4em}.pas figure{margin-top:6px}
 .ou{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0 0 5px;cursor:pointer;color:var(--doux);font-size:.93rem;font-weight:600;text-align:left}.ou:before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--sable2)}.ou:hover{color:var(--rouge-t)}
 .pas.ici .ou{color:var(--rouge-t)}.pas.ici .ou:before{background:var(--rouge);border-color:var(--rouge)}
