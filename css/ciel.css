@@ -1,0 +1,18 @@
+/* Page « Vu du ciel » et aperçu sur l'accueil : onglets et images à comparer. */
+.tri{display:flex;gap:6px;margin:0 0 22px;border-bottom:4px solid var(--rouge)}
+.tri button{flex:1;background:var(--sable);border:0;border-radius:6px 6px 0 0;padding:16px 14px 14px;font:600 1.3rem/1.05 'Crimson Pro',Georgia,serif;cursor:pointer}
+.tri button:hover{background:var(--sable2)}.tri [aria-selected=true],.tri [aria-selected=true]:hover{background:var(--rouge);color:#fff}
+.pan[hidden]{display:none}.pan .chapo{color:var(--doux);margin:4px 0 24px;font-size:1.3rem;line-height:1.5}
+.cmps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 30px}.cmp.gd{grid-column:1/-1}
+.cmp{margin:0;scroll-margin-top:calc(var(--nav) + 16px)}.cmp .cv{position:relative;overflow:hidden;border-radius:4px;background:#14110f;--p:50%}
+.cmp .cv img{display:block;width:100%;height:auto}.cmp .ca{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .tr{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);pointer-events:none}
+.cmp .tr:before{content:'';position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.5)}
+.cmp .tr:after{content:'';position:absolute;top:50%;left:50%;width:22px;height:12px;margin:-6px 0 0 -11px;background:linear-gradient(#9e2a23,#9e2a23);clip-path:polygon(0 50%,34% 0,34% 100%,34% 50%,66% 50%,66% 0,100% 50%,66% 100%,66% 50%,34% 50%,34% 100%)}
+.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp .cv:focus-within{outline:3px solid var(--rouge);outline-offset:2px}
+.cmp .dt{position:absolute;bottom:10px;padding:4px 10px;border-radius:3px;background:rgba(20,12,10,.82);color:#fff;font:700 .95rem/1.25 'Source Sans 3',system-ui,sans-serif;pointer-events:none}.cmp .dt.g{left:10px}.cmp .dt.r{right:10px}
+.cmp figcaption{padding:12px 0 0;font-size:1.03rem;line-height:1.55;color:var(--encre)}.cmp h3{margin:0 0 4px}.cmp p{margin:0 0 6px}.cmp small{color:var(--doux);font-size:.92rem}
+.cmp.gd figcaption{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 30px}.cmp.gd h3{font-size:1.6rem}.act2{margin:22px 0 0}
+#v-accueil .cmp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 34px;align-items:center}#v-accueil .cmp.gd figcaption{display:block;padding:0}
+@media (max-width:860px){#v-accueil .cmp{display:block}#v-accueil .cmp.gd figcaption{padding:12px 0 0}.cmps,.cmp.gd figcaption{grid-template-columns:minmax(0,1fr)}.tri{flex-wrap:wrap;gap:4px}.tri button{flex:1 0 46%;font-size:1.14rem;padding:13px 6px 11px;border-radius:6px 6px 0 0}}

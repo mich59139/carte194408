@@ -35,6 +35,6 @@
  .hd .large{padding-top:12px;padding-bottom:13px}.hd .marque{font-size:1.62rem}.hd .marque small{font-size:.98rem;margin-top:3px}.chr{display:none}
  .mn>.large,.mn.surcarte>.large{padding:0}.nomsite{display:none}
  .mn ul{margin:0;overflow-x:auto;scrollbar-width:none}.mn ul::-webkit-scrollbar{display:none}
- .mn li{flex:1 0 auto}.mn li>a,.mn .sous>a{flex:1;justify-content:center;padding:2px 7px 0;font-size:clamp(.92rem,4.1vw,1.12rem)}
+ .mn li{flex:1 0 auto}.mn li>a,.mn .sous>a{flex:1;justify-content:center;padding:2px 5px 0;font-size:clamp(.8rem,3.45vw,1.12rem)}
  .mn .fl2,.vol{display:none}
 }
