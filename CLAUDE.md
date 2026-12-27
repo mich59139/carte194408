@@ -6,6 +6,7 @@ Site de Michel Thuillier, publié par GitHub Pages. Répondre en français. Rien
 - `carte.html` : la carte interactive (elle occupait auparavant `index.html`). Styles et parcours : `css/accueil.css`, `js/accueil.js`.
 - `chapitres.html`, `vizille.html`, `mouvements-et-reseaux.html`, `prisons-camps-deportations.html`, `combattants-etrangers.html`, `femmes-dans-la-resistance.html`, `refuges-et-sauvetage.html`, `resistance-civile-et-ouvriere.html`, `missions-alliees-et-parachutages.html`, `drome.html` : les chapitres.
 - `vu-du-ciel.html` : les photographies aériennes de l'IGN à comparer. Styles et curseurs : `css/ciel.css`, `js/ciel.js`, aussi chargés par l'accueil. Images : `photos/ciel/`. Un lien direct vers un lieu s'écrit `vu-du-ciel.html#ciel-vassieux`.
+- `contact.html` : formulaire Tally intégré (numéro Z9Jx9B, compte de Michel) et mentions légales. Styles : `css/contact.css`. Aucune adresse électronique ne doit figurer dans les pages.
 - `memorial.html`, `sources.html` : la recherche des noms, les sources.
 - `css/site.css`, `js/site.js` : communs à toutes les pages, sauf la carte. `js/vizille.js` : la carte du chapitre sur Vizille.
 - `css/menu.css`, `js/menu.js`, `photos/menu/` : le menu principal, commun à toutes les pages et à la carte. Un chapitre nouveau s'ajoute aussi au volet « Chapitres » du menu, dans chaque page.

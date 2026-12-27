@@ -38,3 +38,8 @@
  .mn li{flex:1 0 auto}.mn li>a,.mn .sous>a{flex:1;justify-content:center;padding:2px 5px 0;font-size:clamp(.8rem,3.45vw,1.12rem)}
  .mn .fl2,.vol{display:none}
 }
+/* « Contact » : dernier du menu, puis bouton en haut à droite sur téléphone */
+.hd a.ct{display:none}
+@media (max-width:860px){.mn li.ct{display:none}.hd a.ct{display:block;flex:none;color:#fff;font:700 1.02rem/1 'Source Sans 3',system-ui,sans-serif;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);border-radius:4px;padding:11px 13px}.hd a.ct[aria-current]{background:#fff;color:#3a322b;border-color:#fff}.hd .large{gap:14px}.hd .marque{white-space:nowrap}.hd .marque small{white-space:normal}}
+@media (min-width:861px) and (max-width:980px){.nomsite{display:none}.nomsite+ul{margin-left:-18px}}
+@media (min-width:1101px) and (max-width:1190px){.mn.surcarte li>a{padding-left:20px;padding-right:20px}.mn.surcarte .sous>a{padding-right:9px}.mn.surcarte .nomsite{margin-right:18px}}
