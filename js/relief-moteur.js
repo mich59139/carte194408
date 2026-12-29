@@ -15,13 +15,16 @@ precision highp float;precision highp int;layout(location=0) in float aZ;uniform
 void main(){int w=uN+1,k=gl_VertexID;vP=vec3(float(k%w)*uPas,uT-float(k/w)*uPas,aZ);gl_Position=uVP*vec4(vP,1.);}`;
 const TF=`#version 300 es
 precision highp float;in vec3 vP;out vec4 o;
-uniform sampler2D uA,uB,uMat,uSoi,uCie,uVue,uNor,uLun;uniform float uMel,uT,uH,uLam,uBru,uTps,uNl;uniform vec3 uSol,uCS,uCA,uFort,uOeil;uniform vec4 uPlan,uQm,uTrou,uAir;uniform vec2 uLum,uCur;
+uniform sampler2D uA,uB,uMat,uSoi,uCie,uVue,uNor,uLun;uniform float uMel,uT,uH,uLam,uBru,uTps,uNl,uGr,uFl,uHb;uniform vec3 uSol,uCS,uCA,uFort,uOeil;uniform vec4 uPlan,uQm,uTrou,uAir;uniform vec2 uLum,uCur;
 ${BRUIT}
 void main(){
  if(dot(vP.xy,uPlan.xy)>uPlan.z)discard;
  if(vP.x>uTrou.x&&vP.x<uTrou.z&&vP.y>uTrou.y&&vP.y<uTrou.w)discard;
  vec2 uv=vec2(vP.x/uT,1.-vP.y/uT);
- vec3 c=mix(texture(uA,uv).rgb,texture(uB,uv).rgb,uMel);
+ vec3 c=mix(texture(uA,uv,uFl).rgb,texture(uB,uv,uFl).rgb,uMel);
+ if(uGr>.003||uHb>.003){vec2 q=vP.xy*1000.;float w=length(fwidth(q));vec4 a=1.-smoothstep(vec4(.24),vec4(.85),w/vec4(.55,1.7,8.,34.));float g=((br(q*1.8)-.5)*a.x*1.05+(br(q*.59+5.)-.5)*a.y*1.05+(br(q*.125+9.)-.5)*a.z*.75+(br(q*.0294+3.)-.5)*a.w*.5)*uGr;
+  if(uHb>.003){vec2 r=(vP.xy-uOeil.xy)*1000.;float d=length(r),t=(uOeil.z-vP.z)*1000./d,x=atan(r.x,r.y),e=fwidth(x);vec3 b=1.-smoothstep(vec3(.3),vec3(1.),e*vec3(1500.,480.,150.));float h=(br(vec2(x*1500.,t*620.))-.5)*b.x+(br(vec2(x*480.,t*210.)+31.)-.5)*b.y+(br(vec2(x*150.,t*80.)+77.)-.5)*b.z*.8+(br(vec2(x*23.,log(d)*7.)+7.)-.5)*.5;g=mix(g,h*.62,uHb*(1.-smoothstep(120.,800.,d)));}
+  c*=max(.25,1.+g);}
  vec2 g=texture(uNor,uv).rg;vec3 n=normalize(vec3(g,1.));
  float m=uQm.x+uQm.y*texture(uMat,uv).r,s=uQm.z+uQm.w*texture(uSoi,uv).r,e=.06;
  float j=smoothstep(m-e,m+e,uH)*(1.-smoothstep(s-e,s+e,uH));
@@ -153,7 +156,7 @@ export function Moteur(toile,opt){
  /* un relief : le terrain principal, ou le grand relief derrière le sommet */
  function sol(E,R,VP,lu,so,air,f){const u=P.t.u;gl.useProgram(P.t.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform1i(u.uN,R.M);gl.uniform1f(u.uT,R.T);gl.uniform1f(u.uPas,R.T/R.M);const pl=f?[1,0,1e6]:E.plan||[1,0,1e6];gl.uniform4f(u.uPlan,...pl,0);
   const a=f?f.a:E.a;lie(0,a,u.uA);lie(1,f?a:E.b||E.a,u.uB);lie(2,R.mat,u.uMat);lie(3,R.soi,u.uSoi);lie(4,R.cie,u.uCie);lie(5,R.vue,u.uVue);lie(6,R.nor,u.uNor);lie(7,R.lun||R.cie,u.uLun);gl.uniform1f(u.uNl,R.lun?E.lunaire||0:0);
-  gl.uniform1f(u.uMel,f?0:E.melange||0);gl.uniform1f(u.uH,E.heure);gl.uniform4f(u.uQm,...R.d.heures);gl.uniform3f(u.uSol,...so);gl.uniform3f(u.uCS,...lu.cs);gl.uniform3f(u.uCA,...lu.ca);gl.uniform2f(u.uLum,...(f?f.lum:E.lum||[1,1]));gl.uniform1f(u.uLam,f?0:E.lampe);gl.uniform1f(u.uBru,f?0:E.brume||0);gl.uniform1f(u.uTps,E.temps||0);gl.uniform3f(u.uFort,...E.fort);
+  gl.uniform1f(u.uMel,f?0:E.melange||0);gl.uniform1f(u.uH,E.heure);gl.uniform4f(u.uQm,...R.d.heures);gl.uniform3f(u.uSol,...so);gl.uniform3f(u.uCS,...lu.cs);gl.uniform3f(u.uCA,...lu.ca);gl.uniform2f(u.uLum,...(f?f.lum:E.lum||[1,1]));gl.uniform1f(u.uLam,f?0:E.lampe);gl.uniform1f(u.uBru,f?0:E.brume||0);gl.uniform1f(u.uTps,E.temps||0);gl.uniform1f(u.uGr,(E.grain||0)*(f?1.7:1));gl.uniform1f(u.uFl,f?E.flou||0:0);gl.uniform1f(u.uHb,f?0:E.herbe||0);gl.uniform3f(u.uFort,...E.fort);
   gl.uniform4f(u.uTrou,...(f?f.trou:[9,9,-9,-9]));gl.uniform4f(u.uAir,...air);gl.uniform3f(u.uOeil,cam.o[0]+(f?f.o[0]:0),cam.o[1]+(f?f.o[1]:0),cam.o[2]);gl.uniform2f(u.uCur,...(f?[-1,-1]:E.curseur||[-1,-1]));
   gl.bindVertexArray(R.va);gl.drawElements(gl.TRIANGLE_STRIP,R.nI,gl.UNSIGNED_INT,0)}
  function dessine(E){
@@ -170,7 +173,7 @@ export function Moteur(toile,opt){
   if(E.plan){const n=coupe(R,pl);if(n){gl.uniform1f(u.uCap,1);gl.bindVertexArray(capV);gl.drawArrays(gl.TRIANGLE_STRIP,0,n)}}
   if(E.fond){const f=E.fond,o=f.o;sol(E,f.R,mul(VP,new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,-o[0],-o[1],0,1])),lu,so,air,f)}
   sol(E,R,VP,lu,so,air,null);
-  u=P.m.u;gl.useProgram(P.m.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform3f(u.uSol,...so);gl.uniform3f(u.uCS,...lu.cs);gl.uniform3f(u.uCA,...lu.ca);gl.uniform1f(u.uLam,E.lampe);for(const m of E.pieces||[]){gl.uniform4f(u.uO,...m.o,m.e);gl.uniformMatrix3fv(u.uR,false,m.r||ID3);gl.bindVertexArray(m.g.va);gl.drawArrays(gl.TRIANGLES,0,m.g.n)}
+  u=P.m.u;gl.useProgram(P.m.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform3f(u.uSol,...so);gl.uniform3f(u.uCS,...lu.cs);gl.uniform3f(u.uCA,...lu.ca);gl.uniform1f(u.uLam,E.lampe);for(const m of E.pieces||[]){if(m.om){gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-4,-40)}else gl.disable(gl.POLYGON_OFFSET_FILL);gl.uniform4f(u.uO,...m.o,m.e);gl.uniformMatrix3fv(u.uR,false,m.r||ID3);gl.bindVertexArray(m.g.va);gl.drawArrays(gl.TRIANGLES,0,m.g.n)}gl.disable(gl.POLYGON_OFFSET_FILL);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
   u=P.l.u;gl.useProgram(P.l.p);gl.uniformMatrix4fv(u.uVP,false,VP);gl.uniform2f(u.uEc,W,Hh);gl.bindVertexArray(IL.va);gl.bindBuffer(gl.ARRAY_BUFFER,IL.b);
   for(const l of E.lignes||[]){const p=l.p,n=p.length-1;if(n<1||!(l.c[3]>.01))continue;const F=new Float32Array(n*8);for(let i=0;i<n;i++)F.set([...p[i],...p[i+1],i/n,(i+1)/n],i*8);gl.bufferData(gl.ARRAY_BUFFER,F,gl.DYNAMIC_DRAW);l.dessus?gl.disable(gl.DEPTH_TEST):gl.enable(gl.DEPTH_TEST);gl.uniform4f(u.uCo,...l.c);gl.uniform1f(u.uEp,l.e*dp);gl.uniform1f(u.uTi,l.tirets||0);gl.uniform1f(u.uTete,l.tete==null?-1:l.tete);gl.uniform1f(u.uQueue,l.queue||0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n)}
