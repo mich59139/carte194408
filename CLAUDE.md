@@ -17,6 +17,7 @@ Site de Michel Thuillier, publié par GitHub Pages. Répondre en français. Rien
 ## Données
 
 - `data/victimes.csv` et `data/resistance_dauphine_1940_1944.csv` alimentent la carte, le mémorial et les nombres affichés dans `documentation.html`. Le récit a sa propre copie des noms (`recit/donnees/memorial.json`), à refaire si ces fichiers changent.
+- Morts en déportation : `victimes.csv` n'en nomme que quinze, alors que les relevés publiés en comptent plus de 1 500 pour les trois départements (tableau `#bilan` de `prisons-camps-deportations.html`). Les pages donnent toujours ce minimum à côté du nombre des noms. Quand des noms s'ajoutent, corriger « quinze » dans ce chapitre et dans `recit/` ainsi que « sept » dans `vercors-juillet-1944.html`.
 - Dans `carte.html`, `EMBEDDED_CSV` doit rester identique à `data/victimes.csv` et tout lieu nouveau doit figurer dans `COORDS_RAW`.
 - Une commune nouvelle s'ajoute aussi à `js/territoires.js`, pour le filtre du mémorial.
 

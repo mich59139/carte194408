@@ -157,6 +157,7 @@
   #themes{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
   #themes .carte{display:grid;grid-template-columns:4.1em 1fr;align-items:baseline;min-height:0;border:0;border-top:1px solid var(--line);border-left:5px solid var(--c);border-radius:0;background:#fff;padding:9px 12px}
   #themes .carte:first-child{border-top:0}#themes .carte i{display:none}#themes .carte b{font-size:21px}#themes .carte span{margin:0;font-size:14.5px}
+  .carte small{display:block;font:400 12.5px/1.35 "Source Sans 3",sans-serif;color:var(--muted)}.carte b small{font-size:11.5px;line-height:1.1}.carte.on small{color:#fff}
   #themes .carte.on{background:var(--c)}#themes .carte:not(.on):hover{background:#faf8f4}
   #mvt{margin:0 0 12px}#mvt summary{cursor:pointer;font-size:14px;font-weight:600;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}#mvt[open] summary{border-radius:9px 9px 0 0}#mvt #regles{border-top:0;border-radius:0 0 9px 9px;margin:0}
   </style>
@@ -234,7 +235,7 @@
       <section data-o="sources">
         <h3>Les victimes</h3>
         <p>Les noms et les circonstances proviennent principalement du <a href="https://maitron.fr/" target="_blank" rel="noopener">Maitron</a>, dictionnaire biographique en ligne. Chaque fiche cite la notice ou le document utilisé.</p>
-        <p>Les morts en déportation sont relevés dans les arrêtés du <i>Journal officiel</i> et dans le <a href="https://www.bddm.org/" target="_blank" rel="noopener">Livre-Mémorial</a> de la Fondation pour la Mémoire de la Déportation. Ce relevé commence, il est très incomplet.</p>
+        <p>Les morts en déportation sont relevés dans les arrêtés du <i>Journal officiel</i> et dans le <a href="https://www.bddm.org/" target="_blank" rel="noopener">Livre-Mémorial</a> de la Fondation pour la Mémoire de la Déportation. Ce relevé commence, il est très incomplet. Le minimum de 1 500 morts réunit les comptes publiés pour l'Isère, la Drôme et les Hautes-Alpes, <a href="prisons-camps-deportations.html#bilan">détaillés dans le chapitre sur les déportations</a>.</p>
         <h3>Les mouvements, les maquis et les combats</h3>
         <ul class="ac-src">
           <li>Julien Guillon, <i>Dessiner le territoire de la Résistance</i>, thèse, Saint-Étienne, 2011.</li>
@@ -267,7 +268,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="js/accueil.js"></script>
+<script src="js/accueil.js?v=2"></script>
 <script>
 function nkey(s){return String(s==null?'':s).replace(/[‘’ʼ`]/g,"'").replace(/\s+/g,' ').trim();}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -766,9 +767,9 @@ map.on('baselayerchange',e=>{try{localStorage.setItem('fond2',e.name);}catch(err
 const THEMES={
   mouvements:{label:'Mouvements de résistance',court:'Mouvements',color:'#3f6b4a',unite:'lieux',aide:'La couleur du losange dit le mouvement, le chiffre le nombre d’organisations.'},
   combats:{label:'Combats',court:'Combats',color:'#2c4a7c',unite:'lieux',aide:'Lieux des combats. Sur un groupe, le chiffre dit le nombre de lieux.'},
-  civils:{label:'Victimes civiles',court:'Civils',color:'#8a6d3b',unite:'noms',aide:'Le chiffre dit le nombre de victimes.'},
-  resistants:{label:'Victimes résistantes',court:'Résistants',color:'#9e2a23',unite:'noms',aide:'Le chiffre dit le nombre de victimes.'},
-  deportes:{label:'Morts en déportation',court:'Déportés',color:'#5a4a78',unite:'noms',aide:'Le repère est placé au lieu de l’arrestation ou au domicile. Le relevé commence, il est loin d’être complet.'},
+  civils:{label:'Victimes civiles',court:'Civils',color:'#8a6d3b',unite:'noms',aide:'Le chiffre dit le nombre de noms relevés. La liste reste ouverte.'},
+  resistants:{label:'Victimes résistantes',court:'Résistants',color:'#9e2a23',unite:'noms',aide:'Le chiffre dit le nombre de noms relevés. La liste reste ouverte.'},
+  deportes:{label:'Morts en déportation',court:'Déportés',color:'#5a4a78',unite:'noms',minimum:1500,aide:'Plus de 1 500 personnes de l’Isère, de la Drôme et des Hautes-Alpes sont mortes en déportation. Le relevé des noms commence à peine. Chaque repère est placé au lieu de l’arrestation ou au domicile.'},
   autres:{label:'Qualité non établie',court:'Non établie',color:'#6b645c',unite:'noms',aide:'Les sources ne disent pas si ces victimes étaient civiles ou résistantes.'}
 };
 const T_ORDRE=['mouvements','combats','civils','resistants','deportes'];
@@ -1010,11 +1011,13 @@ function changer(){
   const g=document.getElementById('themes'), b=document.getElementById('barre');g.innerHTML='';b.innerHTML='';
   T_ORDRE.forEach(t=>{const T=THEMES[t],on=ACTIFS.has(t);
     const c=document.createElement('button');c.className='carte'+(on?' on':'');c.style.setProperty('--c',T.color);c.setAttribute('aria-pressed',on);
-    c.innerHTML=`<b>${total(t)}</b><i>${T.unite}</i><span>${T.label}</span>`;c.onclick=()=>choisir(t);g.appendChild(c);
+    const n=total(t).toLocaleString('fr-FR');
+    /* le relevé des déportés ne fait que commencer : le panneau donne d'abord le minimum établi (chapitre « Prisons, camps et déportations »), puis le nombre des noms déjà relevés */
+    c.innerHTML=T.minimum?(SEL?`<b>${n}</b><i>${T.unite}</i><span>${T.label}<small>noms relevés, liste très incomplète</small></span>`:`<b><small>plus de</small>${T.minimum.toLocaleString('fr-FR')}</b><i>morts</i><span>${T.label}<small>${n} noms seulement sont relevés</small></span>`):`<b>${n}</b><i>${T.unite}</i><span>${T.label}</span>`;c.onclick=()=>choisir(t);g.appendChild(c);
     const p=document.createElement('button');p.className=on?'on':'';p.style.setProperty('--c',T.color);p.textContent=T.court;p.onclick=()=>choisir(t);b.appendChild(p);});
   const v=T_VICTIMES.some(t=>ACTIFS.has(t));
   document.getElementById('aide').textContent=ACTIFS.size===1?THEMES[[...ACTIFS][0]].aide:'Chaque thème garde sa couleur ; un rond à plusieurs couleurs en réunit plusieurs.';
-  if(ACTIFS.has('deportes'))document.getElementById('aide').insertAdjacentHTML('beforeend',' <a href="prisons-camps-deportations.html">Lire le chapitre sur les prisons, les camps et les déportations</a>.');
+  if(ACTIFS.has('deportes'))document.getElementById('aide').insertAdjacentHTML('beforeend',' <a href="prisons-camps-deportations.html#bilan">Voir le compte par département</a>.');
   const q=document.getElementById('autres');q.style.display=v?'':'none';q.classList.toggle('on',ACTIFS.has('autres'));
   q.textContent=`${THEMES.autres.label} : ${total('autres')} noms`;q.onclick=()=>choisir('autres');
   document.getElementById('mvt').style.display=ACTIFS.has('mouvements')?'':'none';

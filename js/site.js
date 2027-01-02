@@ -34,7 +34,7 @@ function csv(t){const R=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){con
  if(c||r.length){r.push(c);R.push(r)}const h=R.shift().map(k=>k.replace(/^\ufeff/,'').trim());return R.filter(l=>l.length>1).map(l=>Object.fromEntries(h.map((k,i)=>[k,l[i]||''])))}
 const LOCAL=location.protocol==='file:';   // aperçu sur l'ordinateur : les tableaux sont lus dans data/apercu.js
 const lireCsv=f=>LOCAL?Promise.resolve(csv(window[f==='victimes'?'VICTIMES_CSV':'RESISTANCE_CSV']||'')):fetch('data/'+f+'.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(csv);
-if($('[data-nb]')&&!$('#res'))Promise.all([lireCsv('victimes'),lireCsv('resistance_dauphine_1940_1944')]).then(([v,r])=>{const n={noms:v.length,fiches:r.length};$$('[data-nb]').forEach(e=>{if(n[e.dataset.nb])e.textContent=n[e.dataset.nb].toLocaleString('fr-FR')})}).catch(()=>{});
+if($('[data-nb]')&&!$('#res'))Promise.all([lireCsv('victimes'),lireCsv('resistance_dauphine_1940_1944')]).then(([v,r])=>{const n={noms:v.length,fiches:r.length,deportes:v.filter(x=>x.qualite==='déporté').length};$$('[data-nb]').forEach(e=>{if(n[e.dataset.nb])e.textContent=n[e.dataset.nb].toLocaleString('fr-FR')})}).catch(()=>{});
 
 /* mémorial */
 if($('#res')){
@@ -47,12 +47,12 @@ if($('#res')){
  const el=(t,x,p)=>{const e=document.createElement(t);e.textContent=x;p.append(e);return e};
  const montrer=()=>{if(!N)return;const m=net($('#q').value).split(/\s+/).filter(Boolean),t=$('#qt').value,q=$('#qq').value;
   const R=N.filter(o=>(!t||o.t===t)&&(!q||o.q===q)&&m.every(x=>o.k.includes(x))),np=Math.max(1,Math.ceil(R.length/PAR));pg=Math.min(pg,np-1);
-  $('#cpt').textContent=R.length?R.length.toLocaleString('fr-FR')+(R.length>1?' noms':' nom'):'Aucun nom ne correspond à cette recherche. Essayez une orthographe plus courte ou une commune.';
+  $('#cpt').textContent=R.length?R.length.toLocaleString('fr-FR')+(R.length>1?' noms':' nom')+(q==='d'&&!t&&!m.length?', sur plus de 1\u00a0500 morts en déportation dans les trois départements':''):'Aucun nom ne correspond à cette recherche. Essayez une orthographe plus courte ou une commune.';
   const z=$('#res');z.textContent='';R.slice(pg*PAR,pg*PAR+PAR).forEach(o=>{const a=el('article','',z),x=el('div','',a);el('b',o.n,x);el('small',QL[o.q],x);const y=el('div','',a);el('span',o.c,y);el('small',o.l,y);const w=el('div','',a);el('span',(o.q==='d'?'Arrestation en '+date(o.d).replace(/^\S+\s/,''):date(o.d))+'. '+o.s,w);el('small',o.o,w)});
   $('#pn').textContent='Page '+(pg+1)+' sur '+np;$('#pp').disabled=!pg;$('#ps').disabled=pg>=np-1};
  ['q','qt','qq'].forEach(i=>$('#'+i).addEventListener('input',()=>{pg=0;montrer()}));
  $('#pp').onclick=()=>{pg--;montrer();$('#cpt').scrollIntoView()};$('#ps').onclick=()=>{pg++;montrer();$('#cpt').scrollIntoView()};
  const P=new URLSearchParams(location.search);$('#q').value=P.get('nom')||'';if(P.get('qualite'))$('#qq').value=P.get('qualite');
- lireCsv('victimes').then(d=>{if(!d.length)throw 0;N=d.map(nom).sort((a,b)=>a.z<b.z?-1:a.z>b.z?1:0);N.forEach(o=>o.k=net(o.n+' '+o.c+' '+o.l));$$('[data-nb=noms]').forEach(e=>e.textContent=N.length.toLocaleString('fr-FR'));
+ lireCsv('victimes').then(d=>{if(!d.length)throw 0;N=d.map(nom).sort((a,b)=>a.z<b.z?-1:a.z>b.z?1:0);N.forEach(o=>o.k=net(o.n+' '+o.c+' '+o.l));$$('[data-nb=noms]').forEach(e=>e.textContent=N.length.toLocaleString('fr-FR'));$$('[data-nb=deportes]').forEach(e=>e.textContent=N.filter(o=>o.q==='d').length.toLocaleString('fr-FR'));
   [...new Set(N.map(o=>o.t).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr')).forEach(t=>$('#qt').add(new Option(t,t)));montrer()}).catch(()=>{$('#cpt').textContent="La liste des noms n'a pas pu être chargée. Rechargez la page pour réessayer."});
 }
