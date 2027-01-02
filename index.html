@@ -3,47 +3,450 @@
 <head>
 <meta charset="utf-8">
 <script>/* anciens liens directs vers un parcours ou un thème de la carte */if(/^#(parcours|theme)=/.test(location.hash))location.replace('carte.html'+location.hash)</script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dauphiné 1940-1944 : la Résistance, la répression et la Libération</title>
-<meta name="description" content="La Résistance, la répression et la Libération en Isère, dans la Drôme et dans les Hautes-Alpes : carte interactive, chapitres illustrés, mémorial des noms et sources.">
-<meta property="og:title" content="Dauphiné 1940-1944 : la Résistance, la répression et la Libération"><meta property="og:description" content="La Résistance, la répression et la Libération en Isère, dans la Drôme et dans les Hautes-Alpes : carte interactive, chapitres illustrés, mémorial des noms et sources."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Dauphiné 1940-1944"><meta property="og:url" content="https://mich59139.github.io/carte194408/"><meta property="og:image" content="https://mich59139.github.io/carte194408/photos/place-du-chateau.jpg">
+<meta name="description" content="La Résistance, la répression et la Libération en Isère, dans la Drôme et dans les Hautes-Alpes : un récit en épisodes avec sa carte, des chapitres illustrés, un mémorial des noms et des sources.">
+<meta property="og:title" content="Dauphiné 1940-1944 : la Résistance, la répression et la Libération"><meta property="og:description" content="La Résistance, la répression et la Libération en Isère, dans la Drôme et dans les Hautes-Alpes : un récit en épisodes avec sa carte, des chapitres illustrés, un mémorial des noms et des sources."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Dauphiné 1940-1944"><meta property="og:url" content="https://mich59139.github.io/carte194408/"><meta property="og:image" content="https://mich59139.github.io/carte194408/photos/place-du-chateau.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mich59139.github.io/carte194408/">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=2">
-<link rel="stylesheet" href="css/menu.css">
-<link rel="stylesheet" href="css/ciel.css">
-<style>.cc.phare{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.cc.phare img{aspect-ratio:2/1;height:100%}.cc.phare .cx{align-self:center;padding:22px 30px 24px}.ccs.tr .cc.phare .cx b{font-size:1.95rem}.cc.phare .cx span{font-size:1.06rem}.cx [data-nb]{display:inline;margin:0}@media(max-width:860px){.cc.phare{display:flex}.cc.phare img{height:auto}.cc.phare .cx{align-self:auto;padding:18px 22px 20px}.ccs.tr .cc.phare .cx b{font-size:1.6rem}.cc.phare .cx span{font-size:1rem}}</style>
+<link rel="stylesheet" href="recit/lib/leaflet.css">
+<style>
+@font-face{font-family:'Crimson Pro';font-weight:400;font-display:swap;src:url(recit/polices/crimson-pro-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:600;font-display:swap;src:url(recit/polices/crimson-pro-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:400;font-style:italic;font-display:swap;src:url(recit/polices/crimson-pro-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-display:swap;src:url(recit/polices/source-sans-3-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-style:italic;font-display:swap;src:url(recit/polices/source-sans-3-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:600;font-display:swap;src:url(recit/polices/source-sans-3-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:700;font-display:swap;src:url(recit/polices/source-sans-3-latin-700-normal.woff2) format('woff2')}
+
+:root{
+  color-scheme:light;
+  --fond:#f7f3ec; --carte:#fffdf9; --encre:#2b2622; --doux:#63594f; --filet:#ddd3c5;
+  --rouge:#9e2a23; --rouge2:#7f1f19; --brun:#3a322b; --sable:#e6dac7; --sable2:#cdbb9f;
+  --titre:'Crimson Pro',Georgia,'Times New Roman',serif;
+  --texte:'Source Sans 3','Source Sans Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.58 var(--texte);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--titre);font-weight:600;line-height:1.14;margin:0;text-wrap:balance}
+p{margin:0 0 .85em}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--rouge)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+sup{font-size:.68em;line-height:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1f5f8b;outline-offset:2px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+main:focus{outline:0}
+.large{width:min(1200px,100% - 40px);margin-inline:auto}
+.lu-seul{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:3000}
+.saut:focus{left:8px;top:8px}
+
+/* boutons et champs */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:5px;border:1px solid var(--rouge);background:var(--rouge);color:#fff;font-weight:700;text-decoration:none;line-height:1.25;text-align:center}
+.bt:hover{background:var(--rouge2)}
+.bt.clair{background:var(--carte);color:var(--rouge);border-color:var(--sable2)}
+.bt.clair:hover{background:#fff;border-color:var(--rouge)}
+.champ{color:var(--encre);width:100%;min-height:46px;padding:9px 13px;border:1px solid var(--sable2);border-radius:5px;background:#fff;font-size:17px}
+.champ::placeholder{color:#75695d;opacity:1}
+
+/* en-tête */
+.hd{background:var(--brun);color:#f6eee1}
+.hd .large{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:15px}
+.mq{color:#fff;text-decoration:none;display:block}
+.mq b{display:block;font:600 30px/1.06 var(--titre);white-space:nowrap}
+.mq span{display:block;font-size:16px;line-height:1.35;color:#e0d3c1;margin-top:4px}
+.hd form{display:flex;gap:8px;width:390px}
+.hd form .bt{background:#5a4d42;border-color:#7b6b5a}
+.hd form .bt:hover{background:#6c5d50}
+.etq{display:inline-block;margin-left:10px;vertical-align:middle;font:700 13px/1 var(--texte);color:#f6eee1;border:1px solid #a89a8a;border-radius:3px;padding:4px 7px}
+.hd .outils{display:none;gap:8px}
+.mn{background:var(--rouge)}
+.mn .large{display:flex}
+.mn a{display:flex;align-items:center;min-height:58px;padding:0 24px;color:#fff;text-decoration:none;font-weight:700;font-size:18.5px}
+.mn a:first-child{margin-left:-24px}
+.mn a:hover{background:var(--rouge2)}
+.mn a[aria-current]{background:var(--fond);color:var(--rouge)}
+
+/* accueil */
+.hero{position:relative;color:#fff;background:#2a211b;overflow:hidden;display:flex;align-items:flex-end;min-height:min(600px,74vh)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,18,14,.9) 0%,rgba(24,18,14,.8) 42%,rgba(24,18,14,.1) 74%),linear-gradient(180deg,rgba(24,18,14,0) 62%,rgba(24,18,14,.7) 100%)}
+.hero .large{position:relative;z-index:1;padding-block:44px 130px}
+.hero h1{font-size:clamp(28px,2.7vw,38px);line-height:1.17;max-width:15.6em}
+.hero p{font-size:clamp(18px,1.45vw,20px);line-height:1.5;max-width:31em;margin:16px 0 0}
+.hero small{display:block;margin-top:14px;font-size:14px;line-height:1.4;color:#e6dccd;max-width:44em}
+.hero small a{color:#fff}
+.portes{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:-92px}
+.porte{background:var(--carte);border-radius:7px;padding:22px 24px 24px;box-shadow:0 8px 26px rgba(40,20,10,.2);display:flex;flex-direction:column}
+.porte h2{font-size:28px}
+.porte p{color:var(--doux);line-height:1.45;margin:7px 0 16px}
+.porte>:last-child{margin-top:auto}
+.porte.un{background:var(--rouge);color:#fff}
+.porte.un p{color:#fbe6e2}
+.porte.un .bt{background:#fff;color:var(--rouge);border-color:#fff}
+.porte.un .bt:hover{background:#fbeeea}
+.porte.un .autre{color:#fff;margin-top:12px;align-self:flex-start;padding:4px 0}
+.porte form{display:flex;gap:8px}
+.bloc{padding-block:44px 8px}
+.bloc>h1{font-size:clamp(32px,3.4vw,44px)}
+.bloc>h2,.bloc .tt2{font-size:clamp(27px,2.6vw,34px)}
+.bloc>.intro{font-size:18.5px;color:var(--doux);margin:8px 0 22px;max-width:none}
+.eps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.eps li{border-top:1px solid var(--filet)}
+.eps a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:16px 0;text-decoration:none;color:inherit;height:100%}
+.eps img{width:132px;height:96px;object-fit:cover;border-radius:4px}
+.eps h3{font-size:23px}
+.eps a:hover h3{color:var(--rouge)}
+.eps .da::first-letter{text-transform:uppercase}
+.eps .da{color:var(--doux);font-size:15.5px;line-height:1.4;margin:2px 0 5px}
+.eps .qu{margin:0;line-height:1.4}
+.eps .vu{color:var(--rouge);font-weight:600}
+.fils{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fils a{display:block;height:100%;background:var(--carte);border:1px solid var(--filet);border-radius:6px;padding:17px 20px;text-decoration:none;color:inherit}
+.fils a:hover{border-color:var(--rouge)}
+.fils h3{font-size:22px;color:var(--rouge)}
+.fils p{margin:6px 0 8px;line-height:1.45}
+.fils small{color:var(--doux);font-size:15px}
+
+/* bande du temps */
+.bande{background:var(--carte);border-bottom:1px solid var(--filet);padding-block:12px}
+.bande ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.reg{grid-template-columns:repeat(10,minmax(0,1fr));font-size:14px;line-height:1.3;text-align:center}
+.reg li{padding:3px 2px;border-radius:3px;background:#efe7d9}
+.reg .cb{background:var(--brun);color:#f6eee1}.reg .it{background:#dcc9a8}.reg .al{background:#c9a9a0}
+.seg{grid-template-columns:repeat(10,minmax(0,1fr));margin-top:4px!important}
+.seg a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:3px;background:#f1eade;color:var(--doux);font-weight:600;text-decoration:none;font-size:16px}
+.seg a:hover{background:#e3d5bf;color:var(--encre)}
+.seg a.lu{background:#dccdb6;color:var(--encre)}
+.seg a[aria-current]{background:var(--rouge);color:#fff}
+.seg .ct{display:none}
+.bande p{margin:9px 0 0;font-size:15.5px;line-height:1.35;color:var(--doux);display:none}
+
+/* épisode : tête et onglets */
+.tete{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 56px;padding-block:32px 26px;align-items:start}
+.sur{color:var(--rouge);font-weight:600;font-size:16.5px;line-height:1.4;margin:0 0 4px}
+.tete h1{font-size:clamp(33px,3.9vw,50px);line-height:1.06}
+.tete .q{font:italic 400 clamp(22px,2vw,26px)/1.3 var(--titre);margin:12px 0 14px;color:var(--brun)}
+.tete .chap{font-size:19px;line-height:1.58;margin:0}
+.somm{background:var(--carte);border:1px solid var(--filet);border-radius:7px;padding:16px 20px 12px}
+.somm h2{font-size:20px;margin-bottom:5px}
+.somm ol{margin:0;padding:0;list-style:none}
+.somm a{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--filet);color:var(--encre);text-decoration:none;line-height:1.3}
+.somm li:first-child a{border-top:0}
+.somm a:hover b{color:var(--rouge)}
+.somm b{font-weight:600}
+.somm span{color:var(--doux);font-size:15px;text-align:right;flex:0 1 42%}
+.ong{border-bottom:1px solid var(--sable2)}
+.ong [role=tablist]{display:flex;gap:4px;margin-bottom:-1px}
+.ong a{display:flex;align-items:center;min-height:48px;padding:0 22px;font-weight:700;color:var(--doux);text-decoration:none;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0}
+.ong a:hover{color:var(--rouge)}
+.ong a[aria-selected=true]{background:var(--fond);border-color:var(--sable2);color:var(--rouge)}
+
+/* le récit : texte et carte */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:start}
+.sc{padding-block:34px 16px;border-bottom:1px solid var(--filet);scroll-margin-top:0}
+.sc h2{font-size:clamp(28px,2.7vw,36px);margin:0 0 12px}
+.sc p.t,.fin p.t{font-size:18.5px;line-height:1.63;margin-bottom:.95em}
+.sc .phm{display:none}
+.nom,.def{color:inherit;text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.nom{border-bottom:2px solid var(--sable2)}
+.nom:hover{border-color:var(--rouge);color:var(--rouge)}
+.def{border-bottom:2px dotted var(--rouge)}
+.def:hover{color:var(--rouge)}
+.n{position:relative;background:none;border:0;font:700 13px/1 var(--texte);vertical-align:super;color:var(--rouge);padding:0 1px;margin:0}
+.ins{white-space:nowrap}
+.n::after{content:"";position:absolute;inset:-14px -7px}
+.n:hover{text-decoration:underline}
+.n[aria-expanded=true],.def[aria-expanded=true]{background:#f0dfd2;border-radius:3px}
+.enc{position:relative;background:var(--carte);border:1px solid var(--sable2);border-radius:6px;padding:13px 48px 13px 18px;margin:-4px 0 18px;font-size:16.5px;line-height:1.5;box-shadow:0 4px 14px rgba(40,20,10,.08)}
+.enc b{font-family:var(--titre);font-weight:600;font-size:20px;line-height:1.2;display:block;margin-bottom:3px}
+.enc p{margin:0 0 .45em}.enc p:last-child{margin:0}
+.enc ol{margin:0;padding-left:1.5em}.enc li{margin-bottom:.4em}
+.fx{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:25px;line-height:1;color:var(--doux);border-radius:5px}
+.fx:hover{color:var(--rouge)}
+.bas{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:4px 0 8px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;line-height:1.25;color:var(--encre);background:none;border:0;padding:0;text-align:left}
+button.st,.src{min-height:40px}
+.st i{flex:none;width:13px;height:13px;border-radius:50%;background:#4d7a4c;border:2px solid #4d7a4c}
+.st.recouper i{background:transparent;border-color:#b0741a}
+.st.discute i{background:linear-gradient(90deg,var(--rouge) 50%,transparent 50%);border-color:var(--rouge)}
+.st.temoignage i{background:#3b6a8f;border-color:#3b6a8f;border-radius:3px}
+button.st:hover{color:var(--rouge);text-decoration:underline}
+.src{background:none;border:0;padding:0;color:var(--rouge);font-weight:600;font-size:15.5px;text-decoration:underline;text-underline-offset:3px}
+.cote{position:sticky;top:14px;height:calc(100vh - 28px);height:calc(100dvh - 28px);max-height:880px;display:flex;flex-direction:column;gap:12px;padding-top:20px}
+.boite{position:relative;flex:1 1 auto;min-height:220px;border-radius:7px;overflow:hidden;border:1px solid var(--sable2);background:#ece5d8}
+.mp{position:absolute;inset:0;background:#ece5d8}
+.leg{font-size:14.5px;line-height:1.4;color:var(--doux);margin:-4px 0 0}
+.phd{flex:none;margin:0}
+.phd img{width:100%;height:auto;max-height:42vh;object-fit:cover;object-position:50% 42%;border-radius:5px}
+.phd.haut img{object-fit:contain;background:var(--sable)}
+.phd figcaption,.phm figcaption{font-size:14.5px;line-height:1.4;color:var(--doux);padding-top:6px}
+.cr{display:block;font-size:13.5px}
+.bp{position:absolute;right:10px;bottom:10px;z-index:900;min-height:40px;padding:6px 13px;background:var(--carte);border:1px solid var(--sable2);border-radius:5px;font-weight:600;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.bp:hover{border-color:var(--rouge);color:var(--rouge)}
+.replie{display:none}
+.boite.plein{position:fixed;inset:0;z-index:2500;border-radius:0;border:0}
+.fin{padding-block:30px 10px}
+.fin h2{font-size:29px;margin-bottom:10px}
+.rep{background:var(--carte);border:1px solid var(--sable2);border-radius:7px;padding:22px 26px 14px;margin-bottom:28px}
+.suite{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;background:var(--brun);color:#fff;border-radius:7px;overflow:hidden;text-decoration:none;margin:30px 0 14px}
+.suite img{width:100%;height:100%;min-height:150px;object-fit:cover}
+.suite div{padding:18px 20px 18px 0}
+.suite span{color:#e0d3c1}.suite b{display:block;font:600 28px/1.12 var(--titre);margin:2px 0 6px}
+.suite:hover b{text-decoration:underline;text-underline-offset:4px}
+.puces{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.puces a,.puces button{display:inline-flex;align-items:center;min-height:42px;padding:6px 15px;border:1px solid var(--sable2);background:var(--carte);border-radius:22px;text-decoration:none;color:var(--encre);font-weight:600;font-size:16px;line-height:1.25}
+.puces a:hover,.puces button:hover{border-color:var(--rouge);color:var(--rouge)}
+
+/* marques de la carte */
+.mk{pointer-events:none}
+.mk .pt{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%}
+.pt.on{width:20px;height:20px;background:var(--rouge);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.pt.se{width:12px;height:12px;background:#fffdf9;border:3px solid var(--brun)}
+.pt.vi{width:6px;height:6px;background:#5d5148}
+.pt.au{width:13px;height:13px;background:#8a7560;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:auto;cursor:pointer}
+.pt.au::after{content:"";position:absolute;inset:-9px}
+.pt.au:hover{background:var(--rouge)}
+.pt.gr{background:#6b5a4b;border:2px solid #fff;width:14px;height:14px;pointer-events:auto;cursor:pointer}
+.pt.me{background:#1f1b18;border:2px solid #fff;width:12px;height:12px;border-radius:2px;pointer-events:auto;cursor:pointer}
+.pt.on.cl{pointer-events:auto;cursor:pointer}
+.pt.nb{width:29px;height:29px;font:700 14.5px/23px var(--texte);color:#fff;text-align:center;font-style:normal}
+.pt.on.cl::after{content:"";position:absolute;inset:-9px}
+.pt.vif{background:#fff!important;border-color:var(--rouge)!important;color:var(--rouge)!important;box-shadow:0 0 0 5px rgba(158,42,35,.35)}
+.et{position:absolute;left:0;top:0;white-space:nowrap;font:600 15px/1.2 var(--texte);padding:3px 8px;border-radius:4px;background:#fffdf9;color:var(--encre);box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.et.se{font-size:14px;font-weight:600}
+.et.vi{background:none;box-shadow:none;padding:0 2px;font-weight:600;font-size:13.5px;color:#4b4038;text-shadow:0 0 3px #f6f0e4,0 0 3px #f6f0e4,0 0 5px #f6f0e4,0 0 2px #f6f0e4}
+.et.de{background:none;box-shadow:none;padding:0;font:400 17px/1 var(--titre);letter-spacing:.14em;color:#8d7c69;transform:translate(-50%,-50%);text-shadow:0 0 4px #f6f0e4,0 0 4px #f6f0e4}
+.fl{transition:opacity .6s}
+.leaflet-container{font:400 15px/1.45 var(--texte);background:#ece5d8}
+.leaflet-bar a{width:40px!important;height:40px!important;line-height:38px!important;font-size:22px!important;color:var(--encre)}
+.leaflet-control-attribution{font-size:12px!important;background:rgba(255,253,249,.8)!important;color:var(--doux)}
+.leaflet-control-scale-line{background:rgba(255,253,249,.8);border-color:#6a6057;color:#3a322b;font-size:12px;text-shadow:none}
+.leaflet-popup-content{margin:14px 18px;font-size:16px;line-height:1.45}.leaflet-popup-content b{font:600 19px/1.2 var(--titre);display:block;margin-bottom:3px}
+.leaflet-popup-content ul{margin:4px 0 0;padding-left:1.1em}
+.leaflet-popup-content-wrapper{border-radius:6px;background:var(--carte);color:var(--encre)}
+
+/* approfondir et sources */
+.pan{padding-block:30px 20px}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:16px 0 34px;padding:0}
+.cases>li{background:var(--carte);border:1px solid var(--filet);border-radius:6px;padding:17px 20px;display:flex;flex-direction:column}
+.cases h3{font-size:21.5px;line-height:1.2}
+.cases p{margin:7px 0 10px;line-height:1.5}
+.cases a.v,.cases .v{margin-top:auto;font-weight:600}
+.cases small{color:var(--doux);display:block;font-size:14.5px}
+.tb{border-top:1px solid var(--sable2);margin:16px 0 36px}
+.tb>div{display:grid;grid-template-columns:minmax(0,1.15fr) 232px minmax(0,1.25fr);gap:8px 26px;padding:13px 0;border-bottom:1px solid var(--filet);align-items:start}
+.tb p{margin:0}
+.notes{columns:2;column-gap:44px;margin:16px 0 20px;padding-left:0;list-style:none;font-size:16px;line-height:1.5}
+.notes li{break-inside:avoid;padding:0 0 10px 2.1em;position:relative;overflow-wrap:anywhere}
+.notes li>b{position:absolute;left:0;color:var(--rouge)}
+
+/* lieux */
+.fl2{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:end;margin-bottom:12px}
+.fl2 label,.lab{font-weight:600;font-size:16px;display:block;margin-bottom:5px}
+.combo{position:relative}
+.liste{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1500;background:#fff;border:1px solid var(--sable2);border-radius:6px;box-shadow:0 12px 30px rgba(40,20,10,.22);margin:0;padding:5px;list-style:none;max-height:330px;overflow:auto;color:var(--encre)}
+.liste li{padding:10px 12px;border-radius:4px;cursor:pointer;line-height:1.25}
+.liste li small{color:var(--doux);margin-left:6px;font-size:15px}
+.liste li[aria-selected=true],.liste li:hover{background:#f1e6d6}
+.pres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:34px;align-items:start;margin-top:16px}
+.pres .crt{position:sticky;top:14px}
+.pres .boite{height:min(620px,calc(100vh - 110px))}
+.boite.plein{height:auto!important}
+.res{list-style:none;margin:10px 0 26px;padding:0}
+.res>li{border-top:1px solid var(--filet)}
+.res a.l{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 0;text-decoration:none;color:inherit}
+.res a.l img{width:96px;height:70px;object-fit:cover;border-radius:4px}
+.res a.l b{font:600 20.5px/1.2 var(--titre);display:block}
+.res a.l:hover b{color:var(--rouge)}
+.res span{color:var(--doux);font-size:15.5px;line-height:1.4;display:block}
+.res details{padding:2px 0}
+.res summary{cursor:pointer;padding:10px 0;line-height:1.35;font-weight:600}
+.res summary span{font-weight:400}
+.res details>div{padding:0 0 12px 1.1em;font-size:16px}
+.res details p{margin:0 0 .5em}
+.res details ul{margin:0;padding-left:1.1em;line-height:1.45}
+.res details li{margin-bottom:5px}
+.compte{font-size:16px;color:var(--doux);font-family:var(--texte);font-weight:400}
+.avis{background:#f1e6d6;border-radius:6px;padding:12px 16px;font-size:16px;line-height:1.45;margin:0 0 20px}
+
+/* personnes, dossiers, chemins */
+.gens{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gens a{display:block;height:100%;background:var(--carte);border:1px solid var(--filet);border-radius:6px;padding:15px 18px;text-decoration:none;color:inherit;line-height:1.4}
+.gens a:hover{border-color:var(--rouge)}
+.gens b{font:600 20.5px/1.15 var(--titre);display:block;margin-bottom:4px}
+.gens a:hover b{color:var(--rouge)}
+.gens span{font-size:16px;color:var(--doux)}
+.cotea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);grid-template-rows:auto 1fr;grid-template-areas:"a b" "c b";gap:22px 44px;align-items:start}
+.za{grid-area:a}.zb{grid-area:b;position:sticky;top:14px}.zc{grid-area:c}
+.cotea .boite{height:min(660px,calc(100vh - 100px))}
+.cotea .leg{margin-top:8px}
+.cotea h1{font-size:clamp(32px,3.4vw,44px)}
+.cotea .ro{font-size:19px;color:var(--doux);margin:5px 0 14px}
+.cotea .tx{font-size:18.5px;line-height:1.6}
+.cotea .etapes{margin-top:8px}
+.cotea.tous{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr)}
+.cotea.tous h2{font-size:clamp(27px,2.6vw,34px)}
+.cotea.tous .fils{grid-template-columns:minmax(0,1fr);margin-top:12px}
+.etapes{list-style:none;margin:14px 0 22px;padding:0}
+.etapes li{border-top:1px solid var(--filet)}
+.etapes a{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:13px 0;text-decoration:none;color:inherit}
+.etapes img{width:118px;height:84px;object-fit:cover;border-radius:4px}
+.etapes b{font:600 21px/1.18 var(--titre);display:block;margin:1px 0 3px}
+.etapes a:hover b{color:var(--rouge)}
+.etapes span{display:block;color:var(--doux);font-size:15.5px;line-height:1.4}
+.etapes p{margin:0;line-height:1.45}
+.srcs{font-size:16px;line-height:1.5;color:var(--doux)}
+.srcs ul{margin:4px 0 0;padding-left:1.2em}
+.dos{list-style:none;margin:18px 0 34px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dos li{background:var(--carte);border:1px solid var(--filet);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.dos img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dos div{padding:14px 17px 16px;display:flex;flex-direction:column;flex:1}
+.dos h3{font-size:21px}.dos p{margin:6px 0 10px;font-size:16px;line-height:1.45}
+.dos .v{margin-top:auto;font-weight:600;font-size:16px}
+.dos small{display:block;color:var(--doux);font-size:15px;margin-bottom:8px}
+.lex{margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.lex>div{border-top:1px solid var(--filet);padding:15px 0 9px;scroll-margin-top:12px}
+.lex h2{font-size:22px}.lex p{margin:4px 0 6px}
+.lex .ici{background:#f1e6d6;margin-inline:-14px;padding-inline:14px;border-radius:6px}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px}
+.deux h2{font-size:26px;margin:22px 0 8px}.deux ul{margin:0 0 1em;padding-left:1.15em}.deux li{margin-bottom:.5em}
+.deux dl{margin:0}.deux dt{margin-top:10px}.deux dd{margin:2px 0 0}
+mark{background:#f3dca6;color:inherit;border-radius:2px;padding:0 1px}
+
+/* volet d'une personne */
+dialog{border:0;padding:0;color:var(--encre);background:var(--carte)}
+dialog::backdrop{background:rgba(30,20,12,.45)}
+#volet{position:fixed;inset:0 0 0 auto;width:min(500px,94vw);height:100%;max-height:none;max-width:none;margin:0;padding:26px 30px 30px;overflow:auto;box-shadow:-10px 0 34px rgba(30,15,5,.3)}
+#volet h2{font-size:30px;padding-right:46px}
+#volet .ro{color:var(--doux);font-size:17.5px;margin:4px 0 12px;line-height:1.4}
+#volet h3{font-size:20px;margin:18px 0 2px}
+#volet .etapes a{grid-template-columns:minmax(0,1fr);padding:10px 0}
+#volet .etapes b{font-size:19px}
+#volet .fx{right:12px;top:14px}
+.rang{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+
+/* barre du bas : scène en cours ou chemin suivi */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:1200;background:var(--brun);color:#fff;box-shadow:0 -4px 18px rgba(30,15,5,.28);padding-bottom:env(safe-area-inset-bottom,0)}
+.barre .large{display:flex;align-items:center;gap:12px;min-height:58px}
+.barre a,.barre button{flex:none;display:flex;align-items:center;justify-content:center;min-width:48px;height:44px;border:1px solid #7b6b5a;border-radius:5px;background:#4b4138;color:#fff;text-decoration:none;font-weight:600;padding:0 13px}
+.barre a:hover,.barre button:hover{background:#5d5146}
+.barre a[aria-disabled]{opacity:.4;pointer-events:none}
+.barre p{flex:1;margin:0;line-height:1.25;font-size:16px}
+.barre p small{display:block;color:#e0d3c1;font-size:14px}
+.barre.scene{display:none}
+.avance{height:3px;background:#5d5146}.avance i{display:block;height:100%;background:#e0b9a0;transition:width .3s}
+
+/* pied */
+.pied{background:var(--brun);color:#e8ddcd;margin-top:54px;padding-block:28px 34px;font-size:16px}
+.pied .large{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:20px 48px}
+.pied p{margin:0;line-height:1.5}.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:#fff;display:inline-block;padding:5px 0}
+body.avec-barre .pied{padding-bottom:104px}
+
+@media(max-width:1180px){
+  .gens,.dos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .duo{gap:34px}.mn a{padding:0 18px}.mn a:first-child{margin-left:-18px}
+}
+@media(max-width:900px){
+  body{font-size:17px}
+  .large{width:calc(100% - 36px)}
+  .hd .large{padding-block:11px;gap:12px}
+  .mq b{font-size:clamp(19px,5.4vw,24px)}.mq span{display:none}.etq{margin-left:0;margin-top:4px;padding:3px 6px}
+  .hd form{display:none}.hd .outils{display:flex}
+  .hd .outils button,.hd .outils a{min-height:44px;display:flex;align-items:center;padding:0 11px;border:1px solid #a89a8a;border-radius:5px;background:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+  .mn{display:none}.mn.ouvert{display:block}
+  .mn .large{flex-direction:column;padding-block:4px}
+  .mn a,.mn a:first-child{min-height:50px;margin:0 -18px;padding:0 18px;border-top:1px solid rgba(255,255,255,.22)}
+  .mn a:first-child{border-top:0}
+  .hero{min-height:0;display:block}
+  .hero>img{position:relative;inset:auto;height:min(36vh,340px);object-position:58% 36%}
+  .hero::after{inset:0;background:linear-gradient(180deg,rgba(24,18,14,0) 0,rgba(24,18,14,.1) 70px,#2a211b min(36vh,340px))}
+  .hero .large{margin-top:-104px;padding-block:0 20px}
+  .hero .gd{display:none}.hero p{margin-top:12px;font-size:17px}.hero small{margin-top:10px;font-size:13px}
+  .hero h1{font-size:clamp(24px,6.2vw,34px);max-width:none}.hero p{max-width:none}
+  .portes{grid-template-columns:minmax(0,1fr);margin-top:18px;gap:14px}
+  .eps,.fils,.cases,.lex,.deux,.pres,.tete,.pied .large{grid-template-columns:minmax(0,1fr)}
+  .fils{gap:12px}
+  .cotea,.cotea.tous{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"a" "b" "c";gap:18px}
+  .zb{position:static}.cotea .boite{height:min(330px,46vh)}
+  .gens,.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reg,.seg .lg{display:none!important}.seg .ct{display:inline;font-size:13.5px}.seg a{min-height:44px;padding:0}.bande p{display:block}
+  .bande{padding-block:8px 10px}
+  .tete{padding-block:20px 18px;gap:20px}
+  .tete .chap{font-size:18px}
+  .ong [role=tablist]{gap:0}.ong a{flex:1;justify-content:center;text-align:center;padding:7px 6px;font-size:16px;line-height:1.2}
+  .duo{grid-template-columns:minmax(0,1fr);gap:0}
+  .cote{order:-1;top:0;height:auto;max-height:none;padding:0;margin-inline:-18px;gap:0;z-index:1000;background:var(--fond);box-shadow:0 4px 14px rgba(40,20,10,.16)}
+  .cote .boite{flex:none;height:30vh;height:30dvh;min-height:190px;border-radius:0;border-width:0 0 1px}
+  .cote .boite.plein{height:auto}
+  .cote.plie .boite{display:none}
+  .cote .leg,.phd{display:none}
+  .replie{display:flex;position:absolute;left:10px;bottom:10px;z-index:900;right:auto}
+  .cote.plie .replie{position:static;width:100%;justify-content:center;border-radius:0;border-width:0 0 1px;box-shadow:none}
+  .boite:not(.plein) .leaflet-bottom.leaflet-left{top:0;bottom:auto}
+  .boite:not(.plein) .leaflet-control-scale{display:none}.boite:not(.plein) .leaflet-control-attribution{margin:0!important;border-radius:0 0 4px 0}
+  .sc{padding-block:24px 14px}
+  .sc p.t,.fin p.t{font-size:18px;line-height:1.58}
+  .sc .phm{display:block;margin:2px 0 14px}.phm img{width:100%;max-height:min(44vh,420px);object-fit:cover;border-radius:5px}
+  .rep{padding:18px 18px 8px}
+  .suite{grid-template-columns:minmax(0,1fr);gap:0}.suite img{height:150px}.suite div{padding:14px 18px 18px}
+  .tb>div{grid-template-columns:minmax(0,1fr);gap:5px}
+  .notes{columns:1}
+  .fl2{grid-template-columns:minmax(0,1fr)}
+  .pres{gap:18px}.pres .crt{position:static;order:-1}.pres .boite{height:min(340px,46vh)}
+  .barre.scene{display:block}.barre .large{width:calc(100% - 20px);gap:9px}
+  .barre.fil .mot{display:none}
+  #volet{inset:auto 0 0 0;width:100%;height:auto;max-height:84vh;max-height:84dvh;border-radius:14px 14px 0 0;padding:20px 20px 26px}
+  .pied{margin-top:34px}
+}
+@media(max-width:560px){
+  .gens,.dos{grid-template-columns:minmax(0,1fr)}
+  .eps a{grid-template-columns:96px minmax(0,1fr);gap:14px}.eps img{width:96px;height:84px}
+  .eps h3{font-size:21px}
+  .somm a{display:block}.somm span{display:block;text-align:left}
+  .seg{gap:2px!important}.seg a{font-size:15px}
+  .etapes a{grid-template-columns:88px minmax(0,1fr);gap:13px}.etapes img{width:88px;height:70px}
+}
+@media(min-width:901px) and (max-height:700px){.phd{display:none}.sc .phm{display:block;margin:0 0 16px}.phm img{width:100%;max-height:300px;object-fit:cover;object-position:50% 42%;border-radius:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<div class="hd"><div class="large"><a class="marque" href="index.html">Dauphiné 1940-1944<small>La Résistance, la répression et la Libération</small></a><form class="chr" role="search" action="memorial.html"><input type="search" name="nom" placeholder="Un nom, une commune" aria-label="Chercher dans le mémorial" autocomplete="off"></form><a class="ct" href="contact.html">Contact</a></div></div>
-<nav class="mn" aria-label="Rubriques"><div class="large"><ul><li><a href="index.html" aria-current="page">Accueil</a></li><li><a href="carte.html">La carte</a></li><li><a href="vu-du-ciel.html">Vu du ciel</a></li><li class="sous"><a href="chapitres.html">Chapitres</a><button class="fl2" type="button" aria-label="Afficher les chapitres" aria-expanded="false"></button><div class="vol"><div class="large"><div class="gv dbl"><b>Par thème</b><a href="mouvements-et-reseaux.html"><img src="photos/menu/mouvements-et-reseaux.webp" alt="" loading="lazy">Mouvements et réseaux</a><a href="prisons-camps-deportations.html"><img src="photos/menu/prisons-camps-deportations.webp" alt="" loading="lazy">Prisons, camps et déportations</a><a href="combattants-etrangers.html"><img src="photos/menu/combattants-etrangers.webp" alt="" loading="lazy">Les combattants étrangers</a><a href="femmes-dans-la-resistance.html"><img src="photos/menu/femmes-dans-la-resistance.webp" alt="" loading="lazy">Les femmes dans la Résistance</a><a href="refuges-et-sauvetage.html"><img src="photos/menu/refuges-et-sauvetage.webp" alt="" loading="lazy">Refuges et sauvetage</a><a href="resistance-civile-et-ouvriere.html"><img src="photos/menu/resistance-civile-et-ouvriere.webp" alt="" loading="lazy">La résistance civile et ouvrière</a><a href="missions-alliees-et-parachutages.html"><img src="photos/menu/missions-alliees-et-parachutages.webp" alt="" loading="lazy">Missions alliées et parachutages</a></div><div class="gv"><b>Par territoire</b><a href="vizille.html"><img src="photos/menu/vizille.webp" alt="" loading="lazy">Vizille et la Romanche</a><a href="drome.html"><img src="photos/menu/drome.webp" alt="" loading="lazy">La Drôme</a><a href="vercors-juillet-1944.html"><img src="photos/menu/vercors-juillet-1944.webp" alt="" loading="lazy">Le Vercors, juillet 1944</a><a class="tx" href="carte.html">Les parcours guidés sur la carte</a></div></div></div></li><li><a href="memorial.html">Mémorial</a></li><li><a href="sources.html">Sources</a></li><li class="ct"><a href="contact.html">Contact</a></li></ul></div></nav>
-<main>
-<section class="vue on" id="v-accueil">
-<div class="ouverture"><img src="photos/place-du-chateau.jpg" alt="La place du Château et l'entrée du domaine de Vizille, aujourd'hui"><div class="large">
-<h1>Dauphiné 1940-1944</h1>
-<p>La Résistance, la répression et la Libération en Isère, dans la Drôme et dans les Hautes-Alpes, racontées à partir des lieux, des personnes et des sources.</p>
-<p class="credit">La place du Château à Vizille en mars 2023. Le 22 août 1944, trois habitants y furent tués par des tirs pendant les combats de la Libération. Photographie : fonds Michel Thuillier.</p>
-</div></div>
-<div class="large">
-<div class="bloc intro"><div class="mots"><p class="chapo">De juin 1940 à septembre 1944, des groupes de résistance se sont formés en Dauphiné, des maquis s'y sont installés et des combats s'y sont livrés. La répression menée par les troupes allemandes et par la Milice a frappé résistants et habitants.</p>
-<p>Ce site réunit les récits, les lieux et les noms de cette histoire. Les <a href="chapitres.html">chapitres</a> racontent un territoire ou un thème. La <a href="carte.html">carte</a> situe les maquis, les combats et les victimes. Le <a href="memorial.html">mémorial</a> permet de retrouver une personne ou une commune.</p>
-<p>Le recensement reste ouvert. Plusieurs victimes n'ont jamais été identifiées et des récits se contredisent : les chapitres et les fiches le signalent.</p>
-<p class="sig">Un travail de Michel Thuillier, membre des Amis de l'Histoire du Pays Vizillois.</p></div>
-<div><a class="cc ptt" href="carte.html"><img src="photos/carte-vignette.webp" alt="Extrait de la carte interactive autour de Grenoble et du Vercors"><span class="cx"><b>La carte interactive</b><span><span data-nb="noms">1 559</span> noms, <span data-nb="fiches">285</span> fiches et 22 parcours guidés.</span><small>Ouvrir la carte</small></span></a><p class="credit cred">Fond de carte : IGN, Géoplateforme.</p></div></div>
-<div class="bloc"><div class="tete"><h2>Les chapitres</h2><p>Chacun raconte un territoire ou un thème, avec ses lieux, ses photographies, ses points discutés et ses sources.</p></div>
-<div class="ccs tr"><a class="cc phare" href="vercors-juillet-1944.html"><img src="photos/dfs.webp" alt="La carcasse restaurée d'un planeur allemand, devant les prés et les crêtes de Vassieux" loading="lazy"><span class="cx"><b>Le Vercors, juillet 1944</b><span>Le massif se parcourt en relief, du 21 juillet à la mi-août. Les combats se suivent étape par étape, de l'encerclement à la traque des maquisards dispersés.</span><span>Au matin du 21 juillet, Vassieux attend des avions alliés quand des planeurs allemands surgissent du sud.</span><small>Un relief à explorer, 12 étapes, 540 victimes</small></span></a><a class="cc" href="vizille.html"><img src="photos/sechilienne-rue.jpg" alt="La rue principale de Séchilienne sur une carte postale ancienne" loading="lazy"><span class="cx"><b>Vizille et la Romanche</b><span>Un maquis se forme autour d'anciens tirailleurs indochinois. En août 1944, la vallée est attaquée, incendiée puis libérée.</span><small>79 noms, une carte qui suit le récit</small></span></a><a class="cc" href="drome.html"><img src="photos/moncolonne.webp" alt="Une route bordée de véhicules détruits, en août 1944" loading="lazy"><span class="cx"><b>La Drôme</b><span>Des maquis des Baronnies au pont de Livron, de la vallée de la Drôme à la bataille de Montélimar : un département traversé par la guerre.</span><small>34 lieux, 62 passages illustrés</small></span></a><a class="cc" href="mouvements-et-reseaux.html"><img src="photos/reynoard-salon.webp" alt="Le salon de Marie Reynoard, à Grenoble" loading="lazy"><span class="cx"><b>Mouvements et réseaux</b><span>Qui a fondé Combat, Libération-Sud ou Franc-Tireur dans la région, qui renseignait Londres, qui cachait les fugitifs.</span><small>42 passages illustrés</small></span></a><a class="cc" href="prisons-camps-deportations.html"><img src="photos/barraux2.webp" alt="Fort-Barraux vu du ciel" loading="lazy"><span class="cx"><b>Prisons, camps et déportations</b><span>Des camps de 1939 aux prisons de la Libération : les lieux, les responsables, les départs vers Drancy, Buchenwald et Ravensbrück.</span><small>25 lieux, 34 passages illustrés</small></span></a><a class="cc" href="combattants-etrangers.html"><img src="photos/treminis.webp" alt="Le village de Tréminis vers 1900" loading="lazy"><span class="cx"><b>Les combattants étrangers</b><span>Polonais, Espagnols, Italiens, Juifs d'Europe centrale, déserteurs slovènes, tirailleurs indochinois et sénégalais.</span><small>16 lieux, 24 passages illustrés</small></span></a><a class="cc" href="femmes-dans-la-resistance.html"><img src="photos/mingat.webp" alt="Anne-Marie Mingat devant sa machine à écrire" loading="lazy"><span class="cx"><b>Les femmes dans la Résistance</b><span>Elles ont fondé des mouvements, porté des messages, fabriqué des papiers, caché des enfants, soigné et combattu.</span><small>22 lieux, 33 passages illustrés</small></span></a><a class="cc" href="refuges-et-sauvetage.html"><img src="photos/sappey.webp" alt="Le village du Sappey-en-Chartreuse au début du XXe siècle" loading="lazy"><span class="cx"><b>Refuges et sauvetage</b><span>Des villages, des pensionnats, des couvents et des familles cachent des enfants et des adultes juifs. Des filières les conduisent en Suisse.</span><small>25 lieux, 41 passages illustrés</small></span></a><a class="cc" href="resistance-civile-et-ouvriere.html"><img src="photos/bouchayer.webp" alt="La sortie des usines Bouchayer et Viallet, à Grenoble, vers 1900" loading="lazy"><span class="cx"><b>La résistance civile et ouvrière</b><span>Des ménagères, des ouvriers, des mineurs, des cheminots, des postiers et des imprimeurs résistent par la grève, le refus du travail forcé et le sabotage.</span><small>25 lieux, 50 passages illustrés</small></span></a><a class="cc" href="missions-alliees-et-parachutages.html"><img src="photos/jedb24.webp" alt="Des parachutistes équipés attendent sous l'hélice d'un avion" loading="lazy"><span class="cx"><b>Missions alliées et parachutages</b><span>Des agents, des opérateurs radio et des armes arrivent la nuit de Londres ou d'Alger. Des villageois allument les feux et cachent les conteneurs.</span><small>29 lieux, 49 passages illustrés</small></span></a></div>
-<p class="credit cred">Photographies : fonds Michel Thuillier ; Mike-tango pour le planeur, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> ; Musée de la Résistance et de la Déportation de l'Isère, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> ; NojePierpz, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> ; Henri Ferrand, domaine public ; même musée, CC0 ; Émile Duchemin, auteur inconnu, National Archives des États-Unis et U.S. Army, domaine public. Wikimedia Commons pour toutes, sauf la première.</p></div>
-<div class="bloc"><div class="tete"><h2>Vu du ciel</h2><p>Dix-sept lieux photographiés par avion avant, pendant et après les combats de 1944. Faire glisser le curseur pour passer d'une date à l'autre.</p></div><figure class="cmp"><div class="cv"><img src="photos/ciel/vassieux-1.webp" width="1400" height="982" alt="Photographie aérienne verticale en noir et blanc : Vassieux-en-Vercors" loading="lazy"><div class="ca"><img src="photos/ciel/vassieux-0.webp" width="1400" height="982" alt="Photographie aérienne verticale en noir et blanc : Vassieux-en-Vercors" loading="lazy"></div><span class="dt g">22 juillet 1946</span><span class="dt r">5 avril 1951</span><i class="tr" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Vassieux-en-Vercors : comparer 22 juillet 1946 et 5 avril 1951"></div><figcaption><h3>Vassieux-en-Vercors</h3><div><p>En juillet 1946, les maisons n'ont plus de toit et des baraquements abritent les habitants. Cinq ans plus tard, le village est reconstruit.</p><small>IGN, clichés du <a href="https://remonterletemps.ign.fr/telecharger/?lon=5.3702&amp;lat=44.895&amp;z=15&amp;layer=pva&amp;year=1946&amp;mission=N46002951&amp;image=IGNF_PVA_1-0__1946-07-22__CN46002951_1946_VERCORS-MV535_3412" target="_blank" rel="noopener">22 juillet 1946</a> et du <a href="https://remonterletemps.ign.fr/telecharger/?lon=5.3702&amp;lat=44.895&amp;z=15&amp;layer=pva&amp;year=1951&amp;mission=3136-0141&amp;image=IGNF_PVA_1-0__1951-04-05__C3136-0141_1951_CDP3587_0116" target="_blank" rel="noopener">5 avril 1951</a>.</small></div></figcaption></figure><p class="act2"><a class="bt" href="vu-du-ciel.html">Voir les dix-sept lieux</a></p></div>
-<div class="bloc memo"><div><h2>Retrouver un nom</h2><p>Le mémorial rassemble les personnes tuées au combat, exécutées ou mortes en déportation dont le nom figure sur la carte.</p></div><form id="vite" action="memorial.html" class="cherche" style="grid-template-columns:1fr auto;align-items:end;margin:0"><label>Nom ou commune<input type="search" name="nom" autocomplete="off" placeholder="Bontoux, Laffrey…"></label><button class="bt" style="margin:0">Chercher</button></form></div>
-<div class="bloc"><div class="apres"><h2>La bataille des Alpes, juin 1940</h2><a href="https://mich59139.github.io/ligne-maginot-alpes/"><img src="photos/viraysse-2023.webp" alt="La batterie de Viraysse au sommet d'une arête, en Ubaye" loading="lazy"><span><b>La ligne Maginot des Alpes</b><span>Un second site raconte les combats de la frontière italienne, les ouvrages fortifiés et les hommes qui les ont défendus. Plusieurs officiers de juin 1940 ont ensuite rejoint la Résistance, comme Roland Costa de Beauregard, passé de Viraysse au Vercors.</span></span></a></div>
-<p class="credit cred">Photographie : la batterie de Viraysse en Ubaye en 2023, Davide Mauro, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</p></div>
-</div></section>
+<a class="saut" href="#contenu" data-saut>Aller au contenu</a>
+<header>
+  <div class="hd"><div class="large">
+    <a class="mq" href="#accueil"><b>Dauphiné 1940-1944</b><span>La Résistance, la répression et la Libération</span></a>
+    <form role="search" data-cherche><label class="lu-seul" for="ch-haut">Chercher un nom, une commune ou un mot</label><input class="champ" id="ch-haut" type="search" placeholder="Un nom, une commune, un mot" autocomplete="off"><button class="bt">Chercher</button></form>
+    <div class="outils"><a href="#chercher">Chercher</a><button type="button" id="b-menu" aria-expanded="false" aria-controls="menu">Menu</button></div>
+  </div></div>
+  <nav class="mn" id="menu" aria-label="Rubriques"><div class="large">
+    <a href="#histoire" data-r="histoire">L’histoire</a><a href="#lieux" data-r="lieux">Les lieux</a><a href="#personnes" data-r="personnes">Les personnes</a><a href="#dossiers" data-r="dossiers">Les dossiers</a><a href="#a-propos" data-r="a-propos">À propos</a><a href="contact.html">Contact</a>
+  </div></nav>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <section class="hero"><img src="recit/img/monfil.webp" alt="" fetchpriority="high"><div class="large">
+    <h1>Par quel élan du cœur et sursaut de dignité des hommes et des femmes de l’Isère, de la Drôme et des <span style="white-space:nowrap">Hautes-Alpes</span> ont-ils tout quitté pour embrasser la résistance et prendre les armes&nbsp;?</h1>
+    <p>En juin&nbsp;1940, la France était vaincue, mais nulle armée étrangère n’occupait Grenoble, Valence ni Gap. Quelques habitants refusèrent pourtant d’obéir.</p>
+  </div></section>
+  <p class="large" id="attente" role="status" style="padding-top:24px">Le récit se charge…</p>
 </main>
-<footer><div class="large"><p>Dauphiné 1940-1944. Site réalisé par Michel Thuillier, membre des Amis de l'Histoire du Pays Vizillois. Projet non commercial. Les textes et les images portent leur source. <a href="contact.html">Contact et mentions légales</a></p></div></footer>
-<script>if(location.protocol==='file:')document.write('<script src="data/apercu.js"><\/script>')</script>
-<script src="js/menu.js"></script>
-<script src="js/site.js?v=2"></script>
-<script src="js/ciel.js"></script>
+
+<footer class="pied"><div class="large">
+  <p><b>Dauphiné 1940-1944.</b> Site réalisé par Michel Thuillier, membre des Amis de l’Histoire du Pays Vizillois. Projet non commercial. Les textes et les images portent leur source.</p>
+  <ul><li><a href="#histoire">Le sommaire du récit</a></li><li><a href="#chemins">Les chemins de traverse</a></li><li><a href="#mots">Les mots du sujet</a></li></ul>
+  <ul><li><a href="carte.html">La carte</a></li><li><a href="memorial.html">Le mémorial</a></li><li><a href="sources.html">Les sources</a></li><li><a href="https://mich59139.github.io/ligne-maginot-alpes/">La ligne Maginot des Alpes</a></li><li><a href="contact.html">Contact et mentions légales</a></li></ul>
+</div></footer>
+
+<dialog id="volet" aria-labelledby="volet-t"></dialog>
+<nav id="barre" class="barre" aria-label="Lecture en cours" hidden></nav>
+
+<script src="recit/lib/leaflet.js"></script>
+<script src="recit/recit.js"></script>
 </body>
 </html>

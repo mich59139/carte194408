@@ -1,0 +1,22 @@
+[
+{"k":"armistice","n":"Armistice","x":"Accord qui arrête les combats entre deux armées sans mettre fin à la guerre. La France en signa un avec l’Allemagne le 22 juin 1940 et un autre avec l’Italie le 24.","sc":["e0-voreppe"]},
+{"k":"as","n":"Armée secrète","x":"Réunion des groupes armés de Combat, de Libération et de Franc-Tireur. Le général Delestraint la commanda jusqu’à son arrestation, en juin 1943.","sc":["e5-montagnards"]},
+{"k":"chasseurs","n":"Chasseurs alpins","x":"Soldats d’infanterie formés à la guerre en montagne. Leurs bataillons sont surnommés les Diables bleus.","sc":["e4-armes"]},
+{"k":"clandestin","n":"Clandestin","x":"Caché à la police et à l’administration. Un journal clandestin s’imprimait et se distribuait en secret.","sc":["e2-cousine"]},
+{"k":"cdl","n":"Comité départemental de Libération","x":"Assemblée clandestine où siégeaient les mouvements, les partis et les syndicats de la Résistance. Elle devait aider le nouveau préfet à rétablir la République.","sc":["e6-monaco"]},
+{"k":"commission","n":"Commission d’armistice","x":"Délégation allemande ou italienne qui contrôla le désarmement de la France après juin 1940. À Grenoble, elle surveillait les dépôts d’armes.","sc":["e1-vichy"]},
+{"k":"ffi","n":"Forces françaises de l’intérieur, ou FFI","x":"Nom donné en 1944 à l’ensemble des combattants de la Résistance, réunis en principe sous un même commandement. Le général Koenig les dirigeait depuis Londres.","sc":["e6-monaco","e7-ordres"]},
+{"k":"franc-macon","n":"Franc-maçon","x":"Membre d’une association dont les adhérents se réunissent dans des loges. Vichy supprima ces loges en août 1940 et écarta leurs membres des emplois publics.","sc":["e2-professeurs"]},
+{"k":"ftp","n":"Francs-tireurs et partisans, ou FTP","x":"Organisation armée créée par le Parti communiste. Le détachement Liberté, à Grenoble, réunissait des combattants immigrés.","sc":[]},
+{"k":"groupe-franc","n":"Groupe franc","x":"Petite équipe armée qui menait les attentats et les sabotages. Louis Nal commandait les groupes francs de l’Isère.","sc":["e6-chefs"]},
+{"k":"juste","n":"Juste parmi les nations","x":"Titre donné depuis 1963 par l’institut Yad Vashem, à Jérusalem, à des personnes non juives qui avaient risqué leur vie pour sauver des Juifs.","sc":["e9-memoire"]},
+{"k":"milice","n":"La Milice","x":"Force créée par Vichy en janvier 1943 pour combattre la Résistance. Ses membres étaient des Français volontaires. Joseph Darnand la dirigeait.","sc":["e6-milice"]},
+{"k":"releve","n":"La Relève","x":"Échange proposé par Pierre Laval en juin 1942. L’Allemagne libérait un prisonnier de guerre quand trois ouvriers qualifiés partaient travailler chez elle.","sc":["e3-releve"]},
+{"k":"maquis","n":"Maquis","x":"Groupe d’hommes cachés dans la montagne ou les bois. D’abord refuge pour les réfractaires, il devint peu à peu une troupe armée. Le mot vient de la végétation épaisse de la Corse.","sc":["e4-ambel"]},
+{"k":"ora","n":"Organisation de résistance de l’armée","x":"Groupe formé par des officiers après la dissolution de l’armée, en novembre 1942. Il encadra plusieurs camps de maquisards.","sc":["e5-champoleon"]},
+{"k":"parachutage","n":"Parachutage","x":"Livraison d’armes, d’argent ou d’agents par avion, la nuit le plus souvent. Une phrase convenue de la radio de Londres annonçait l’opération.","sc":["e2-tullins"]},
+{"k":"refractaire","n":"Réfractaire","x":"Homme qui refusait de partir travailler en Allemagne et se cachait. La plupart des réfractaires ne rejoignirent pas un maquis.","sc":["e4-ambel"]},
+{"k":"reseau","n":"Réseau","x":"Groupe fermé qui travaillait pour un service secret, britannique ou français. Il renseignait, sabotait ou faisait passer des fugitifs. Un mouvement, au contraire, cherchait à recruter et publiait un journal.","sc":["e2-tullins"]},
+{"k":"sto","n":"Service du travail obligatoire, ou STO","x":"Réquisition de jeunes gens pour travailler en Allemagne, instituée par la loi du 16 février 1943. Elle visa d’abord les hommes nés de 1920 à 1922.","sc":["e4-sto"]},
+{"k":"zone","n":"Zone non occupée","x":"Partie de la France, au sud de la ligne de démarcation, où l’armée allemande ne s’établit pas avant novembre 1942. Le gouvernement de Vichy l’administrait.","sc":["e0-armistice"]}
+]
