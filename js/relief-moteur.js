@@ -78,7 +78,8 @@ ${BRUIT}
 void main(){float r=length(vC),a;vec3 c=vK.rgb;
  if(vD.x<.5){float n=fb(vC*1.5+vD.z*17.3);a=smoothstep(1.,.05,r+(n-.5)*.9);c*=.84+.32*n;a*=a;}
  else if(vD.x<1.5){a=exp(-r*r*5.5)*(1.-smoothstep(.8,1.,r));}
- else {a=(1.-smoothstep(.10,.16,r))+exp(-r*r*9.)*.55;}
+ else if(vD.x<2.5){a=(1.-smoothstep(.10,.16,r))+exp(-r*r*9.)*.55;}
+ else {float w=fwidth(r)*1.1;a=1.-smoothstep(1.-w,1.,r);float b=smoothstep(.70-w*.5,.70+w*.5,r);if(vD.x>3.5)b=max(smoothstep(.84-w*.5,.84+w*.5,r),1.-smoothstep(.40-w*.5,.40+w*.5,r));c=mix(c,vec3(1.,.99,.97),b);}
  a*=vK.a;if(a<.004)discard;float ad=vD.w;o=vec4(c*a,a*(1.-ad));}`;
 const MV=`#version 300 es
 precision highp float;layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec3 aC;uniform mat4 uVP;uniform vec4 uO;uniform mat3 uR;out vec3 vN,vC;
